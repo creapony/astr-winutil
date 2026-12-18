@@ -1,4 +1,4 @@
-# VERSION: 23
+# VERSION: 23 
 <#
 .SYNOPSIS
     ASTR WinUtil v23 - Ahmet Seval imzali Windows 10/11 Hepsi-Bir-Arada Sistem Araci.
