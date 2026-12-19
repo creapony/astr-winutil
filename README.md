@@ -9,13 +9,13 @@ Sistem sağlığı ve donanım tanılama, canlı CPU/RAM/Ağ izleme, S.M.A.R.T. 
 **Başlat** menüsüne sağ tıklayıp **Terminal (Yönetici)** veya **PowerShell (Yönetici)** açın ve aşağıdaki komutu yapıştırıp **Enter**'a basın:
 
 ```powershell
-irm "[https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1](https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1)" | iex
+irm "https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1" | iex
 ```
 
 *(PowerShell 5.1 / ExecutionPolicy yedek komutu):*
 
 ```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; iwr "[https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1](https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1)" -UseBasicParsing -OutFile "$env:TEMP\a.ps1"; [System.IO.File]::ReadAllText("$env:TEMP\a.ps1", [System.Text.Encoding]::UTF8) | iex
+Set-ExecutionPolicy Bypass -Scope Process -Force; iwr "https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1" -UseBasicParsing -OutFile "$env:TEMP\a.ps1"; [System.IO.File]::ReadAllText("$env:TEMP\a.ps1", [System.Text.Encoding]::UTF8) | iex
 ```
 
 ## ✨ Öne Çıkan Özellikler (TR)
@@ -34,7 +34,7 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; iwr "[https://raw.githubuserco
 Run in **Administrator PowerShell / Terminal**:
 
 ```powershell
-irm "[https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1](https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1)" | iex
+irm "https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1" | iex
 ```
 
 * **System Health & Hardware:** BIOS/CPU/RAM/GPU diagnostics, live CPU/RAM/Net/Power strip, Gaming Readiness check, per-drive S.M.A.R.T. health & temperature (`°C`), 0–10,000 PC Benchmark, and built-in Mini Task Manager.
