@@ -1,7 +1,7 @@
-# VERSION: 23 
+# VERSION: 24
 <#
 .SYNOPSIS
-    ASTR WinUtil v23 - Ahmet Seval imzali Windows 10/11 Hepsi-Bir-Arada Sistem Araci.
+    ASTR WinUtil v24 - Ahmet Seval imzali Windows 10/11 Hepsi-Bir-Arada Sistem Araci.
 .DESCRIPTION
     Tek dosya, sifir dis bagimlilik, %100 Ucretsiz, TR/EN, Windows PowerShell 5.1+ & 7 uyumlu WPF arayuzu.
     Asenkron baslangic, 16-is parcacikli paralel ikon onbellegi, paralel WinGet taramasi ve anlik iptal destegi.
@@ -57,7 +57,7 @@ $script:AppCatalog = @(
     @{ Category = "Development"; Name = "Git"; Id = "Git.Git"; Recommended = $true; GH = $true }
     @{ Category = "Development"; Name = "GitHub Desktop"; Id = "GitHub.GitHubDesktop"; Recommended = $false }
     @{ Category = "Development"; Name = "GitHub CLI"; Id = "GitHub.cli"; Recommended = $false }
-    @{ Category = "Development"; Name = "Python 3.12"; Id = "Python.Python.3.12"; Recommended = $false }
+    @{ Category = "Development"; Name = "Python 3.13"; Id = "Python.Python.3.13"; Recommended = $false }
     @{ Category = "Development"; Name = "Node.js LTS"; Id = "OpenJS.NodeJS.LTS"; Recommended = $false }
     @{ Category = "Development"; Name = "Notepad++"; Id = "Notepad++.Notepad++"; Recommended = $true; Eco = "Core" }
     @{ Category = "Development"; Name = "Claude Desktop"; Id = "Anthropic.Claude"; Recommended = $false }
@@ -88,7 +88,7 @@ $script:AppCatalog = @(
     @{ Category = "Multimedia"; Name = "K-Lite Codec Standard"; Id = "CodecGuide.K-LiteCodecPack.Standard"; Recommended = $false }
     @{ Category = "Multimedia"; Name = "Audacity"; Id = "Audacity.Audacity"; Recommended = $false; Eco = "Gaming"; GH = $true }
     @{ Category = "Multimedia"; Name = "HandBrake"; Id = "HandBrake.HandBrake"; Recommended = $false; GH = $true; Eco = "Gaming" }
-    @{ Category = "Multimedia"; Name = "GIMP"; Id = "GIMP.GIMP"; Recommended = $false }
+    @{ Category = "Multimedia"; Name = "GIMP 3"; Id = "GIMP.GIMP.3"; Recommended = $false }
     @{ Category = "Multimedia"; Name = "Paint.NET"; Id = "dotPDN.PaintDotNet"; Recommended = $false }
     @{ Category = "Multimedia"; Name = "Blender"; Id = "BlenderFoundation.Blender"; Recommended = $false; GH = $true }
     @{ Category = "Multimedia"; Name = "Inkscape"; Id = "Inkscape.Inkscape"; Recommended = $false; GH = $true }
@@ -138,7 +138,7 @@ $script:AppCatalog = @(
     @{ Category = "Gaming"; Name = "Roblox"; Id = "Roblox.Roblox"; Recommended = $false; Eco = "Gaming" }
 
     # --- Ek Tarayıcılar ---
-    @{ Category = "Browser"; Name = "Vivaldi"; Id = "VivaldiTechnologies.Vivaldi"; Recommended = $false }
+    @{ Category = "Browser"; Name = "Vivaldi"; Id = "Vivaldi.Vivaldi"; Recommended = $false }
     @{ Category = "Browser"; Name = "Opera"; Id = "Opera.Opera"; Recommended = $false }
     @{ Category = "Browser"; Name = "LibreWolf"; Id = "LibreWolf.LibreWolf"; Recommended = $false; GH = $true }
     @{ Category = "Browser"; Name = "Zen Browser"; Id = "Zen-Team.Zen-Browser"; Recommended = $false; GH = $true }
@@ -194,7 +194,7 @@ $script:AppCatalog = @(
     @{ Category = "Multimedia"; Name = "ImageGlass"; Id = "DuongDieuPhap.ImageGlass"; Recommended = $false; GH = $true }
     @{ Category = "Multimedia"; Name = "Shotcut"; Id = "Meltytech.Shotcut"; Recommended = $false; GH = $true; Eco = "Gaming" }
     @{ Category = "Multimedia"; Name = "Kdenlive"; Id = "KDE.Kdenlive"; Recommended = $false; GH = $true; Eco = "Gaming" }
-    @{ Category = "Multimedia"; Name = "mpv"; Id = "mpv.net"; Recommended = $false; GH = $true }
+    @{ Category = "Multimedia"; Name = "mpv"; Id = "shinchiro.mpv"; Recommended = $false; GH = $true }
     @{ Category = "Multimedia"; Name = "nomacs"; Id = "nomacs.nomacs"; Recommended = $false; GH = $true }
 
     # --- Ek Güvenlik, Ağ & Pro Araçlar ---
@@ -226,7 +226,7 @@ $script:AppCatalog = @(
     @{ Category = "Communication"; Name = "Mumble"; Id = "Mumble.Mumble.Client"; Recommended = $false; Eco = "Gaming" }
     @{ Category = "Communication"; Name = "TeamSpeak 3"; Id = "TeamSpeakSystems.TeamSpeakClient"; Recommended = $false; Eco = "Gaming" }
     @{ Category = "Communication"; Name = "Vesktop (Discord Mod)"; Id = "Vencord.Vesktop"; Recommended = $false; Eco = "Gaming"; GH = $true }
-    @{ Category = "Communication"; Name = "Chatterino (Twitch Chat)"; Id = "Chatterino.Chatterino"; Recommended = $false; Eco = "Gaming"; GH = $true }
+    @{ Category = "Communication"; Name = "Chatterino (Twitch Chat)"; Id = "ChatterinoTeam.Chatterino"; Recommended = $false; Eco = "Gaming"; GH = $true }
     @{ Category = "Multimedia"; Name = "Streamlabs Desktop"; Id = "Streamlabs.Streamlabs"; Recommended = $false; Eco = "Gaming" }
     @{ Category = "Multimedia"; Name = "Elgato Stream Deck"; Id = "Elgato.StreamDeck"; Recommended = $false; Eco = "Gaming" }
     @{ Category = "Multimedia"; Name = "Elgato Camera Hub"; Id = "Elgato.CameraHub"; Recommended = $false; Eco = "Gaming" }
@@ -261,7 +261,7 @@ $script:TweakMeta = @{
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ASTR WinUtil v23 — Sistem Sağlığı &amp; Donanım — by Ahmet Seval"
+        Title="ASTR WinUtil v24 — Sistem Sağlığı &amp; Donanım — by Ahmet Seval"
         Height="860" Width="1240"
         MinHeight="720" MinWidth="1020"
         WindowStartupLocation="CenterScreen"
@@ -422,7 +422,7 @@ $script:TweakMeta = @{
                                 <TextBlock Text="S" FontSize="24" FontWeight="ExtraBold" Foreground="#FFFFFF"/>
                                 <TextBlock Text="TR" FontSize="15" FontWeight="Bold" Foreground="#F1F5F9" VerticalAlignment="Bottom" Margin="2,0,0,3"/>
                             </StackPanel>
-                            <TextBlock Text="WinUtil v23 • Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
+                            <TextBlock Text="WinUtil v24 • Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Name="TxtAppSubtitle" Text="Özgün Sistem Sağlığı, Gizlilik &amp; Kurulum Merkezi" FontSize="10.2" Foreground="#94A3B8" TextWrapping="Wrap"/>
@@ -430,7 +430,7 @@ $script:TweakMeta = @{
                         <Border Name="FreeBadge" Background="#0C4A6E" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Left">
                             <TextBlock Name="FreeBadgeText" Text="100% Ücretsiz" FontSize="10" FontWeight="SemiBold" Foreground="#BAE6FD"/>
                         </Border>
-                        <Button Name="BtnVersionNotes" Content="v23" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0" ToolTip="Sürüm notlarını görüntüle"/>
+                        <Button Name="BtnVersionNotes" Content="v24" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0" ToolTip="Sürüm notlarını görüntüle"/>
                     </StackPanel>
                 </StackPanel>
 
@@ -1537,8 +1537,8 @@ function Invoke-LoadSystemSummary {
         $gpuNames = @($gpus | ForEach-Object { $_.Name })
         $TagGpuInfo.Text = ($gpuNames -join " + ")
 
-        $hasIntegrated = ($gpuNames | Where-Object { $_ -match "Intel.*(UHD|Iris|HD Graphics)|AMD Radeon\(TM\) Graphics|Radeon Graphics" }).Count -gt 0
-        $hasDedicated = ($gpuNames | Where-Object { $_ -match "NVIDIA|GeForce|RTX|GTX|Quadro|Radeon RX|Arc A\d" }).Count -gt 0
+        $hasIntegrated = @($gpuNames | Where-Object { $_ -match "Intel.*(UHD|Iris|HD Graphics)|AMD Radeon\(TM\) Graphics|Radeon Graphics" }).Count -gt 0
+        $hasDedicated = @($gpuNames | Where-Object { $_ -match "NVIDIA|GeForce|RTX|GTX|Quadro|Radeon RX|Arc A\d" }).Count -gt 0
         if ($hasIntegrated -and $hasDedicated) {
             Add-DiagCard "INFO" ($(if ($isTR) { "İşlemci Dahili Grafiği (iGPU) Aktif" } else { "Integrated GPU (iGPU) Is Active" })) `
                 ($(if ($isTR) { "Hem harici hem dahili ekran kartı çalışıyor ($($gpuNames -join ' + ')). Video encode (QuickSync) veya yedek çıkış için faydalıdır; kullanmıyorsanız BIOS'tan kapatmak RAM ve güç tasarrufu sağlar." } else { "Both iGPU and dGPU are active ($($gpuNames -join ' + ')). Useful for QuickSync/backup; disabling iGPU in BIOS can save a little RAM/power if unused." }))
@@ -1614,8 +1614,8 @@ function Invoke-LoadSystemSummary {
         $minCfg = if ($cfgSpeeds.Count -gt 0) { ($cfgSpeeds | Measure-Object -Minimum).Minimum } else { 0 }
         $maxRated = if ($ratedSpeeds.Count -gt 0) { ($ratedSpeeds | Measure-Object -Maximum).Maximum } else { 0 }
         $slotsList = ($memSticks | ForEach-Object { "$($_.DeviceLocator) ($([math]::Round($_.Capacity/1GB,0))GB@$($_.ConfiguredClockSpeed)MHz)" }) -join ", "
-        $isDdr5 = ($maxRated -ge 4800) -or ($memSticks | Where-Object { $_.SMBIOSMemoryType -eq 34 }).Count -gt 0
-        $isDdr4 = (-not $isDdr5) -and (($maxRated -ge 2133 -and $maxRated -lt 4800) -or ($memSticks | Where-Object { $_.SMBIOSMemoryType -eq 26 }).Count -gt 0)
+        $isDdr5 = ($maxRated -ge 4800) -or @($memSticks | Where-Object { $_.SMBIOSMemoryType -eq 34 }).Count -gt 0
+        $isDdr4 = (-not $isDdr5) -and (($maxRated -ge 2133 -and $maxRated -lt 4800) -or @($memSticks | Where-Object { $_.SMBIOSMemoryType -eq 26 }).Count -gt 0)
 
         if ($minCfg -gt 0 -and $maxRated -gt 0 -and ($minCfg + 100) -lt $maxRated) {
             Add-DiagCard "CRIT" ($(if ($isTR) { "RAM Düşük Frekansta Çalışıyor — XMP/EXPO Kapalı Olabilir!" } else { "RAM Running Below Rated Speed — XMP/EXPO May Be Off!" })) `
@@ -1852,7 +1852,16 @@ function Invoke-LoadSystemSummary {
 # UYGULAMA KARTLARI + CANLI ARAMA
 # ==============================================================================
 $script:AppCheckBoxes = @(); $script:AppCards = @(); $script:InstalledCount = 0
-function Update-SelectedCount { $c = ($script:AppCheckBoxes | Where-Object { $_.Box.IsChecked }).Count; $TxtSelectedCount.Text = if ($script:Lang -eq "TR") { "Seçili: $c" } else { "Selected: $c" } }
+function Update-SelectedCount {
+    $selItems = @($script:AppCheckBoxes | Where-Object { $_.Box.IsChecked })
+    $c = $selItems.Count
+    $TxtSelectedCount.Text = if ($script:Lang -eq "TR") { "Seçili: $c" } else { "Selected: $c" }
+    if ($c -gt 0) {
+        $TxtSelectedCount.ToolTip = (@($selItems | ForEach-Object { "• $($_.App.Name)" }) -join "`r`n")
+    } else {
+        $TxtSelectedCount.ToolTip = $null
+    }
+}
 function Refresh-AppLabels {
     $isTR = ($script:Lang -eq "TR")
     $instTag = if ($isTR) { "[YÜKLÜ]" } else { "[INSTALLED]" }
@@ -1918,7 +1927,7 @@ $script:CatIcons = @{
     "Pro Tools" = "🛠"; "Development" = "💻"; "Document" = "📄";
     "Utilities" = "⚙"; "Security" = "🛡"; "Core" = "★"
 }
-$script:IconCacheDir = Join-Path $env:TEMP "ASTR_Icons_v2"
+$script:IconCacheDir = Join-Path $env:TEMP "ASTR_Icons_v3"
 if (-not (Test-Path $script:IconCacheDir)) { New-Item -Path $script:IconCacheDir -ItemType Directory -Force | Out-Null }
 
 $script:AppDomainMap = @{
@@ -1929,6 +1938,12 @@ $script:AppDomainMap = @{
     "Microsoft.VisualStudioCode"          = "code.visualstudio.com"
     "Microsoft.VisualStudio.2022.Community" = "visualstudio.microsoft.com"
     "Microsoft.PowerToys"                 = "learn.microsoft.com"
+    "Microsoft.WindowsTerminal"           = "microsoft.com"
+    "Microsoft.PowerShell"                = "microsoft.com"
+    "Microsoft.DotNet.DesktopRuntime.6"   = "dotnet.microsoft.com"
+    "Microsoft.DotNet.DesktopRuntime.8"   = "dotnet.microsoft.com"
+    "Microsoft.DotNet.DesktopRuntime.9"   = "dotnet.microsoft.com"
+    "Microsoft.VCRedist.2015+.x64"        = "microsoft.com"
     "Microsoft.Teams"                     = "teams.microsoft.com"
     "Microsoft.Office"                    = "office.com"
     "Microsoft.OneDrive"                  = "onedrive.live.com"
@@ -1938,10 +1953,10 @@ $script:AppDomainMap = @{
     "Google.Chrome"                       = "google.com"
     "Google.GoogleDrive"                  = "drive.google.com"
     "Brave.Brave"                         = "brave.com"
-    "Mozilla.Firefox"                     = "mozilla.org"
+    "Mozilla.Firefox"                     = "firefox.com"
     "Mozilla.Thunderbird"                 = "thunderbird.net"
     "TorProject.TorBrowser"               = "torproject.org"
-    "VivaldiTechnologies.Vivaldi"         = "vivaldi.com"
+    "Vivaldi.Vivaldi"                     = "vivaldi.com"
     "Opera.Opera"                         = "opera.com"
     "LibreWolf.LibreWolf"                 = "librewolf.net"
     "Zen-Team.Zen-Browser"                = "zen-browser.app"
@@ -1963,13 +1978,13 @@ $script:AppDomainMap = @{
     "Mumble.Mumble.Client"                = "mumble.info"
     "TeamSpeakSystems.TeamSpeakClient"    = "teamspeak.com"
     "Vencord.Vesktop"                     = "vencord.dev"
-    "Chatterino.Chatterino"               = "chatterino.com"
+    "ChatterinoTeam.Chatterino"           = "chatterino.com"
 
     # Development
     "Git.Git"                             = "git-scm.com"
     "GitHub.GitHubDesktop"                = "github.com"
     "GitHub.cli"                          = "cli.github.com"
-    "Python.Python.3.12"                  = "python.org"
+    "Python.Python.3.13"                  = "python.org"
     "OpenJS.NodeJS.LTS"                   = "nodejs.org"
     "Notepad++.Notepad++"                 = "notepad-plus-plus.org"
     "Anthropic.Claude"                    = "claude.ai"
@@ -2033,7 +2048,7 @@ $script:AppDomainMap = @{
     "CodecGuide.K-LiteCodecPack.Standard" = "codecguide.com"
     "Audacity.Audacity"                   = "audacityteam.org"
     "HandBrake.HandBrake"                 = "handbrake.fr"
-    "GIMP.GIMP"                           = "gimp.org"
+    "GIMP.GIMP.3"                         = "gimp.org"
     "dotPDN.PaintDotNet"                  = "getpaint.net"
     "BlenderFoundation.Blender"           = "blender.org"
     "Inkscape.Inkscape"                   = "inkscape.org"
@@ -2047,7 +2062,7 @@ $script:AppDomainMap = @{
     "Greenshot.Greenshot"                 = "getgreenshot.org"
     "DuongDieuPhap.ImageGlass"            = "imageglass.org"
     "Meltytech.Shotcut"                   = "shotcut.org"
-    "mpv.net"                             = "mpv.io"
+    "shinchiro.mpv"                       = "mpv.io"
     "nomacs.nomacs"                       = "nomacs.org"
     "Streamlabs.Streamlabs"               = "streamlabs.com"
     "Elgato.StreamDeck"                   = "elgato.com"
@@ -2472,7 +2487,7 @@ function Get-InstalledAppInventory {
             # WinGet list ve upgrade eszamanli (paralel) calisir -> tarama suresi yariya iner
             $p1 = New-Object System.Diagnostics.Process
             $p1.StartInfo.FileName = $wgCmd.Source
-            $p1.StartInfo.Arguments = "list --accept-source-agreements"
+            $p1.StartInfo.Arguments = "list --accept-source-agreements --disable-interactivity"
             $p1.StartInfo.RedirectStandardOutput = $true
             $p1.StartInfo.UseShellExecute = $false
             $p1.StartInfo.CreateNoWindow = $true
@@ -2480,7 +2495,7 @@ function Get-InstalledAppInventory {
 
             $p2 = New-Object System.Diagnostics.Process
             $p2.StartInfo.FileName = $wgCmd.Source
-            $p2.StartInfo.Arguments = "upgrade --accept-source-agreements"
+            $p2.StartInfo.Arguments = "upgrade --source winget --accept-source-agreements --disable-interactivity"
             $p2.StartInfo.RedirectStandardOutput = $true
             $p2.StartInfo.UseShellExecute = $false
             $p2.StartInfo.CreateNoWindow = $true
@@ -2495,15 +2510,19 @@ function Get-InstalledAppInventory {
                 if (-not $p1.HasExited) { try { $p1.Kill() } catch {} }
                 if (-not $p2.HasExited) { try { $p2.Kill() } catch {} }
 
+                $rawList = ""
+                try { if ($t1.Wait(2000)) { $rawList = $t1.Result } } catch {}
                 $afterSep = $false
-                foreach ($ln in ($t1.Result -split "`r?`n")) {
+                foreach ($ln in ($rawList -split "`r?`n")) {
                     $clean = ($ln -replace $ansiRe, '').Trim()
                     if (-not $clean) { continue }
                     if ($clean -match '^-{5,}') { $afterSep = $true; continue }
                     if ($afterSep) { $wingetListLines += $clean }
                 }
+                $rawUpd = ""
+                try { if ($t2.Wait(2000)) { $rawUpd = $t2.Result } } catch {}
                 $afterSep = $false
-                foreach ($ln in ($t2.Result -split "`r?`n")) {
+                foreach ($ln in ($rawUpd -split "`r?`n")) {
                     $clean = ($ln -replace $ansiRe, '').Trim()
                     if (-not $clean) { continue }
                     if ($clean -match '^-{5,}') { $afterSep = $true; continue }
@@ -2977,7 +2996,7 @@ function Set-Language {
         }
     }
 
-    # v23 yeni kontrollerin %100 TR/EN çevirisi
+    # v24 yeni kontrollerin %100 TR/EN çevirisi
     $BtnStarterPack.Content     = if ($isTR) { "⭐ Başlangıç Paketi (Önerilen)" } else { "⭐ Starter Pack (Recommended)" }
     $LblPlansBar.Text           = if ($isTR) { "Hazır Planlar:" } else { "Quick Plans:" }
     $BtnPlanRecommended.Content = if ($isTR) { "🟢 Önerilen (Güvenli)" } else { "🟢 Recommended (Safe)" }
@@ -3206,10 +3225,10 @@ $BtnOpenHWiNFO.Add_Click({
             } else {
                 "To safely display Fan RPM and CPU temperatures, the free official tool HWiNFO64 will be used.`r`n`r`nIt is not installed yet — install via WinGet and launch now?"
             }
-            $ans = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v23 — HWiNFO64", "YesNo", "Information")
+            $ans = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v24 — HWiNFO64", "YesNo", "Information")
             if ($ans -eq "Yes") {
                 Write-Log ($(if ($isTR) { "Lütfen bekleyin, HWiNFO64 kuruluyor..." } else { "Please wait, installing HWiNFO64..." })) "INFO"
-                Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'ASTR WinUtil: HWiNFO64 resmi kaynaktan kuruluyor, lutfen bekleyin...' -ForegroundColor Cyan; winget install -e --id REALiX.HWiNFO --accept-package-agreements --accept-source-agreements`""
+                Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'ASTR WinUtil: HWiNFO64 resmi kaynaktan kuruluyor, lutfen bekleyin...' -ForegroundColor Cyan; winget install -e --id REALiX.HWiNFO --source winget --accept-package-agreements --accept-source-agreements`""
             } else {
                 Write-Log ($(if ($isTR) { "HWiNFO64 kurulumu iptal edildi." } else { "HWiNFO64 install cancelled." })) "WARN"
             }
@@ -3301,7 +3320,7 @@ $BtnEcoGpu.Add_Click({
     $res = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil — GPU Kurtarma (DDU)", "YesNoCancel", "Question")
     if ($res -eq "Yes") {
         Write-Log ($(if ($isTR) { "DDU kuruluyor (WinGet)..." } else { "Installing DDU via WinGet..." })) "INFO"
-        Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'ASTR WinUtil: DDU kuruluyor...' -ForegroundColor Cyan; winget install -e --id Wagnardsoft.DisplayDriverUninstaller --accept-package-agreements --accept-source-agreements`""
+        Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'ASTR WinUtil: DDU kuruluyor...' -ForegroundColor Cyan; winget install -e --id Wagnardsoft.DisplayDriverUninstaller --source winget --accept-package-agreements --accept-source-agreements`""
     } elseif ($res -eq "No") {
         Start-Process "https://www.wagnardsoft.com/display-driver-uninstaller-ddu"
         Write-Log "Opened official DDU website." "INFO"
@@ -3352,10 +3371,34 @@ function Invoke-WinGetNonBlocking {
     }
 }
 
+function Get-WinGetCleanErrorLine {
+    param([string]$RawOutput)
+    if (-not $RawOutput) { return "" }
+    $ansiRe = [char]27 + '\[[0-9;?]*[a-zA-Z]'
+    $lines = @($RawOutput -split "`r?`n" | ForEach-Object { ($_ -replace $ansiRe, '').Trim() } | Where-Object {
+        $_ -and $_.Length -gt 3 -and $_ -notmatch '^[-\\/|█▒░\s]+$' -and $_ -notmatch '^\d+%$' -and $_ -notmatch '^\d+(\.\d+)?\s*(KB|MB|GB)\s*/'
+    })
+    if ($lines.Count -gt 0) { return $lines[-1] }
+    return ""
+}
+
+function Test-WinGetSuccess {
+    param([int]$Code, [string]$Out)
+    if ($Code -in @(0, -1978335189, -1978335135, -1978335174, 1641, 3010)) { return $true }
+    if ($Out -match "No applicable update found|No available upgrade found|Successfully installed|Successfully updated|already installed|Found an existing package already installed|zaten yüklü|uygun güncelleme bulunamadı|Başarıyla yüklendi") { return $true }
+    return $false
+}
+
+$script:WinGetSourceRefreshed = $false
 $BtnInstallApps.Add_Click({
     $isTR = ($script:Lang -eq "TR")
-    $sel = @($script:AppCheckBoxes | Where-Object { $_.Box.IsChecked -and (-not $_.Installed -or $_.Outdated) })
-    if ($sel.Count -eq 0) { Write-Log ($(if($isTR){"En az bir uygulama seçin."}else{"Select at least one app."})) "WARN"; return }
+    $allChecked = @($script:AppCheckBoxes | Where-Object { $_.Box.IsChecked })
+    $sel = @($allChecked | Where-Object { -not $_.Installed -or $_.Outdated })
+    if ($allChecked.Count -eq 0) { Write-Log ($(if($isTR){"En az bir uygulama seçin."}else{"Select at least one app."})) "WARN"; return }
+    if ($sel.Count -eq 0) {
+        Write-Log ($(if($isTR){"Seçili $($allChecked.Count) uygulama zaten kurulu ve güncel (kaldırmak için 'Seçilenleri PC'den Kaldır' butonunu kullanın)."}else{"All $($allChecked.Count) selected app(s) are already installed and up to date (use 'Uninstall Selected' to remove)."})) "INFO"
+        return
+    }
 
     $script:CancelInstall = $false
     $script:BusyOperation = $true
@@ -3380,6 +3423,7 @@ $BtnInstallApps.Add_Click({
             $idx++
             $app = $entry.App
             $wasInst = [bool]$entry.Installed
+            $wgSrc = if ($app.Source) { $app.Source } else { "winget" }
             $pct = [math]::Round((($idx - 1) / $total) * 100, 0)
             $elSec = [int]$swRun.Elapsed.TotalSeconds
             $TxtInstallProgress.Text = if ($isTR) { "Kuruluyor / Güncelleniyor ($idx/$total • ${elSec}sn): $($app.Name)..." } else { "Installing / Upgrading ($idx/$total • ${elSec}s): $($app.Name)..." }
@@ -3387,14 +3431,40 @@ $BtnInstallApps.Add_Click({
             $BarInstallProgress.Value = $pct
             Update-UI
 
-            Write-Log "$($app.Name) [$($app.Id)]..."
+            Write-Log "$($app.Name) [$($app.Id) • $wgSrc]..."
             $wgVerb = if ($entry.Installed) { "upgrade" } else { "install" }
-            $a = @($wgVerb,"-e","--id",$app.Id,"--silent","--accept-package-agreements","--accept-source-agreements")
-            if ($app.Source) { $a += @("--source",$app.Source) }
-            $wgRes = Invoke-WinGetNonBlocking -ArgList $a
+            # Aşama 1: Sessiz + açık kaynak (--source winget/msstore) ile kurulum (Win11 LTSC msstore hatasını önler)
+            $a1 = @($wgVerb,"-e","--id",$app.Id,"--source",$wgSrc,"--silent","--accept-package-agreements","--accept-source-agreements")
+            $wgRes = Invoke-WinGetNonBlocking -ArgList $a1
             if ($script:CancelInstall) { break }
             $wgCode = $wgRes.ExitCode; $wgOut = $wgRes.Output
-            if ($wgCode -eq 0 -or $wgCode -eq -1978335189 -or $wgOut -match "No applicable update found|No available upgrade found|Successfully installed|Successfully updated") {
+            $ok = Test-WinGetSuccess -Code $wgCode -Out $wgOut
+
+            # Aşama 2: Kaynak indeksi eskiyse 1 kez winget source update yap ve tekrar dene
+            if (-not $ok -and -not $script:CancelInstall -and -not $script:WinGetSourceRefreshed -and ($wgCode -in @(-1978335230, -1978335212, -1978335226) -or $wgOut -match "No package found|source|Failed when searching")) {
+                $script:WinGetSourceRefreshed = $true
+                Write-Log ($(if($isTR){"WinGet kaynak indeksi güncelleniyor, tekrar denenecek..."}else{"Refreshing WinGet source index before retry..."})) "INFO"
+                $null = Invoke-WinGetNonBlocking -ArgList @("source","update","--disable-interactivity")
+                if (-not $script:CancelInstall) {
+                    $wgRes = Invoke-WinGetNonBlocking -ArgList $a1
+                    $wgCode = $wgRes.ExitCode; $wgOut = $wgRes.Output
+                    $ok = Test-WinGetSuccess -Code $wgCode -Out $wgOut
+                }
+            }
+
+            # Aşama 3: İnatçı kurucularda (Brave, Discord, Epic vb.) sessiz mod başarısız olursa standart/etkileşimli yedek kurulum
+            if (-not $ok -and -not $script:CancelInstall) {
+                $TxtInstallProgress.Text = if ($isTR) { "Alternatif mod ile tekrar deneniyor ($idx/$total): $($app.Name)..." } else { "Retrying with fallback mode ($idx/$total): $($app.Name)..." }
+                Update-UI
+                Write-Log ($(if($isTR){"$($app.Name): Sessiz kurulum kodu $wgCode, alternatif mod ile tekrar deneniyor..."}else{"$($app.Name): Silent code $wgCode, retrying with fallback mode..."})) "INFO"
+                $a2 = @("install","-e","--id",$app.Id,"--source",$wgSrc,"--accept-package-agreements","--accept-source-agreements","--force")
+                $wgRes = Invoke-WinGetNonBlocking -ArgList $a2
+                if ($script:CancelInstall) { break }
+                $wgCode = $wgRes.ExitCode; $wgOut = $wgRes.Output
+                $ok = Test-WinGetSuccess -Code $wgCode -Out $wgOut
+            }
+
+            if ($ok) {
                 $okCnt++
                 $entry.Installed = $true
                 $entry.Outdated  = $false
@@ -3404,7 +3474,9 @@ $BtnInstallApps.Add_Click({
                 Write-Log "$($app.Name) -> OK ($wgVerb)" "OK"
             } else {
                 $script:FailedInstallIds += $app.Id
-                Write-Log "$($app.Name) -> Code $wgCode ($wgVerb)" "WARN"
+                $errDetail = Get-WinGetCleanErrorLine -RawOutput $wgOut
+                $detailSuffix = if ($errDetail) { " | $errDetail" } else { "" }
+                Write-Log "$($app.Name) -> Code $wgCode ($wgVerb)$detailSuffix" "WARN"
             }
 
             $pctDone = [math]::Round(($idx / $total) * 100, 0)
@@ -3423,7 +3495,7 @@ $BtnInstallApps.Add_Click({
             $TxtInstallProgress.Text = if ($isTR) { "✕ İptal edildi ($okCnt/$total tamamlandı • ${totSec}sn)" } else { "✕ Canceled ($okCnt/$total done • ${totSec}s)" }
             if ($installedThisRun.Count -gt 0) {
                 $rbMsg = if ($isTR) { "İptal edildi. Bu turda yeni kurulan $($installedThisRun.Count) uygulama geri alınsın (kaldırılsın) mı?" } else { "Canceled. Roll back (uninstall) $($installedThisRun.Count) app(s) installed in this batch?" }
-                if ([System.Windows.MessageBox]::Show($rbMsg, "ASTR WinUtil v23", "YesNo", "Question") -eq "Yes") {
+                if ([System.Windows.MessageBox]::Show($rbMsg, "ASTR WinUtil v24", "YesNo", "Question") -eq "Yes") {
                     foreach ($ra in $installedThisRun) {
                         $null = Invoke-WinGetNonBlocking -ArgList @("uninstall","-e","--id",$ra.Id,"--silent","--accept-source-agreements")
                         Write-Log "Rollback uninstalled: $($ra.Name)" "INFO"
@@ -3442,6 +3514,7 @@ $BtnInstallApps.Add_Click({
             $TxtInstallProgress.Text = if ($isTR) { "✓ Kuruldu / Tamamlandı: $okCnt / $total uygulama (${totSec}sn)" } else { "✓ Installed / Completed: $okCnt / $total apps (${totSec}s)" }
             $TxtInstallPct.Text = "100%"; $BarInstallProgress.Value = 100
         }
+        Update-SelectedCount
         Invoke-ScanInstalled
     } finally {
         $script:BusyOperation = $false
@@ -3451,7 +3524,7 @@ $BtnInstallApps.Add_Click({
 $BtnUpgradeAllApps.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     Write-Log ($(if ($isTR) { "Tüm uygulamalar güncelleniyor (winget upgrade --all)..." } else { "Upgrading all apps (winget upgrade --all)..." })) "INFO"
-    $p = Start-Process powershell.exe -ArgumentList "-Command `"winget upgrade --all --accept-package-agreements --accept-source-agreements`"" -Wait -PassThru
+    $p = Start-Process powershell.exe -ArgumentList "-Command `"winget upgrade --all --source winget --accept-package-agreements --accept-source-agreements`"" -Wait -PassThru
     Invoke-ScanInstalled
     Write-Log ($(if ($isTR) { "Toplu güncelleme tamamlandı ve liste yenilendi." } else { "Bulk upgrade finished and app list rescanned." })) "OK"
 })
@@ -3459,7 +3532,7 @@ $BtnUpgradeAllApps.Add_Click({
 $BtnSaveProfile.Add_Click({
     $dlg = New-Object System.Windows.Forms.SaveFileDialog; $dlg.Filter = "JSON (*.json)|*.json"; $dlg.FileName = "ASTR WinUtil_profil.json"
     if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
-        @{ Tool="ASTR WinUtil v23"; Author="Ahmet Seval"; Apps=@($script:AppCheckBoxes|Where-Object{$_.Box.IsChecked}|ForEach-Object{$_.App.Id}) } | ConvertTo-Json -Depth 4 | Set-Content $dlg.FileName -Encoding UTF8
+        @{ Tool="ASTR WinUtil v24"; Author="Ahmet Seval"; Apps=@($script:AppCheckBoxes|Where-Object{$_.Box.IsChecked}|ForEach-Object{$_.App.Id}) } | ConvertTo-Json -Depth 4 | Set-Content $dlg.FileName -Encoding UTF8
         Write-Log "Profile saved: $($dlg.FileName)" "OK"
     }
 })
@@ -3527,7 +3600,7 @@ $script:V5Tooltips = @{
     "SvcWbioSrvc"           = @{ TR="👆 DİKKAT: Parmak izi veya yüz tanıma (Windows Hello) kullanıyorsan işaretleme! Kullanmıyorsan güvenle kapatabilirsin."; EN="👆 CAUTION: Leave unchecked if you use fingerprint or Windows Hello face sign-in." }
 
     # --- Global Üst/Yan Butonlar & Araçlar (TR/EN Tam Çift Dil) ---
-    "BtnVersionNotes"       = @{ TR="✨ ASTR WinUtil v23 yeniliklerini ve sürüm notlarını görüntüle."; EN="✨ View ASTR WinUtil v23 changelog and release notes." }
+    "BtnVersionNotes"       = @{ TR="✨ ASTR WinUtil v24 yeniliklerini ve sürüm notlarını görüntüle."; EN="✨ View ASTR WinUtil v24 changelog and release notes." }
     "BtnThemeCycle"         = @{ TR="🎨 Temalar arasında geçiş yap: Türkiye ☾★ → Koyu → Açık → Oto."; EN="🎨 Cycle themes: Turkey ☾★ → Dark → Light → Auto." }
     "BtnZoomOut"            = @{ TR="🔍 Yazı ve arayüz boyutunu küçült (Ctrl + Fare Tekerleği de çalışır)."; EN="🔍 Zoom out interface (Ctrl + Mouse Wheel also works)." }
     "BtnZoomReset"          = @{ TR="🔄 Arayüz yakınlaştırmasını %100 varsayılana sıfırla."; EN="🔄 Reset UI zoom back to 100%." }
@@ -3731,7 +3804,7 @@ $BtnResetAll.Add_Click({
     } else {
         "Restore fresh post-format $osLabel defaults?`r`n• Taskbar alignment: $(if($isWin11){'Center'}else{'Left'})`r`n• Search & Task View icons: ON`r`n• Classic right-click menu: OFF`r`n• Power plan: Balanced`r`n• Services & tweaks: Standard Windows defaults`r`n`r`nContinue?"
     }
-    if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v23", "YesNo", "Warning") -ne "Yes") { return }
+    if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v24", "YesNo", "Warning") -ne "Yes") { return }
 
     Show-BusyOverlay -Title ($(if ($isTR) { "$osLabel ilk haline döndürülüyor..." } else { "Restoring fresh $osLabel defaults..." })) -Detail ($(if ($isTR) { "Lütfen bekleyin, korumalı anahtarlar güvenle atlanır." } else { "Please wait, protected keys are safely skipped." }))
     try {
@@ -3769,7 +3842,7 @@ $BtnResetAll.Add_Click({
         Update-UndoCountLabel
     }
     $askExp = if ($isTR) { "Görsel değişikliklerin (görev çubuğu hizalaması vb.) hemen uygulanması için Masaüstü Arayüzü (explorer.exe) 1-2 saniyeliğine yenilensin mi?" } else { "Refresh Desktop UI (explorer.exe) now so visual changes apply immediately?" }
-    if ([System.Windows.MessageBox]::Show($askExp, "ASTR WinUtil v23", "YesNo", "Question") -eq "Yes") {
+    if ([System.Windows.MessageBox]::Show($askExp, "ASTR WinUtil v24", "YesNo", "Question") -eq "Yes") {
         Restart-ExplorerNow
     }
 })
@@ -4011,7 +4084,7 @@ $BtnToggleLog.Add_Click({
 $BtnAllUninstaller.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     $uWin = New-Object System.Windows.Window
-    $uWin.Title = if ($isTR) { "ASTR WinUtil v23 — Yüklü Uygulamaları Kaldır (Tüm PC)" } else { "ASTR WinUtil v23 — Uninstall Installed Apps (Full PC)" }
+    $uWin.Title = if ($isTR) { "ASTR WinUtil v24 — Yüklü Uygulamaları Kaldır (Tüm PC)" } else { "ASTR WinUtil v24 — Uninstall Installed Apps (Full PC)" }
     $uWin.Width = 780; $uWin.Height = 600
     $uWin.WindowStartupLocation = "CenterOwner"; $uWin.Owner = $window
     $uWin.Background = New-Brush "#111318"; $uWin.Foreground = New-Brush "#F1F5F9"
@@ -4110,7 +4183,7 @@ $BtnAllUninstaller.Add_Click({
             $btnDel.Add_Click({
                 $a = $this.Tag
                 $qMsg = if ($script:Lang -eq "TR") { "'$($a.Name)' uygulamasını kaldırmak istiyor musunuz?" } else { "Uninstall '$($a.Name)'?" }
-                if ([System.Windows.MessageBox]::Show($qMsg, "ASTR WinUtil v23", "YesNo", "Warning") -ne "Yes") { return }
+                if ([System.Windows.MessageBox]::Show($qMsg, "ASTR WinUtil v24", "YesNo", "Warning") -ne "Yes") { return }
                 try {
                     Write-Log "Kaldırılıyor: $($a.Name)..." "INFO"
                     $cmdLine = $a.Cmd.Trim()
@@ -4157,7 +4230,7 @@ $BtnUninstallApps.Add_Click({
     } else {
         "Uninstall $($sel.Count) selected app(s) from this PC?`r`n`r`n$namesStr"
     }
-    $res = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v23", "YesNo", "Warning")
+    $res = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v24", "YesNo", "Warning")
     if ($res -ne "Yes") { return }
 
     $script:CancelInstall = $false
@@ -4182,16 +4255,26 @@ $BtnUninstallApps.Add_Click({
             $BarInstallProgress.Value = $pct
             Update-UI
 
-            $uRes = Invoke-WinGetNonBlocking -ArgList @("uninstall","-e","--id",$app.Id,"--silent","--accept-source-agreements")
+            $wgSrc = if ($app.Source) { $app.Source } else { "winget" }
+            $uRes = Invoke-WinGetNonBlocking -ArgList @("uninstall","-e","--id",$app.Id,"--source",$wgSrc,"--silent","--accept-source-agreements")
             if ($script:CancelInstall) { break }
-            if ($uRes.ExitCode -eq 0) {
+            $uOk = ($uRes.ExitCode -in @(0, 1641, 3010)) -or ($uRes.Output -match "Successfully uninstalled|Başarıyla kaldırıldı|No installed package found")
+            if (-not $uOk -and -not $script:CancelInstall) {
+                Write-Log ($(if($isTR){"$($app.Name): Sessiz kaldırma kodu $($uRes.ExitCode), etkileşimli mod deneniyor..."}else{"$($app.Name): Silent uninstall code $($uRes.ExitCode), retrying interactively..."})) "INFO"
+                $uRes = Invoke-WinGetNonBlocking -ArgList @("uninstall","-e","--id",$app.Id,"--accept-source-agreements")
+                if ($script:CancelInstall) { break }
+                $uOk = ($uRes.ExitCode -in @(0, 1641, 3010)) -or ($uRes.Output -match "Successfully uninstalled|Başarıyla kaldırıldı|No installed package found")
+            }
+            if ($uOk) {
                 $okCnt++
                 $entry.Installed = $false
                 $entry.Outdated  = $false
                 $entry.Box.IsChecked = $false
                 Write-Log "$($app.Name) -> UNINSTALLED" "OK"
             } else {
-                Write-Log "$($app.Name) -> Uninstall code $($uRes.ExitCode)" "WARN"
+                $errDetail = Get-WinGetCleanErrorLine -RawOutput $uRes.Output
+                $detailSuffix = if ($errDetail) { " | $errDetail" } else { "" }
+                Write-Log "$($app.Name) -> Uninstall code $($uRes.ExitCode)$detailSuffix" "WARN"
             }
             $pctDone = [math]::Round(($idx / $total) * 100, 0)
             $BarInstallProgress.Value = $pctDone
@@ -4210,6 +4293,7 @@ $BtnUninstallApps.Add_Click({
             $TxtInstallProgress.Text = if ($isTR) { "✓ Kaldırma tamamlandı: $okCnt / $total" } else { "✓ Uninstall complete: $okCnt / $total" }
             $TxtInstallPct.Text = "100%"; $BarInstallProgress.Value = 100
         }
+        Update-SelectedCount
         Invoke-ScanInstalled
     } finally {
         $script:BusyOperation = $false
@@ -4270,7 +4354,7 @@ $BtnExportReport.Add_Click({
     try {
         $lines = @(
             "==========================================================",
-            "  ASTR WinUtil v23 — Sistem & Performans Raporu",
+            "  ASTR WinUtil v24 — Sistem & Performans Raporu",
             "  Tarih / Date: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
             "  Bilgisayar  : $env:COMPUTERNAME",
             "==========================================================",
@@ -4539,11 +4623,11 @@ $BtnMiniTmRefresh.Add_Click({
 $BtnVersionNotes.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     $notes = if ($isTR) {
-        "ASTR WinUtil v23 — Yenilikler:`r`n• Gerçek resmi uygulama simgeleri (önbellekli)`r`n• Kategori Daralt / Genişlet (Accordion)`r`n• Kurulum İptal Et & Favoriler (⭐)`r`n• Mini Görev Yöneticisi hızlı yenileme (↻)`r`n• OEM Windows Anahtarı & HAGS / Oyun Modu kontrolü`r`n• Sürücü Yedekleme & Geri Yükleme (DISM / pnputil)`r`n• Hızlı IP Yenileme & AppX Temizleyici`r`n• Kısayollar: Ctrl+F (Ara), F5 (Yenile), Esc (Temizle)"
+        "ASTR WinUtil v24 — Yenilikler:`r`n• Akıllı 3 Aşamalı WinGet Motoru (--source winget + otomatik kaynak yenileme + Brave/Discord/LTSC yedek kurulum)`r`n• 'Seçili: 7' PowerShell 5.1 sayaç hatası + 4 donanım tarama sayaç hatası kökten giderildi`r`n• Güncellenmiş 182 uygulama kataloğu (GIMP 3, Vivaldi, Python 3.13, Chatterino, mpv) ve 182/182 simge kapsama`r`n• Firefox resmi simgesi düzeltildi & Seçili sayaç üzerine gelince seçilen uygulamalar listelenir`r`n• Etkileşimli yedek kaldırma modu + şeffaf hata satırı günlüğü"
     } else {
-        "ASTR WinUtil v23 — What's New:`r`n• Real cached official app icons`r`n• Collapsible Accordion categories`r`n• Install Cancel & Favorites (⭐)`r`n• Mini Task Manager quick refresh (↻)`r`n• OEM Windows Key & HAGS / Game Mode toggle`r`n• Driver Backup & Restore (DISM / pnputil)`r`n• Quick IP Renew & AppX Cleaner`r`n• Shortcuts: Ctrl+F (Search), F5 (Refresh), Esc (Clear)"
+        "ASTR WinUtil v24 — What's New:`r`n• Smart 3-Stage WinGet Engine (--source winget + auto source refresh + Brave/Discord/LTSC fallback)`r`n• Fixed PowerShell 5.1 single-item count bug ('Selected: 7') + 4 hardware scan count guards`r`n• Updated 182-app catalog (GIMP 3, Vivaldi, Python 3.13, Chatterino, mpv) & 182/182 icon domain coverage`r`n• Fixed Firefox icon & added selected-apps hover tooltip on counter`r`n• Interactive fallback uninstaller + transparent WinGet error logging"
     }
-    [void][System.Windows.MessageBox]::Show($notes, "ASTR WinUtil v23", "OK", "Information")
+    [void][System.Windows.MessageBox]::Show($notes, "ASTR WinUtil v24", "OK", "Information")
 })
 
 $BtnOemKey.Add_Click({
@@ -4553,7 +4637,7 @@ $BtnOemKey.Add_Click({
         if (-not $key) { $key = if ($isTR) { "BIOS'ta gömülü OEM anahtar bulunamadı." } else { "No OEM product key embedded in BIOS." } }
         else { [System.Windows.Clipboard]::SetText($key) }
         $msg = if ($isTR) { "OEM Ürün Anahtarı:`r`n$key`r`n`r`n(Anahtar varsa panoya kopyalandı.)" } else { "OEM Product Key:`r`n$key`r`n`r`n(Copied to clipboard if found.)" }
-        [void][System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v23", "OK", "Information")
+        [void][System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v24", "OK", "Information")
     } catch {
         Write-Log "OEM key read error: $($_.Exception.Message)" "WARN"
     }
@@ -4573,7 +4657,7 @@ $BtnGameModeHags.Add_Click({
         } else {
             "Gaming Stack Status:`r`n• HAGS (GPU Scheduling): $hTxt`r`n• Windows Game Mode: $gTxt`r`n`r`nEnable both now? (HAGS requires restart.)"
         }
-        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v23", "YesNo", "Question") -eq "Yes") {
+        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v24", "YesNo", "Question") -eq "Yes") {
             Set-ItemProperty -Path $hagsPath -Name "HwSchMode" -Value 2 -Type DWord -Force
             if (-not (Test-Path $gmPath)) { New-Item -Path $gmPath -Force | Out-Null }
             Set-ItemProperty -Path $gmPath -Name "AutoGameModeEnabled" -Value 1 -Type DWord -Force
@@ -4671,7 +4755,7 @@ $window.Add_Closing({
     if ($script:BusyOperation) {
         $isTR = ($script:Lang -eq "TR")
         $msg = if ($isTR) { "Kurulum/kaldırma işlemi devam ediyor. Yine de kapatmak istiyor musunuz?" } else { "An install/uninstall operation is running. Close anyway?" }
-        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v23", "YesNo", "Warning") -ne "Yes") {
+        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v24", "YesNo", "Warning") -ne "Yes") {
             $e.Cancel = $true
         }
     }
@@ -4734,7 +4818,7 @@ $BtnUndoLastAction.Add_Click({
 
 $BtnInstallOokla.Add_Click({
     $isTR = ($script:Lang -eq "TR")
-    Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'Ookla Speedtest CLI kuruluyor...' -ForegroundColor Cyan; winget install -e --id Ookla.Speedtest.CLI --accept-package-agreements --accept-source-agreements`""
+    Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'Ookla Speedtest CLI kuruluyor...' -ForegroundColor Cyan; winget install -e --id Ookla.Speedtest.CLI --source winget --accept-package-agreements --accept-source-agreements`""
     Write-Log ($(if ($isTR) { "Ookla Speedtest CLI kurulumu başlatıldı." } else { "Started Ookla Speedtest CLI install." })) "INFO"
 })
 
@@ -4859,7 +4943,7 @@ $BtnCustomWinget.Add_Click({
     $btnGo.Add_Click({
         $id = $tb.Text.Trim()
         if ($id) {
-            Start-Process powershell.exe -ArgumentList "-NoExit -Command `"winget install -e --id '$id' --accept-package-agreements --accept-source-agreements`""
+            Start-Process powershell.exe -ArgumentList "-NoExit -Command `"winget install -e --id '$id' --source winget --accept-package-agreements --accept-source-agreements`""
             Write-Log "Custom WinGet install: $id" "INFO"
             $w.Close()
         }
@@ -4892,7 +4976,7 @@ $BtnWifiPasswords.Add_Click({
             $out += "• $pf  →  $pw"
         }
         $body = if ($out.Count -gt 0) { $out -join "`r`n" } else { if ($isTR) { "Kayıtlı Wi-Fi ağı bulunamadı." } else { "No saved Wi-Fi profiles found." } }
-        [void][System.Windows.MessageBox]::Show($body, "ASTR WinUtil v23 — Wi-Fi", "OK", "Information")
+        [void][System.Windows.MessageBox]::Show($body, "ASTR WinUtil v24 — Wi-Fi", "OK", "Information")
     } catch { Write-Log "Wi-Fi read error: $($_.Exception.Message)" "WARN" }
 })
 
@@ -4934,8 +5018,8 @@ function Check-GitHubUpdate {
                 $timer.Stop()
                 try {
                     $remoteVer = [int]($psUpd.EndInvoke($arUpd)[0])
-                    if ($remoteVer -gt 23) {
-                        $BtnVersionNotes.Content = "v23 → v$remoteVer!"
+                    if ($remoteVer -gt 24) {
+                        $BtnVersionNotes.Content = "v24 → v$remoteVer!"
                         $BtnVersionNotes.Background = New-Brush "#166534"
                         Write-Log "Yeni sürüm mevcut: v$remoteVer (GitHub)!" "OK"
                     }
@@ -5006,7 +5090,7 @@ $BtnPlanAdvanced.Add_Click({
     } else {
         "🔴 ADVANCED (RISKY) PLAN WARNING:`r`n`r`nThis plan also selects advanced options:`r`n• Disables Hibernation (frees 15–20 GB SSD space)`r`n• Disables Print Spooler (uncheck if you own a printer!)`r`n• Disables Biometrics / Windows Hello (uncheck if used!)`r`n• Disables Search Indexing (WSearch)`r`n`r`nProceed and select this plan?"
     }
-    if ([System.Windows.MessageBox]::Show($warnMsg, "ASTR WinUtil v23", "YesNo", "Warning") -ne "Yes") { return }
+    if ([System.Windows.MessageBox]::Show($warnMsg, "ASTR WinUtil v24", "YesNo", "Warning") -ne "Yes") { return }
     Apply-TweakPlan -PlanName "İleri Seviye (Riskli)" -AccentHex "#EF4444" `
         -CheckNames @("TwRestorePoint","TwTempFiles","TwEndTaskRightClick","TwFolderDiscovery","DbExplorerHome","TwClassicRightClick","TwPowerThrottling","TwUsbPciePower","TwPrioritySep","TwGameDvrOff","TwMenuDelay","TwNagleOff","TwHiberOff","PrefDarkTheme","PrefFileExt","PrefGameMode","PrefLockScreenDisable","PrefNumLock","PrefScrollbarsVisible","PrefTaskbarCentered","PrefWindowSnapping","SvcDiagTrack","SvcWapPush","SvcSysMain","TwSearchIndexing","SvcWerSvc","SvcMapsBroker","SvcRetailDemo","SvcRemoteRegistry","SvcLfsvc","SvcSpooler","SvcWbioSrvc") `
         -HintTR "🔴 İleri Seviye plan seçildi — Uygula'ya basmadan önce yazıcı veya parmak izi kullanıyorsan ilgili 2 kutunun işaretini kaldır!" `
@@ -5096,7 +5180,7 @@ $BtnCheckLicense.Add_Click({
         $dli = (& cscript //nologo "$env:SystemRoot\System32\slmgr.vbs" /dli 2>&1 | Out-String).Trim()
         $xpr = (& cscript //nologo "$env:SystemRoot\System32\slmgr.vbs" /xpr 2>&1 | Out-String).Trim()
         $body = "$dli`r`n`r`n$xpr"
-        $title = if ($isTR) { "ASTR WinUtil v23 — Resmi Lisans Durumu" } else { "ASTR WinUtil v23 — Official License Status" }
+        $title = if ($isTR) { "ASTR WinUtil v24 — Resmi Lisans Durumu" } else { "ASTR WinUtil v24 — Official License Status" }
         [void][System.Windows.MessageBox]::Show($body, $title, "OK", "Information")
         Write-Log ($(if ($isTR) { "Resmi Windows lisans durumu sorgulandı (slmgr)." } else { "Checked official Windows license status (slmgr)." })) "OK"
     } catch { Write-Log "License check error: $($_.Exception.Message)" "WARN" }
@@ -5128,5 +5212,5 @@ $window.Add_ContentRendered({
     Check-GitHubUpdate
     Invoke-LoadSystemSummary
 })
-Write-Log "ASTR WinUtil v23 (by Ahmet Seval) hazır."
+Write-Log "ASTR WinUtil v24 (by Ahmet Seval) hazır."
 $window.ShowDialog() | Out-Null
