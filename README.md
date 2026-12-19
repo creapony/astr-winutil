@@ -1,57 +1,47 @@
-☾★ ASTR WinUtil v24
+# ☾★ ASTR WinUtil v28
 
-%100 Ücretsiz • Türkçe & İngilizce (TR / EN) • Windows 10 & Windows 11 (Home, Pro, Enterprise, LTSC)
+**%100 Ücretsiz • Türkçe & İngilizce (TR / EN) • Windows 10 & Windows 11 (Home, Pro, Enterprise, LTSC)**
 
-Sistem sağlığı ve donanım tanılama, S.M.A.R.T. disk sıcaklığı, O&O ShutUp10++ gizlilik merkezi, 182+ gerçek simgeli uygulama kurulumu/tek tıkla PC'den kaldırma, 4 hazır planlı Windows 11 ayar & servis yönetimi, DNS/hız testi, sürücü yedekleme ve resmi Windows 11 USB merkezi.
+Sistem sağlığı ve donanım tanılama, canlı CPU/RAM/Ağ izleme, S.M.A.R.T. disk sıcaklığı, O&O ShutUp10++ gizlilik merkezi, 182+ gerçek simgeli uygulama kurulumu ve 3 aşamalı PC'den kaldırma, 4 hazır planlı Windows 11 ayar & servis yönetimi, DNS/hız testi, akıllı disk temizleyici, sürücü yedekleme ve resmi Windows 11 USB merkezi.
 
-🚀 Tek Satırda Çalıştırma (Hızlı Başlangıç)
+## 🚀 Tek Satırda Çalıştırma (Hızlı Başlangıç)
 
-Başlat menüsüne sağ tıklayıp Terminal (Yönetici) veya PowerShell (Yönetici) açın ve aşağıdaki komutu yapıştırıp Enter'a basın:
+**Başlat** menüsüne sağ tıklayıp **Terminal (Yönetici)** veya **PowerShell (Yönetici)** açın ve aşağıdaki komutu yapıştırıp **Enter**'a basın:
 
-irm "https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1" | iex
+```powershell
+irm "[https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1](https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1)" | iex
+```
 
+*(PowerShell 5.1 / ExecutionPolicy yedek komutu):*
 
+```powershell
+Set-ExecutionPolicy Bypass -Scope Process -Force; iwr "[https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1](https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1)" -UseBasicParsing -OutFile "$env:TEMP\a.ps1"; [System.IO.File]::ReadAllText("$env:TEMP\a.ps1", [System.Text.Encoding]::UTF8) | iex
+```
 
-(PowerShell 5.1 / ExecutionPolicy yedek komutu):
+## ✨ Öne Çıkan Özellikler (TR)
 
-Set-ExecutionPolicy Bypass -Scope Process -Force; iwr "https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1" -UseBasicParsing -OutFile $env:TEMP\a.ps1; & $env:TEMP\a.ps1
+* **♥ Sağlık & Donanım:** Anakart/BIOS, CPU, RAM, GPU, Windows lisansı, canlı CPU/RAM/Ağ/Güç şeridi, Oyun Hazırlık denetimi, tüm disklerde S.M.A.R.T. sağlık & sıcaklık (`°C`), 10.000 puanlı PC Benchmark ve dahili Mini Görev Yöneticisi.
+* **🛡 Gizlilik (ShutUp10++):** Resmi taşınabilir O&O ShutUp10++ tek tıkla başlatıcı ve canlı Windows gizlilik durum özeti (Telemetri, Reklam ID, Copilot, Etkinlik).
+* **📦 Uygulama Kur / Kaldır:** 182+ gerçek simgeli WinGet uygulaması, otomatik WinGet + bağımlılık (`VCLibs`/`UI.Xaml`) kurtarma motoru, 4 aşamalı kurulum, 3 aşamalı kaldırma (Kayıt Defteri yedeği dahil), Başlangıç Paketi ve **PC'deki tüm programları kaldırma** penceresi.
+* **⚡ Ayarlar & Servisler:** 4 hazır plan (**Önerilen**, **Oyun**, **Laptop & Ofis**, **İleri Seviye**), `[AKTİF]` durum tarayıcı, Birleşik PC Profili (`.json`), seçili geri alma (Undo) ve 101 çift dilli açıklama balonu.
+* **🌐 DNS & Onarım:** Tek tık en hızlı DNS, Ookla/Cloudflare Speedtest, oyun ping testi, Ağ Özeti (`hosts` & açık portlar), kayıtlı Wi-Fi şifreleri ve Windows onarım araçları.
+* **🔄 Güncelleme & Yedek:** Windows Update profilleri, tek tık geri yükleme noktası, Akıllı Disk Temizleyici & En Büyük 15 Klasör, sürücü yedekleme/geri yükleme (DISM/pnputil) ve resmi Windows 11 ISO / Rufus / lisans durumu merkezi.
 
+## 🌍 English Overview
 
+**100% Free • Bilingual (TR / EN) • Windows 10 & Windows 11 (Home, Pro, Enterprise, LTSC)**
 
-✨ Öne Çıkan Özellikler (TR)
+Run in **Administrator PowerShell / Terminal**:
 
-♥ Sağlık & Donanım: Anakart/BIOS, CPU, RAM, GPU, Windows lisansı, tüm disklerde S.M.A.R.T. sağlık & sıcaklık (°C), 10.000 puanlı PC Benchmark ve dahili Mini Görev Yöneticisi.
+```powershell
+irm "[https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1](https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1)" | iex
+```
 
-🛡 Gizlilik (ShutUp10++): Resmi taşınabilir O&O ShutUp10++ tek tıkla başlatıcı.
+* **System Health & Hardware:** BIOS/CPU/RAM/GPU diagnostics, live CPU/RAM/Net/Power strip, Gaming Readiness check, per-drive S.M.A.R.T. health & temperature (`°C`), 0–10,000 PC Benchmark, and built-in Mini Task Manager.
+* **Privacy Hub:** 1-click official portable O&O ShutUp10++ launcher + live read-only Windows privacy status strip.
+* **App Installer & PC Uninstaller:** 182+ WinGet apps with automatic WinGet + dependencies (`VCLibs`/`UI.Xaml`) recovery, 4-stage installer, 3-stage uninstaller (with Registry fallback), Starter Pack, and full PC uninstaller.
+* **Windows 11 Tweaks & Services:** 4 quick plans (Recommended, Gaming, Laptop/Office, Advanced), live `[ACTIVE]` status scanner, Unified PC Setup Profile (`.json`), selective Undo, and 101 bilingual hover tooltips.
+* **DNS, Speedtest & Repair:** Auto-fastest DNS boost, Ookla/Cloudflare speedtest, gaming server ping, Network Summary (`hosts` & open ports), saved Wi-Fi passwords, and repair tools.
+* **Updates, Backup & Official Win11 Center:** Update profiles, 1-click restore point, Smart Disk Cleaner & Top 15 Largest Folders, DISM driver backup/restore, and official Microsoft Win11 ISO / Rufus / `slmgr` license check.
 
-📦 Uygulama Kur / Kaldır: 182+ gerçek simgeli WinGet uygulaması, 16 kanallı paralel simge önbelleği, Başlangıç Paketi, her kurulu uygulamada tek tıkla 🗑 kaldırma ve PC'deki tüm programları kaldırma penceresi.
-
-⚡ Ayarlar & Servisler: 4 hazır plan (Önerilen, Oyun, Laptop & Ofis, İleri Seviye), [AKTİF] durum tarayıcı, seçili geri alma (Undo) ve 91 çift dilli açıklama balonu.
-
-🌐 DNS & Onarım: Tek tık en hızlı DNS, Ookla/Cloudflare Speedtest, oyun ping testi, kayıtlı Wi-Fi şifreleri ve Windows onarım araçları.
-
-🔄 Güncelleme & Yedek: Windows Update profilleri, tek tık sürücü yedekleme/geri yükleme (DISM/pnputil) ve resmi Windows 11 ISO / Rufus / lisans durumu merkezi.
-
-🌍 English Overview
-
-100% Free • Bilingual (TR / EN) • Windows 10 & Windows 11 (Home, Pro, Enterprise, LTSC)
-
-Run in Administrator PowerShell / Terminal:
-
-irm "https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1" | iex
-
-
-
-System Health & Hardware: BIOS/CPU/RAM/GPU diagnostics, per-drive S.M.A.R.T. health & temperature (°C), 0–10,000 PC Benchmark, and built-in Mini Task Manager.
-
-Privacy Hub: 1-click official portable O&O ShutUp10++ launcher.
-
-App Installer & PC Uninstaller: 182+ WinGet apps with 16-thread cached icons, Starter Pack, inline 1-click uninstall on installed apps, and full PC uninstaller.
-
-Windows 11 Tweaks & Services: 4 quick plans (Recommended, Gaming, Laptop/Office, Advanced), live [ACTIVE] status scanner, selective Undo, and 91 bilingual hover tooltips.
-
-DNS, Speedtest & Repair: Auto-fastest DNS boost, Ookla/Cloudflare speedtest, gaming server ping, saved Wi-Fi passwords, and repair tools.
-
-Updates, Backup & Official Win11 Center: Update profiles, DISM driver backup/restore, and official Microsoft Win11 ISO / Rufus / slmgr license check.
-
-Author: Ahmet Seval
+**Author:** Ahmet Seval
