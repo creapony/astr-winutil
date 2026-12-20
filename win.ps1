@@ -1,7 +1,7 @@
 # VERSION: 27
 <#
 .SYNOPSIS
-    ASTR WinUtil v28 - Ahmet Seval imzali Windows 10/11 Hepsi-Bir-Arada Sistem Araci.
+    ASTR WinUtil v30 - Ahmet Seval imzali Windows 10/11 Hepsi-Bir-Arada Sistem Araci.
 .DESCRIPTION
     Tek dosya, sifir dis bagimlilik, %100 Ucretsiz, TR/EN, Windows PowerShell 5.1+ & 7 uyumlu WPF arayuzu.
     Asenkron baslangic, 16-is parcacikli paralel ikon onbellegi, paralel WinGet taramasi ve anlik iptal destegi.
@@ -261,7 +261,7 @@ $script:TweakMeta = @{
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ASTR WinUtil v28 — Sistem Sağlığı &amp; Donanım — by Ahmet Seval"
+        Title="ASTR WinUtil v30 — Sistem Sağlığı &amp; Donanım — by Ahmet Seval"
         Height="860" Width="1240"
         MinHeight="720" MinWidth="1020"
         WindowStartupLocation="CenterScreen"
@@ -422,7 +422,7 @@ $script:TweakMeta = @{
                                 <TextBlock Text="S" FontSize="24" FontWeight="ExtraBold" Foreground="#FFFFFF"/>
                                 <TextBlock Text="TR" FontSize="15" FontWeight="Bold" Foreground="#F1F5F9" VerticalAlignment="Bottom" Margin="2,0,0,3"/>
                             </StackPanel>
-                            <TextBlock Text="WinUtil v28 • Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
+                            <TextBlock Text="WinUtil v30 • Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Name="TxtAppSubtitle" Text="Özgün Sistem Sağlığı, Gizlilik &amp; Kurulum Merkezi" FontSize="10.2" Foreground="#94A3B8" TextWrapping="Wrap"/>
@@ -430,7 +430,7 @@ $script:TweakMeta = @{
                         <Border Name="FreeBadge" Background="#0C4A6E" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Left">
                             <TextBlock Name="FreeBadgeText" Text="100% Ücretsiz" FontSize="10" FontWeight="SemiBold" Foreground="#BAE6FD"/>
                         </Border>
-                        <Button Name="BtnVersionNotes" Content="v28" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0" ToolTip="Sürüm notlarını görüntüle"/>
+                        <Button Name="BtnVersionNotes" Content="v30" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0" ToolTip="Sürüm notlarını görüntüle"/>
                     </StackPanel>
                 </StackPanel>
 
@@ -899,6 +899,7 @@ $script:TweakMeta = @{
                                 <Button Name="BtnScanTweakStatus" Content="🔍 Mevcut Durumu Tara" Style="{StaticResource WinBtn}" Padding="9,4" FontSize="11" BorderBrush="#22C55E" Foreground="#86EFAC" Margin="0,0,8,2"/>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,2">
                                     <TextBlock Name="LblProfilesBar" Text="Araçlar:" FontSize="11" FontWeight="Bold" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <Button Name="BtnAppliedChanges" Content="📋 Değişiklikler / Geri Al" Style="{StaticResource WinBtn}" Padding="8,4" FontSize="10.5" BorderBrush="#F59E0B" Foreground="#FDE68A" Margin="0,0,5,0"/>
                                     <Button Name="BtnSaveProfile" Content="Profil Kaydet" Style="{StaticResource WinBtn}" Padding="8,4" FontSize="10.5" Margin="0,0,5,0"/>
                                     <Button Name="BtnLoadProfile" Content="Profil Yükle" Style="{StaticResource WinBtn}" Padding="8,4" FontSize="10.5" Margin="0,0,5,0"/>
                                     <Button Name="BtnCleanWingetCache" Content="WinGet &amp; Temp" Style="{StaticResource WinBtn}" Padding="8,4" FontSize="10.5" Margin="0,0,0,0"/>
@@ -982,7 +983,7 @@ $script:TweakMeta = @{
                                             <CheckBox Name="PrefHiddenFiles" Content="● Gizli Dosya ve Klasörleri Göster" IsChecked="False"/>
                                             <CheckBox Name="PrefGameMode" Content="● Windows Oyun Modu Açık" IsChecked="True"/>
                                             <CheckBox Name="PrefLockScreenDisable" Content="● Açılış Kilit Ekranını Kapat" IsChecked="False"/>
-                                            <CheckBox Name="PrefMouseAccel" Content="● Fare İvmesi (1:1 Net Nişan İçin Kapalı Tut)" IsChecked="False"/>
+                                            <CheckBox Name="PrefMouseAccel" Content="● Fare İvmesini Kapat (1:1 Net Nişan)" IsChecked="False"/>
                                             <CheckBox Name="PrefNumLock" Content="● Bilgisayar Açılınca Num Lock Açık Olsun" IsChecked="True"/>
                                             <CheckBox Name="PrefScrollbarsVisible" Content="● Kaydırma Çubukları Gizlenmesin" IsChecked="True"/>
                                             <CheckBox Name="PrefTaskbarCentered" Content="● Görev Çubuğu Simgeleri Ortada" IsChecked="True"/>
@@ -1383,7 +1384,7 @@ $names = @(
     "BtnRunShutUp10","PrivStatusBorder","LblPrivStatusTitle","BtnRefreshPrivStatus","TxtPrivTel","TxtPrivAds","TxtPrivCopilot","TxtPrivActivity","LblNetInfoTitle","BtnRefreshNetInfo","TxtNetInfoBody","BtnCopyNetInfo","BtnOpenHosts","BtnShowPorts",
     "LegInstalled","LegOutdated","LegNotInstalled","BtnCustomWinget","TxtScanStatus","LblSearch","TxtAppSearch","BtnClearSearch","BtnSaveFavs","BtnLoadFavs","LblEcoTitle","BtnEcoGaming","BtnEcoGpu","BtnStarterPack","BtnAllUninstaller","BtnScanInstalled","AppsWrapPanel",
     "BtnSelectAllApps","BtnClearApps","InstallProgressBorder","TxtInstallProgress","TxtInstallPct","BarInstallProgress","BtnCancelInstall","BtnRetryFailed","BtnCloseProgress","TxtSelectedCount","BtnUninstallApps","BtnUpgradeAllApps","BtnInstallApps",
-    "BtnSaveProfile","BtnLoadProfile","BtnCleanWingetCache","FreeBadge","FreeBadgeText","BtnVersionNotes","LblPlansBar","BtnPlanRecommended","BtnPlanGaming","BtnPlanOffice","BtnPlanAdvanced","BtnScanTweakStatus","TxtTweakSelCount","LblProfilesBar","LblTweakHint","LblEssential","SubEssential","LblPrefs","SubPrefs","LblPower","LblServicesTitle","SubServices","TwPowerThrottling","TwUsbPciePower","TwPrioritySep","TwGameDvrOff","TwMenuDelay","TwNagleOff","TwHiberOff","SvcDiagTrack","SvcWapPush","SvcSysMain","SvcWerSvc","SvcMapsBroker","SvcRetailDemo","SvcRemoteRegistry","SvcLfsvc","SvcSpooler","SvcWbioSrvc",
+    "BtnAppliedChanges","BtnSaveProfile","BtnLoadProfile","BtnCleanWingetCache","FreeBadge","FreeBadgeText","BtnVersionNotes","LblPlansBar","BtnPlanRecommended","BtnPlanGaming","BtnPlanOffice","BtnPlanAdvanced","BtnScanTweakStatus","TxtTweakSelCount","LblProfilesBar","LblTweakHint","LblEssential","SubEssential","LblPrefs","SubPrefs","LblPower","LblServicesTitle","SubServices","TwPowerThrottling","TwUsbPciePower","TwPrioritySep","TwGameDvrOff","TwMenuDelay","TwNagleOff","TwHiberOff","SvcDiagTrack","SvcWapPush","SvcSysMain","SvcWerSvc","SvcMapsBroker","SvcRetailDemo","SvcRemoteRegistry","SvcLfsvc","SvcSpooler","SvcWbioSrvc",
     "TwRestorePoint","TwTempFiles","TwDiskCleanup","TwEndTaskRightClick","TwFolderDiscovery","DbExplorerHome","TwClassicRightClick","TwSearchIndexing",
     "PrefDarkTheme","PrefFileExt","PrefHiddenFiles","PrefGameMode","PrefLockScreenDisable","PrefMouseAccel","PrefNumLock","PrefScrollbarsVisible","PrefTaskbarCentered","PrefTaskbarSearchIcon","PrefTaskbarTaskView","PrefWindowSnapping",
     "BtnUltimateEnable","BtnUltimateDisable","BtnRunTweaks","BtnAppxCleaner","BtnUndoSelected","BtnUndoLastTw","BtnResetAll","BtnSelectAllTweaks","BtnClearAllTweaks",
@@ -2268,7 +2269,7 @@ function Get-AppIconImage {
         try {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
             $wc = New-Object System.Net.WebClient
-            $wc.Headers.Add("User-Agent","ASTR-WinUtil/28")
+            $wc.Headers.Add("User-Agent","ASTR-WinUtil/30")
             $wc.DownloadFile("https://www.google.com/s2/favicons?sz=128&domain=$domain", $cachePath)
         } catch {}
     }
@@ -2328,7 +2329,7 @@ function Populate-RealAppIcons {
                         $req = [System.Net.HttpWebRequest]::Create("https://www.google.com/s2/favicons?sz=128&domain=$dom")
                         $req.Timeout = 2500
                         $req.ReadWriteTimeout = 2500
-                        $req.UserAgent = "ASTR-WinUtil/28"
+                        $req.UserAgent = "ASTR-WinUtil/30"
                         $resp = $req.GetResponse()
                         $st = $resp.GetResponseStream()
                         $fs = [System.IO.File]::Create($outPath)
@@ -2823,6 +2824,7 @@ function Set-Language {
     $BtnUpgradeAllApps.Content = if ($isTR) { "Tümünü Güncelle" } else { "Upgrade All" }
     $BtnInstallApps.Content = if ($isTR) { "Seçilenleri Kur / Güncelle" } else { "Install / Upgrade Selected" }
 
+    $BtnAppliedChanges.Content = if ($isTR) { "📋 Değişiklikler / Geri Al" } else { "📋 Applied Changes / Undo" }
     $BtnSaveProfile.Content = if ($isTR) { "Profil Kaydet (.json)" } else { "Save Profile (.json)" }
     $BtnLoadProfile.Content = if ($isTR) { "Profil Yükle" } else { "Load Profile" }
     $BtnCleanWingetCache.Content = if ($isTR) { "WinGet & Temp Önbellek Temizle" } else { "Clean WinGet & Temp Cache" }
@@ -3051,7 +3053,7 @@ function Set-Language {
     $PrefHiddenFiles.Content       = if ($isTR) { "● Gizli Dosya ve Klasörleri Göster" } else { "● Show Hidden Files & Folders" }
     $PrefGameMode.Content          = if ($isTR) { "● Windows Oyun Modu Açık" } else { "● Windows Game Mode Enabled" }
     $PrefLockScreenDisable.Content = if ($isTR) { "● Açılış Kilit Ekranını Kapat" } else { "● Skip Startup Lock Screen" }
-    $PrefMouseAccel.Content        = if ($isTR) { "● Fare İvmesi (1:1 Net Nişan İçin Kapalı Tut)" } else { "● Mouse Acceleration (Keep OFF for 1:1 Aim)" }
+    $PrefMouseAccel.Content        = if ($isTR) { "● Fare İvmesini Kapat (1:1 Net Nişan)" } else { "● Disable Mouse Acceleration (1:1 Aim)" }
     $PrefNumLock.Content           = if ($isTR) { "● Bilgisayar Açılınca Num Lock Açık Olsun" } else { "● Turn Num Lock ON at Startup" }
     $PrefScrollbarsVisible.Content = if ($isTR) { "● Kaydırma Çubukları Gizlenmesin" } else { "● Always Show Scrollbars" }
     $PrefTaskbarCentered.Content   = if ($isTR) { "● Görev Çubuğu Simgeleri Ortada" } else { "● Centered Taskbar Icons" }
@@ -3094,7 +3096,7 @@ function Set-Language {
         }
     }
 
-    # v28 yeni kontrollerin %100 TR/EN çevirisi
+    # v30 yeni kontrollerin %100 TR/EN çevirisi
     $BtnStarterPack.Content     = if ($isTR) { "⭐ Başlangıç Paketi" } else { "⭐ Starter Pack" }
     $BtnAllUninstaller.Content  = if ($isTR) { "🗑 PC'den Kaldır (Tümü)" } else { "🗑 PC Uninstaller (All)" }
     $LblPrivStatusTitle.Text    = if ($isTR) { "🔍 Mevcut Windows Gizlilik Durumu (Salt Okunur Özet)" } else { "🔍 Current Windows Privacy Status (Read-Only Summary)" }
@@ -3119,7 +3121,7 @@ function Set-Language {
     $LblTweakHint.Text          = if ($isTR) { "● Güvenli (Önerilen)   ▲ Dikkat (Kullanımına bağlı)   ■ İleri Seviye — Fareyi herhangi bir ayarın üzerine getirince sade açıklaması görünür." } else { "● Safe (Recommended)   ▲ Caution (Depends on use)   ■ Advanced — Hover over any option for a plain-language explanation." }
     $LblUpdRecTitle.Text        = if ($isTR) { "🟢 Önerilen (Güvenli)" } else { "🟢 Recommended (Safe)" }
     $LblUpdDisTitle.Text        = if ($isTR) { "🔴 Güncellemeleri Kapat (İleri Seviye)" } else { "🔴 Disable Updates (Advanced)" }
-    # v28 yeni kontrollerin %100 TR/EN çevirisi
+    # v30 yeni kontrollerin %100 TR/EN çevirisi
     $LblLiveTag.Text            = if ($isTR) { "● CANLI" } else { "● LIVE" }
     $BtnGameReadiness.Content   = if ($isTR) { "🎯 Oyun Hazırlık" } else { "🎯 Game Ready" }
     $BtnCreateRestorePoint.Content = if ($isTR) { "🛡 Geri Yükleme Noktası" } else { "🛡 Restore Point" }
@@ -3342,7 +3344,7 @@ $BtnOpenHWiNFO.Add_Click({
             } else {
                 "To safely display Fan RPM and CPU temperatures, the free official tool HWiNFO64 will be used.`r`n`r`nIt is not installed yet — install via WinGet and launch now?"
             }
-            $ans = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v28 — HWiNFO64", "YesNo", "Information")
+            $ans = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v30 — HWiNFO64", "YesNo", "Information")
             if ($ans -eq "Yes") {
                 Write-Log ($(if ($isTR) { "Lütfen bekleyin, HWiNFO64 kuruluyor..." } else { "Please wait, installing HWiNFO64..." })) "INFO"
                 $wgH = Ensure-WinGetReady; if ($wgH) { Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'ASTR WinUtil: HWiNFO64 resmi kaynaktan kuruluyor, lutfen bekleyin...' -ForegroundColor Cyan; & '$wgH' install -e --id REALiX.HWiNFO --source winget --accept-package-agreements --accept-source-agreements`"" }
@@ -3504,7 +3506,7 @@ function Ensure-WinGetReady {
     } else {
         "Microsoft WinGet (App Installer) is not installed or could not be found on this PC.`r`n`r`nDownload and install the official Microsoft WinGet package and required dependencies automatically now?"
     }
-    if ([System.Windows.MessageBox]::Show($ask, "ASTR WinUtil v28 — WinGet", "YesNo", "Question") -ne "Yes") { return $null }
+    if ([System.Windows.MessageBox]::Show($ask, "ASTR WinUtil v30 — WinGet", "YesNo", "Question") -ne "Yes") { return $null }
 
     Show-BusyOverlay -Title ($(if ($isTR) { "Resmi Microsoft WinGet Kuruluyor..." } else { "Installing Official Microsoft WinGet..." })) -Detail "Microsoft.DesktopAppInstaller + VCLibs / UI.Xaml"
     $wgTmpDir = Join-Path $env:TEMP ("ASTR_WinGetSetup_" + [guid]::NewGuid().ToString("N").Substring(0,8))
@@ -3515,7 +3517,7 @@ function Ensure-WinGetReady {
         $dlUrl = "https://aka.ms/getwinget"
         $depZipUrl = $null
         try {
-            $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/microsoft/winget-cli/releases/latest" -Headers @{ "User-Agent" = "ASTR-WinUtil/28" } -TimeoutSec 12 -ErrorAction Stop
+            $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/microsoft/winget-cli/releases/latest" -Headers @{ "User-Agent" = "ASTR-WinUtil/30" } -TimeoutSec 12 -ErrorAction Stop
             $asset = @($rel.assets | Where-Object { $_.name -like "*.msixbundle" }) | Select-Object -First 1
             if ($asset -and $asset.browser_download_url) { $dlUrl = $asset.browser_download_url }
             $depAsset = @($rel.assets | Where-Object { $_.name -like "*Dependencies*.zip" }) | Select-Object -First 1
@@ -3766,7 +3768,7 @@ $BtnInstallApps.Add_Click({
             $TxtInstallProgress.Text = if ($isTR) { "✕ İptal edildi ($okCnt/$total tamamlandı • ${totSec}sn)" } else { "✕ Canceled ($okCnt/$total done • ${totSec}s)" }
             if ($installedThisRun.Count -gt 0) {
                 $rbMsg = if ($isTR) { "İptal edildi. Bu turda yeni kurulan $($installedThisRun.Count) uygulama geri alınsın (kaldırılsın) mı?" } else { "Canceled. Roll back (uninstall) $($installedThisRun.Count) app(s) installed in this batch?" }
-                if ([System.Windows.MessageBox]::Show($rbMsg, "ASTR WinUtil v28", "YesNo", "Question") -eq "Yes") {
+                if ([System.Windows.MessageBox]::Show($rbMsg, "ASTR WinUtil v30", "YesNo", "Question") -eq "Yes") {
                     foreach ($ra in $installedThisRun) {
                         $null = Invoke-WinGetNonBlocking -ArgList @("uninstall","-e","--id",$ra.Id,"--silent","--accept-source-agreements")
                         Write-Log "Rollback uninstalled: $($ra.Name)" "INFO"
@@ -3814,7 +3816,7 @@ $BtnSaveProfile.Add_Click({
             if ($upAd) { $dnsList = @((Get-DnsClientServerAddress -InterfaceIndex $upAd.ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue).ServerAddresses) }
         } catch {}
         $profObj = @{
-            Tool      = "ASTR WinUtil v28"
+            Tool      = "ASTR WinUtil v30"
             Author    = "Ahmet Seval"
             SavedAt   = (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
             Apps      = $selApps
@@ -3856,7 +3858,7 @@ $BtnLoadProfile.Add_Click({
             if ($d.ActiveDns -and @($d.ActiveDns).Count -gt 0) {
                 $dnsStr = (@($d.ActiveDns) -join ", ")
                 $askDns = if ($isTR) { "Profilde kayıtlı DNS sunucuları ($dnsStr) şimdi uygulansın mı?" } else { "Apply saved DNS servers ($dnsStr) from this profile now?" }
-                if ([System.Windows.MessageBox]::Show($askDns, "ASTR WinUtil v28", "YesNo", "Question") -eq "Yes") {
+                if ([System.Windows.MessageBox]::Show($askDns, "ASTR WinUtil v30", "YesNo", "Question") -eq "Yes") {
                     Set-QuickDns "Profil DNS" @($d.ActiveDns)
                 }
             }
@@ -3921,7 +3923,7 @@ $script:V5Tooltips = @{
     "SvcWbioSrvc"           = @{ TR="👆 DİKKAT: Parmak izi veya yüz tanıma (Windows Hello) kullanıyorsan işaretleme! Kullanmıyorsan güvenle kapatabilirsin."; EN="👆 CAUTION: Leave unchecked if you use fingerprint or Windows Hello face sign-in." }
 
     # --- Global Üst/Yan Butonlar & Araçlar (TR/EN Tam Çift Dil) ---
-    "BtnVersionNotes"       = @{ TR="✨ ASTR WinUtil v28 yeniliklerini ve sürüm notlarını görüntüle."; EN="✨ View ASTR WinUtil v28 changelog and release notes." }
+    "BtnVersionNotes"       = @{ TR="✨ ASTR WinUtil v30 yeniliklerini ve sürüm notlarını görüntüle."; EN="✨ View ASTR WinUtil v30 changelog and release notes." }
     "BtnThemeCycle"         = @{ TR="🎨 Temalar arasında geçiş yap: Türkiye ☾★ → Koyu → Açık → Oto."; EN="🎨 Cycle themes: Turkey ☾★ → Dark → Light → Auto." }
     "BtnZoomOut"            = @{ TR="🔍 Yazı ve arayüz boyutunu küçült (Ctrl + Fare Tekerleği de çalışır)."; EN="🔍 Zoom out interface (Ctrl + Mouse Wheel also works)." }
     "BtnZoomReset"          = @{ TR="🔄 Arayüz yakınlaştırmasını %100 varsayılana sıfırla."; EN="🔄 Reset UI zoom back to 100%." }
@@ -3955,6 +3957,7 @@ $script:V5Tooltips = @{
     "BtnScanBigFolders"     = @{ TR="📊 C: sürücüsünde en çok yer kaplayan ilk 15 klasörü hızlıca listeler ve tek tıkla klasörü açmanı sağlar."; EN="📊 Quickly lists the top 15 largest folders on C: with 1-click Explorer access." }
     "BtnRunTweaks"          = @{ TR="✅ İşaretlediğin tüm ince ayar, tercih ve servis değişikliklerini güvenle uygular."; EN="✅ Safely applies all checked tweaks, preferences, and service changes." }
     "BtnAppxCleaner"        = @{ TR="🧹 Windows ile gelen gereksiz ön yüklü mağaza (AppX) uygulamalarını seçerek kaldırmanı sağlar."; EN="🧹 Lets you pick and remove unwanted pre-installed Windows Store (AppX) bloatware." }
+    "BtnAppliedChanges"     = @{ TR="📋 Bilgisayarda uygulanan tüm ayar ve servisleri tek pencerede listeler; istediğini tek tıkla tek tek geri alabilirsin."; EN="📋 Lists every active tweak & service in one window so you can revert any item individually with one click." }
     "BtnUndoSelected"       = @{ TR="↩ Yalnızca şu an işaretli olan ayarları Windows varsayılanına geri döndürür."; EN="↩ Reverts ONLY the currently checked settings back to Windows defaults." }
     "BtnUndoLastTw"         = @{ TR="↩ Yaptığın en son kayıt defteri veya ayar değişikliğini tek tıkla geri alır."; EN="↩ Undoes the single most recent registry or setting change." }
     "BtnResetAll"           = @{ TR="🔄 Tüm ince ayar ve servisleri format sonrası temiz Windows varsayılanlarına döndürür."; EN="🔄 Restores all tweaks and services back to clean post-format Windows defaults." }
@@ -4053,7 +4056,22 @@ $BtnTestDns.Add_Click({
 })
 
 $BtnRunTweaks.Add_Click({
-    if ($TwRestorePoint.IsChecked -and (Need-Admin "Restore Point")) { Invoke-CreateSafeRestorePoint "ASTR WinUtil v28 (Ayarlar)" }
+    $isTR = ($script:Lang -eq "TR")
+    $appliedCnt = @(Get-LogicalCheckBoxes $TabTweaks | Where-Object { $_.IsChecked }).Count
+    if ($appliedCnt -eq 0) {
+        $ProfileInfoBorder.BorderBrush = New-Brush "#F59E0B"
+        $LblTweakHint.Text = if ($isTR) { "⚠ Uygulamak için önce en az bir ayar seçin veya üstten bir Hazır Plan seçin." } else { "⚠ Select at least one tweak or choose a preset plan above first." }
+        Write-Log ($(if ($isTR) { "Uygulanacak ayar seçilmedi." } else { "No tweaks selected to apply." })) "WARN"
+        return
+    }
+    $origBtnTxt = $BtnRunTweaks.Content
+    $BtnRunTweaks.IsEnabled = $false
+    $BtnRunTweaks.Content = if ($isTR) { "⏳ Uygulanıyor ($appliedCnt)..." } else { "⏳ Applying ($appliedCnt)..." }
+    $ProfileInfoBorder.BorderBrush = New-Brush "#38BDF8"
+    $LblTweakHint.Text = if ($isTR) { "⏳ $appliedCnt seçili ayar ve servis uygulanıyor, lütfen bekleyin..." } else { "⏳ Applying $appliedCnt selected tweak(s) & service(s), please wait..." }
+    Update-UI
+    try {
+    if ($TwRestorePoint.IsChecked -and (Need-Admin "Restore Point")) { Invoke-CreateSafeRestorePoint "ASTR WinUtil v30 (Ayarlar)" }
     if ($TwTempFiles.IsChecked) { Get-ChildItem $env:TEMP -Recurse -Force -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer -and $_.LastWriteTime -lt (Get-Date).AddDays(-1) } | ForEach-Object { Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue }; Write-Log "Temp cleaned." "OK" }
     if ($TwEndTaskRightClick.IsChecked) { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings" "TaskbarEndTask" 1 }
     if ($TwFolderDiscovery.IsChecked) { Set-Reg "HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell" "FolderType" "NotSpecified" "String" }
@@ -4068,7 +4086,7 @@ $BtnRunTweaks.Add_Click({
     if ($PrefFileExt.IsChecked)           { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "HideFileExt" 0 }
     if ($PrefHiddenFiles.IsChecked)       { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "Hidden" 1 }
     if ($PrefGameMode.IsChecked)          { Set-Reg "HKCU:\Software\Microsoft\GameBar" "AutoGameModeEnabled" 1 }
-    if ($PrefMouseAccel.IsChecked)        { Set-Reg "HKCU:\Control Panel\Mouse" "MouseSpeed" "1" "String" }
+    if ($PrefMouseAccel.IsChecked)        { Set-Reg "HKCU:\Control Panel\Mouse" "MouseSpeed" "0" "String"; Set-Reg "HKCU:\Control Panel\Mouse" "MouseThreshold1" "0" "String"; Set-Reg "HKCU:\Control Panel\Mouse" "MouseThreshold2" "0" "String" }
     if ($PrefNumLock.IsChecked)           { Set-Reg "HKCU:\Control Panel\Keyboard" "InitialKeyboardIndicators" "2" "String" }
     if ($PrefScrollbarsVisible.IsChecked) { Set-Reg "HKCU:\Control Panel\Accessibility" "DynamicScrollbars" 0 }
     if ($PrefTaskbarCentered.IsChecked)   { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "TaskbarAl" 1 }
@@ -4086,46 +4104,46 @@ $BtnRunTweaks.Add_Click({
     foreach ($svcMap in @(@{B=$SvcDiagTrack;S="DiagTrack"},@{B=$SvcWapPush;S="dmwappushservice"},@{B=$SvcSysMain;S="SysMain"},@{B=$SvcWerSvc;S="WerSvc"},@{B=$SvcMapsBroker;S="MapsBroker"},@{B=$SvcRetailDemo;S="RetailDemo"},@{B=$SvcRemoteRegistry;S="RemoteRegistry"},@{B=$SvcLfsvc;S="lfsvc"},@{B=$SvcSpooler;S="Spooler"},@{B=$SvcWbioSrvc;S="WbioSrvc"})) {
         if ($svcMap.B.IsChecked -and (Need-Admin $svcMap.S)) { Stop-Service $svcMap.S -Force -ErrorAction SilentlyContinue; Set-Service $svcMap.S -StartupType Disabled -ErrorAction SilentlyContinue; Write-Log "$($svcMap.S) disabled." "OK" }
     }
-    Write-Log "Tweaks applied." "DONE"
+    $appliedBoxNames = @(Get-LogicalCheckBoxes $TabTweaks | Where-Object { $_.IsChecked -and $_.Name } | ForEach-Object { $_.Name })
+    if (Get-Command Save-AppliedTweakHistory -ErrorAction SilentlyContinue) { Save-AppliedTweakHistory -AddKeys $appliedBoxNames }
+    $BtnScanTweakStatus.RaiseEvent((New-Object System.Windows.RoutedEventArgs([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+    $ProfileInfoBorder.BorderBrush = New-Brush "#22C55E"
+    $LblTweakHint.Text = if ($isTR) { "✓ $appliedCnt ayar başarıyla uygulandı ve [AKTİF] durumları güncellendi — tam etki için yeniden başlatma önerilir." } else { "✓ $appliedCnt tweak(s) applied and [ACTIVE] status refreshed — a reboot is recommended for full effect." }
+    Write-Log ($(if ($isTR) { "$appliedCnt ayar başarıyla uygulandı ve durumlar doğrulandı." } else { "$appliedCnt tweak(s) applied and verified." })) "DONE"
+    } finally {
+        $BtnRunTweaks.Content = $origBtnTxt
+        $BtnRunTweaks.IsEnabled = $true
+    }
 })
 
 $BtnUndoSelected.Add_Click({
     $isTR = ($script:Lang -eq "TR")
-    $isWin11 = ([System.Environment]::OSVersion.Version.Build -ge 22000)
-    $defAlign = if ($isWin11) { 1 } else { 0 }  # Win11 centered (1), Win10 left (0)
-    $cnt = 0
-    # Bakım & İnce Ayarlar
-    if ($TwEndTaskRightClick.IsChecked) { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings" "TaskbarEndTask" 0; $cnt++ }
-    if ($TwFolderDiscovery.IsChecked) { Remove-RegValue "HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell" "FolderType"; $cnt++ }
-    if ($DbExplorerHome.IsChecked) { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer" "LaunchTo" 2; $cnt++ }
-    if ($TwClassicRightClick.IsChecked -and (Test-Path "HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}")) { Remove-Item "HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" -Recurse -Force -ErrorAction SilentlyContinue; $cnt++ }
-    if ($TwSearchIndexing.IsChecked -and (Need-Admin "WSearch")) { Set-Service WSearch -StartupType Automatic -ErrorAction SilentlyContinue; Start-Service WSearch -ErrorAction SilentlyContinue; $cnt++ }
-    if ($TwPowerThrottling.IsChecked -and (Need-Admin "PowerThrottling")) { Set-Reg "HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling" "PowerThrottlingOff" 0; $cnt++ }
-    if ($TwUsbPciePower.IsChecked -and (Need-Admin "PCIe/USB")) { try { powercfg /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 1 2>&1|Out-Null; powercfg /setacvalueindex SCHEME_CURRENT 501a4d13-42af-4429-9fd1-a8218c268e20 ee12f906-d277-404b-b6da-e5fa1a576df5 1 2>&1|Out-Null; powercfg /S SCHEME_CURRENT 2>&1|Out-Null } catch {}; $cnt++ }
-    if ($TwNagleOff.IsChecked -and (Need-Admin "Nagle")) { Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces" -ErrorAction SilentlyContinue | ForEach-Object { Remove-RegValue $_.PSPath "TcpAckFrequency"; Remove-RegValue $_.PSPath "TCPNoDelay" }; $cnt++ }
-    if ($TwPrioritySep.IsChecked -and (Need-Admin "Win32PrioritySeparation")) { Set-Reg "HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl" "Win32PrioritySeparation" 2; $cnt++ }
-    if ($TwGameDvrOff.IsChecked) { Set-Reg "HKCU:\System\GameConfigStore" "GameDVR_Enabled" 1; Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR" "AppCaptureEnabled" 1; $cnt++ }
-    if ($TwMenuDelay.IsChecked) { Set-Reg "HKCU:\Control Panel\Desktop" "MenuShowDelay" "400" "String"; Set-Reg "HKCU:\Control Panel\Accessibility\StickyKeys" "Flags" "510" "String"; $cnt++ }
-    if ($TwHiberOff.IsChecked -and (Need-Admin "Hibernation")) { try { powercfg -h on 2>&1 | Out-Null } catch {}; $cnt++ }
-    # Sistem Tercihleri (sadece işaretli olanlar Windows varsayılanına döner!)
-    if ($PrefDarkTheme.IsChecked)   { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" "AppsUseLightTheme" 1; Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" "SystemUsesLightTheme" 1; $cnt++ }
-    if ($PrefFileExt.IsChecked)     { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "HideFileExt" 1; $cnt++ }
-    if ($PrefHiddenFiles.IsChecked) { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "Hidden" 2; $cnt++ }
-    if ($PrefTaskbarCentered.IsChecked) { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "TaskbarAl" $defAlign; $cnt++ }
-    if ($PrefTaskbarSearchIcon.IsChecked)  { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Search" "SearchboxTaskbarMode" 2; $cnt++ }
-    if ($PrefTaskbarTaskView.IsChecked)    { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "ShowTaskViewButton" 1; $cnt++ }
-    if ($PrefWindowSnapping.IsChecked)        { Set-Reg "HKCU:\Control Panel\Desktop" "WindowArrangementActive" "1" "String"; $cnt++ }
-    if ($PrefMouseAccel.IsChecked)        { Set-Reg "HKCU:\Control Panel\Mouse" "MouseSpeed" "1" "String"; $cnt++ }
-    if ($PrefGameMode.IsChecked)          { Set-Reg "HKCU:\Software\Microsoft\GameBar" "AutoGameModeEnabled" 1; $cnt++ }
-    if ($PrefLockScreenDisable.IsChecked) { Remove-RegValue "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization" "NoLockScreen"; $cnt++ }
-    if ($PrefNumLock.IsChecked)           { Set-Reg "HKCU:\Control Panel\Keyboard" "InitialKeyboardIndicators" "0" "String"; $cnt++ }
-    if ($PrefScrollbarsVisible.IsChecked) { Set-Reg "HKCU:\Control Panel\Accessibility" "DynamicScrollbars" 1; $cnt++ }
-    # Servisler
-    foreach ($svcMap in @(@{B=$SvcDiagTrack;S="DiagTrack"},@{B=$SvcWapPush;S="dmwappushservice"},@{B=$SvcSysMain;S="SysMain"},@{B=$SvcWerSvc;S="WerSvc"},@{B=$SvcMapsBroker;S="MapsBroker"},@{B=$SvcRetailDemo;S="RetailDemo"},@{B=$SvcRemoteRegistry;S="RemoteRegistry"},@{B=$SvcLfsvc;S="lfsvc"},@{B=$SvcSpooler;S="Spooler"},@{B=$SvcWbioSrvc;S="WbioSrvc"})) {
-        if ($svcMap.B.IsChecked -and (Need-Admin $svcMap.S)) { Set-Service $svcMap.S -StartupType Manual -ErrorAction SilentlyContinue; $cnt++ }
+    $checkedBoxes = @(Get-LogicalCheckBoxes $TabTweaks | Where-Object { $_.IsChecked -and $_.Name })
+    if ($checkedBoxes.Count -eq 0) {
+        $ProfileInfoBorder.BorderBrush = New-Brush "#F59E0B"
+        $LblTweakHint.Text = if ($isTR) { "⚠ Geri almak için önce ayar seçin veya üstten '📋 Değişiklikler / Geri Al' penceresini açın." } else { "⚠ Select tweaks to undo first, or open '📋 Applied Changes / Undo' above." }
+        Write-Log ($(if ($isTR) { "Geri alınacak ayar seçilmedi." } else { "No tweaks selected to undo." })) "WARN"
+        return
     }
-    Write-Log ($(if ($isTR) { "Yalnızca seçili $cnt ayar Windows varsayılanına geri alındı." } else { "Restored $cnt selected setting(s) to Windows defaults." })) "DONE"
+    $revertedNames = New-Object System.Collections.Generic.List[string]
+    foreach ($cb in $checkedBoxes) {
+        $revLabel = Invoke-UndoSingleTweak -Key $cb.Name
+        if ($revLabel) {
+            [void]$revertedNames.Add($revLabel)
+            Write-Log ($(if ($isTR) { "↩ Geri alındı: $revLabel" } else { "↩ Reverted: $revLabel" })) "OK"
+        }
+    }
+    $BtnScanTweakStatus.RaiseEvent((New-Object System.Windows.RoutedEventArgs([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
     Update-UndoCountLabel
+    if ($revertedNames.Count -gt 0) {
+        $preview = if ($revertedNames.Count -le 4) { $revertedNames -join ", " } else { (($revertedNames[0..3]) -join ", ") + $(if ($isTR) { " (+$($revertedNames.Count - 4) diğer)" } else { " (+$($revertedNames.Count - 4) more)" }) }
+        $ProfileInfoBorder.BorderBrush = New-Brush "#F59E0B"
+        $LblTweakHint.Text = if ($isTR) { "↩ Geri alındı ($($revertedNames.Count)): $preview" } else { "↩ Reverted ($($revertedNames.Count)): $preview" }
+        Write-Log ($(if ($isTR) { "Toplam $($revertedNames.Count) ayar geri alındı: $($revertedNames -join ', ')" } else { "Reverted $($revertedNames.Count) setting(s): $($revertedNames -join ', ')" })) "DONE"
+    } else {
+        $ProfileInfoBorder.BorderBrush = New-Brush "#94A3B8"
+        $LblTweakHint.Text = if ($isTR) { "Seçili kutular tek seferlik araç (Yedek/Temp/Disk Temizleyici) olduğu için geri alınacak kayıt defteri değişikliği yok." } else { "Selected items are one-time tools (Backup/Temp/Disk Cleanup) with no reversible setting." }
+    }
 })
 $BtnResetAll.Add_Click({
     $isTR = ($script:Lang -eq "TR")
@@ -4137,7 +4155,7 @@ $BtnResetAll.Add_Click({
     } else {
         "Restore fresh post-format $osLabel defaults?`r`n• Taskbar alignment: $(if($isWin11){'Center'}else{'Left'})`r`n• Search & Task View icons: ON`r`n• Classic right-click menu: OFF`r`n• Power plan: Balanced`r`n• Services & tweaks: Standard Windows defaults`r`n`r`nContinue?"
     }
-    if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v28", "YesNo", "Warning") -ne "Yes") { return }
+    if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v30", "YesNo", "Warning") -ne "Yes") { return }
 
     Show-BusyOverlay -Title ($(if ($isTR) { "$osLabel ilk haline döndürülüyor..." } else { "Restoring fresh $osLabel defaults..." })) -Detail ($(if ($isTR) { "Lütfen bekleyin, korumalı anahtarlar güvenle atlanır." } else { "Please wait, protected keys are safely skipped." }))
     try {
@@ -4169,13 +4187,17 @@ $BtnResetAll.Add_Click({
                 try { Set-Service -Name $svcName -StartupType Manual -ErrorAction SilentlyContinue } catch {}
             }
         }
+        try { if (Test-Path $script:AppliedTweaksPath) { Remove-Item $script:AppliedTweaksPath -Force -ErrorAction SilentlyContinue } } catch {}
+        $BtnScanTweakStatus.RaiseEvent((New-Object System.Windows.RoutedEventArgs([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+        $ProfileInfoBorder.BorderBrush = New-Brush "#22C55E"
+        $LblTweakHint.Text = if ($isTR) { "✓ $osLabel format sonrası ilk haline döndürüldü ve değişiklik geçmişi temizlendi." } else { "✓ Restored fresh $osLabel defaults and cleared change history." }
         Write-Log ($(if ($isTR) { "$osLabel format sonrası ilk haline döndürüldü!" } else { "Restored fresh $osLabel defaults!" })) "DONE"
     } finally {
         Hide-BusyOverlay
         Update-UndoCountLabel
     }
     $askExp = if ($isTR) { "Görsel değişikliklerin (görev çubuğu hizalaması vb.) hemen uygulanması için Masaüstü Arayüzü (explorer.exe) 1-2 saniyeliğine yenilensin mi?" } else { "Refresh Desktop UI (explorer.exe) now so visual changes apply immediately?" }
-    if ([System.Windows.MessageBox]::Show($askExp, "ASTR WinUtil v28", "YesNo", "Question") -eq "Yes") {
+    if ([System.Windows.MessageBox]::Show($askExp, "ASTR WinUtil v30", "YesNo", "Question") -eq "Yes") {
         Restart-ExplorerNow
     }
 })
@@ -4352,7 +4374,7 @@ $BtnRunSpeedTest.Add_Click({
         } catch {}
 
         $req = [System.Net.HttpWebRequest]::Create("https://speed.cloudflare.com/__down?bytes=50000000")
-        $req.UserAgent = "ASTR-WinUtil/28"
+        $req.UserAgent = "ASTR-WinUtil/30"
         $req.Timeout = 15000
         $resp = $req.GetResponse()
         $stream = $resp.GetResponseStream()
@@ -4417,7 +4439,7 @@ $BtnToggleLog.Add_Click({
 $BtnAllUninstaller.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     $uWin = New-Object System.Windows.Window
-    $uWin.Title = if ($isTR) { "ASTR WinUtil v28 — Yüklü Uygulamaları Kaldır (Tüm PC)" } else { "ASTR WinUtil v28 — Uninstall Installed Apps (Full PC)" }
+    $uWin.Title = if ($isTR) { "ASTR WinUtil v30 — Yüklü Uygulamaları Kaldır (Tüm PC)" } else { "ASTR WinUtil v30 — Uninstall Installed Apps (Full PC)" }
     $uWin.Width = 780; $uWin.Height = 600
     $uWin.WindowStartupLocation = "CenterOwner"; $uWin.Owner = $window
     $uWin.Background = New-Brush "#111318"; $uWin.Foreground = New-Brush "#F1F5F9"
@@ -4516,7 +4538,7 @@ $BtnAllUninstaller.Add_Click({
             $btnDel.Add_Click({
                 $a = $this.Tag
                 $qMsg = if ($script:Lang -eq "TR") { "'$($a.Name)' uygulamasını kaldırmak istiyor musunuz?" } else { "Uninstall '$($a.Name)'?" }
-                if ([System.Windows.MessageBox]::Show($qMsg, "ASTR WinUtil v28", "YesNo", "Warning") -ne "Yes") { return }
+                if ([System.Windows.MessageBox]::Show($qMsg, "ASTR WinUtil v30", "YesNo", "Warning") -ne "Yes") { return }
                 try {
                     Write-Log "Kaldırılıyor: $($a.Name)..." "INFO"
                     $cmdLine = $a.Cmd.Trim()
@@ -4565,7 +4587,7 @@ $BtnUninstallApps.Add_Click({
     } else {
         "Uninstall $($sel.Count) selected app(s) from this PC?`r`n`r`n$namesStr"
     }
-    $res = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v28", "YesNo", "Warning")
+    $res = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v30", "YesNo", "Warning")
     if ($res -ne "Yes") { return }
     if (-not (Ensure-WinGetReady)) { return }
 
@@ -4733,7 +4755,7 @@ $BtnExportReport.Add_Click({
     try {
         $lines = @(
             "==========================================================",
-            "  ASTR WinUtil v28 — Sistem & Performans Raporu",
+            "  ASTR WinUtil v30 — Sistem & Performans Raporu",
             "  Tarih / Date: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
             "  Bilgisayar  : $env:COMPUTERNAME",
             "==========================================================",
@@ -5008,7 +5030,7 @@ $BtnVersionNotes.Add_Click({
         } else {
             "A newer version is available on GitHub: ASTR WinUtil v$($script:RemoteNewVersion)!`r`n`r`nClose this window and relaunch directly with the latest version now?"
         }
-        if ([System.Windows.MessageBox]::Show($updMsg, "ASTR WinUtil v28", "YesNo", "Question") -eq "Yes") {
+        if ([System.Windows.MessageBox]::Show($updMsg, "ASTR WinUtil v30", "YesNo", "Question") -eq "Yes") {
             $cmd = "irm 'https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1?v=$($script:RemoteNewVersion)' | iex"
             Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"$cmd`"" -Verb RunAs
             $window.Close()
@@ -5016,11 +5038,11 @@ $BtnVersionNotes.Add_Click({
         }
     }
     $notes = if ($isTR) {
-        "ASTR WinUtil v28 — Yenilikler:`r`n• Evrensel WinGet Kurtarma Motoru (PATH + WindowsApps tarama, eksikse tek tıkla resmi WinGet kurulumu, source reset --force & --scope user)`r`n• Ayarlar sekmesinde yalnızca işaretli tercihlerin uygulanması (işaretsizler mevcut ayarları ezmez)`r`n• DISM sürücü yedekleme/geri yükleme & Tüm PC Kaldırıcı boşluklu yol koruması`r`n• OneDrive Masaüstü, Türkçe CP857 Wi-Fi şifreleri & dil bağımsız Canlı CPU yedeği`r`n• Görsel & UX Cilası: Tek satır Ekosistem çubuğu, Gizlilik canlı durum özeti, DNS sekmesi Ağ Özeti/Hosts/Portlar kartı, tıklanabilir Güç Planı & 0 kırık emoji"
+        "ASTR WinUtil v30 — Yenilikler:`r`n• Evrensel WinGet Kurtarma Motoru (PATH + WindowsApps tarama, eksikse tek tıkla resmi WinGet kurulumu, source reset --force & --scope user)`r`n• Ayarlar sekmesinde yalnızca işaretli tercihlerin uygulanması (işaretsizler mevcut ayarları ezmez)`r`n• DISM sürücü yedekleme/geri yükleme & Tüm PC Kaldırıcı boşluklu yol koruması`r`n• OneDrive Masaüstü, Türkçe CP857 Wi-Fi şifreleri & dil bağımsız Canlı CPU yedeği`r`n• Görsel & UX Cilası: Tek satır Ekosistem çubuğu, Gizlilik canlı durum özeti, DNS sekmesi Ağ Özeti/Hosts/Portlar kartı, tıklanabilir Güç Planı & 0 kırık emoji"
     } else {
-        "ASTR WinUtil v28 — What's New:`r`n• Universal WinGet Recovery Engine (PATH + WindowsApps discovery, 1-click official WinGet bootstrap, source reset --force & --scope user)`r`n• Tweaks engine now applies ONLY checked preferences (never overwrites unchecked user settings)`r`n• Space-safe DISM driver backup/restore & Full PC Uninstaller quote protection`r`n• OneDrive Desktop, Turkish CP857 Wi-Fi password & locale-safe Live CPU fallback`r`n• Visual & UX Polish: Single-row Ecosystem bar, live Privacy status strip, Network Summary/Hosts/Ports card, clickable Power Plan & zero broken emojis"
+        "ASTR WinUtil v30 — What's New:`r`n• Universal WinGet Recovery Engine (PATH + WindowsApps discovery, 1-click official WinGet bootstrap, source reset --force & --scope user)`r`n• Tweaks engine now applies ONLY checked preferences (never overwrites unchecked user settings)`r`n• Space-safe DISM driver backup/restore & Full PC Uninstaller quote protection`r`n• OneDrive Desktop, Turkish CP857 Wi-Fi password & locale-safe Live CPU fallback`r`n• Visual & UX Polish: Single-row Ecosystem bar, live Privacy status strip, Network Summary/Hosts/Ports card, clickable Power Plan & zero broken emojis"
     }
-    [void][System.Windows.MessageBox]::Show($notes, "ASTR WinUtil v28", "OK", "Information")
+    [void][System.Windows.MessageBox]::Show($notes, "ASTR WinUtil v30", "OK", "Information")
 })
 
 $BtnOemKey.Add_Click({
@@ -5030,7 +5052,7 @@ $BtnOemKey.Add_Click({
         if (-not $key) { $key = if ($isTR) { "BIOS'ta gömülü OEM anahtar bulunamadı." } else { "No OEM product key embedded in BIOS." } }
         else { [System.Windows.Clipboard]::SetText($key) }
         $msg = if ($isTR) { "OEM Ürün Anahtarı:`r`n$key`r`n`r`n(Anahtar varsa panoya kopyalandı.)" } else { "OEM Product Key:`r`n$key`r`n`r`n(Copied to clipboard if found.)" }
-        [void][System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v28", "OK", "Information")
+        [void][System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v30", "OK", "Information")
     } catch {
         Write-Log "OEM key read error: $($_.Exception.Message)" "WARN"
     }
@@ -5050,7 +5072,7 @@ $BtnGameModeHags.Add_Click({
         } else {
             "Gaming Stack Status:`r`n• HAGS (GPU Scheduling): $hTxt`r`n• Windows Game Mode: $gTxt`r`n`r`nEnable both now? (HAGS requires restart.)"
         }
-        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v28", "YesNo", "Question") -eq "Yes") {
+        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v30", "YesNo", "Question") -eq "Yes") {
             Set-ItemProperty -Path $hagsPath -Name "HwSchMode" -Value 2 -Type DWord -Force
             if (-not (Test-Path $gmPath)) { New-Item -Path $gmPath -Force | Out-Null }
             Set-ItemProperty -Path $gmPath -Name "AutoGameModeEnabled" -Value 1 -Type DWord -Force
@@ -5152,7 +5174,7 @@ $window.Add_Closing({
     if ($script:BusyOperation) {
         $isTR = ($script:Lang -eq "TR")
         $msg = if ($isTR) { "Kurulum/kaldırma işlemi devam ediyor. Yine de kapatmak istiyor musunuz?" } else { "An install/uninstall operation is running. Close anyway?" }
-        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v28", "YesNo", "Warning") -ne "Yes") {
+        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v30", "YesNo", "Warning") -ne "Yes") {
             $e.Cancel = $true
         }
     }
@@ -5375,7 +5397,7 @@ $BtnWifiPasswords.Add_Click({
             $out += "• $pf  →  $pw"
         }
         $body = if ($out.Count -gt 0) { $out -join "`r`n" } else { if ($isTR) { "Kayıtlı Wi-Fi ağı bulunamadı." } else { "No saved Wi-Fi profiles found." } }
-        [void][System.Windows.MessageBox]::Show($body, "ASTR WinUtil v28 — Wi-Fi", "OK", "Information")
+        [void][System.Windows.MessageBox]::Show($body, "ASTR WinUtil v30 — Wi-Fi", "OK", "Information")
     } catch { Write-Log "Wi-Fi read error: $($_.Exception.Message)" "WARN" }
 })
 
@@ -5398,7 +5420,7 @@ function Check-GitHubUpdate {
                 $req = [System.Net.HttpWebRequest]::Create("https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1")
                 $req.Timeout = 4000
                 $req.ReadWriteTimeout = 4000
-                $req.UserAgent = "ASTR-WinUtil/28"
+                $req.UserAgent = "ASTR-WinUtil/30"
                 $resp = $req.GetResponse()
                 $sr = New-Object System.IO.StreamReader($resp.GetResponseStream(), [System.Text.Encoding]::UTF8)
                 $buf = New-Object char[] 512
@@ -5419,9 +5441,9 @@ function Check-GitHubUpdate {
                     $remoteVer = [int]($psUpd.EndInvoke($arUpd)[0])
                     if ($remoteVer -gt 27) {
                         $script:RemoteNewVersion = $remoteVer
-                        $BtnVersionNotes.Content = "v28 → v$remoteVer!"
+                        $BtnVersionNotes.Content = "v30 → v$remoteVer!"
                         $BtnVersionNotes.Background = New-Brush "#166534"
-                        Write-Log "Yeni sürüm mevcut: v$remoteVer (Güncellemek için yeşil v28 rozetine tıklayın)!" "OK"
+                        Write-Log "Yeni sürüm mevcut: v$remoteVer (Güncellemek için yeşil v30 rozetine tıklayın)!" "OK"
                     }
                 } catch {}
                 finally { try { $psUpd.Dispose() } catch {} }
@@ -5490,7 +5512,7 @@ $BtnPlanAdvanced.Add_Click({
     } else {
         "🔴 ADVANCED (RISKY) PLAN WARNING:`r`n`r`nThis plan also selects advanced options:`r`n• Disables Hibernation (frees 15–20 GB SSD space)`r`n• Disables Print Spooler (uncheck if you own a printer!)`r`n• Disables Biometrics / Windows Hello (uncheck if used!)`r`n• Disables Search Indexing (WSearch)`r`n`r`nProceed and select this plan?"
     }
-    if ([System.Windows.MessageBox]::Show($warnMsg, "ASTR WinUtil v28", "YesNo", "Warning") -ne "Yes") { return }
+    if ([System.Windows.MessageBox]::Show($warnMsg, "ASTR WinUtil v30", "YesNo", "Warning") -ne "Yes") { return }
     Apply-TweakPlan -PlanName "İleri Seviye (Riskli)" -AccentHex "#EF4444" `
         -CheckNames @("TwRestorePoint","TwTempFiles","TwEndTaskRightClick","TwFolderDiscovery","DbExplorerHome","TwClassicRightClick","TwPowerThrottling","TwUsbPciePower","TwPrioritySep","TwGameDvrOff","TwMenuDelay","TwNagleOff","TwHiberOff","PrefDarkTheme","PrefFileExt","PrefGameMode","PrefLockScreenDisable","PrefNumLock","PrefScrollbarsVisible","PrefTaskbarCentered","PrefWindowSnapping","SvcDiagTrack","SvcWapPush","SvcSysMain","TwSearchIndexing","SvcWerSvc","SvcMapsBroker","SvcRetailDemo","SvcRemoteRegistry","SvcLfsvc","SvcSpooler","SvcWbioSrvc") `
         -HintTR "🔴 İleri Seviye plan seçildi — Uygula'ya basmadan önce yazıcı veya parmak izi kullanıyorsan ilgili 2 kutunun işaretini kaldır!" `
@@ -5522,7 +5544,7 @@ $BtnScanTweakStatus.Add_Click({
         @{ Box=$PrefTaskbarCentered; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"; Name="TaskbarAl"; Val="1" }
         @{ Box=$PrefWindowSnapping;    Path="HKCU:\Control Panel\Desktop"; Name="WindowArrangementActive"; Val="1" }
         @{ Box=$TwHiberOff;            Path="HKLM:\SYSTEM\CurrentControlSet\Control\Power"; Name="HibernateEnabled"; Val="0" }
-        @{ Box=$PrefMouseAccel;        Path="HKCU:\Control Panel\Mouse"; Name="MouseSpeed"; Val="1" }
+        @{ Box=$PrefMouseAccel;        Path="HKCU:\Control Panel\Mouse"; Name="MouseSpeed"; Val="0" }
         @{ Box=$PrefNumLock;           Path="HKCU:\Control Panel\Keyboard"; Name="InitialKeyboardIndicators"; Val="2" }
         @{ Box=$PrefScrollbarsVisible; Path="HKCU:\Control Panel\Accessibility"; Name="DynamicScrollbars"; Val="0" }
         @{ Box=$PrefTaskbarSearchIcon; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Search"; Name="SearchboxTaskbarMode"; Val="1" }
@@ -5586,7 +5608,7 @@ $BtnCheckLicense.Add_Click({
         $dli = (& cscript //nologo "$env:SystemRoot\System32\slmgr.vbs" /dli 2>&1 | Out-String).Trim()
         $xpr = (& cscript //nologo "$env:SystemRoot\System32\slmgr.vbs" /xpr 2>&1 | Out-String).Trim()
         $body = "$dli`r`n`r`n$xpr"
-        $title = if ($isTR) { "ASTR WinUtil v28 — Resmi Lisans Durumu" } else { "ASTR WinUtil v28 — Official License Status" }
+        $title = if ($isTR) { "ASTR WinUtil v30 — Resmi Lisans Durumu" } else { "ASTR WinUtil v30 — Official License Status" }
         [void][System.Windows.MessageBox]::Show($body, $title, "OK", "Information")
         Write-Log ($(if ($isTR) { "Resmi Windows lisans durumu sorgulandı (slmgr)." } else { "Checked official Windows license status (slmgr)." })) "OK"
     } catch { Write-Log "License check error: $($_.Exception.Message)" "WARN" }
@@ -5617,7 +5639,7 @@ if ($initZoom -ne 1.0) { Set-UiZoom $initZoom }
 # V25: CANLI DONANIM ŞERİDİ, OYUN HAZIRLIK, AKILLI DİSK TEMİZLEYİCİ & BÜYÜK KLASÖRLER
 # ==============================================================================
 function Invoke-CreateSafeRestorePoint {
-    param([string]$Description = "ASTR WinUtil v28")
+    param([string]$Description = "ASTR WinUtil v30")
     $isTR = ($script:Lang -eq "TR")
     if (-not (Need-Admin "Restore Point")) { return }
     try {
@@ -5637,7 +5659,7 @@ $BtnCreateRestorePoint.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     Show-BusyOverlay -Title ($(if ($isTR) { "Geri Yükleme Noktası Oluşturuluyor..." } else { "Creating System Restore Point..." })) -Detail "Windows System Restore"
     try {
-        Invoke-CreateSafeRestorePoint "ASTR WinUtil v28 ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))"
+        Invoke-CreateSafeRestorePoint "ASTR WinUtil v30 ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))"
     } finally {
         Hide-BusyOverlay
     }
@@ -5748,8 +5770,8 @@ $BtnGameReadiness.Add_Click({
     $isUlt = ($pwrName -match "Ultimate|Nihai|High performance|Yüksek performans")
 
     $dlg = New-Object System.Windows.Window
-    $dlg.Title = if ($isTR) { "ASTR WinUtil v28 — 🎯 Oyun Hazırlık & Güç Planı" } else { "ASTR WinUtil v28 — 🎯 Game Readiness & Power Plan" }
-    $dlg.Width = 500; $dlg.Height = 400; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v30 — 🎯 Oyun Hazırlık & Güç Planı" } else { "ASTR WinUtil v30 — 🎯 Game Readiness & Power Plan" }
+    $dlg.Width = 540; $dlg.SizeToContent = "Height"; $dlg.MinHeight = 360; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
     $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F8FAFC"; $dlg.ResizeMode = "NoResize"
 
     $rootSp = New-Object System.Windows.Controls.StackPanel; $rootSp.Margin = "16"
@@ -5758,13 +5780,20 @@ $BtnGameReadiness.Add_Click({
     $hdr.FontSize = 15; $hdr.FontWeight = "Bold"; $hdr.Foreground = New-Brush "#38BDF8"; $hdr.Margin = "0,0,0,10"
     [void]$rootSp.Children.Add($hdr)
 
+    $lblOn  = if ($isTR) { "Aktif" } else { "Enabled" }
+    $lblOff = if ($isTR) { "Kapalı" } else { "Disabled" }
+    $lblIns = if ($isTR) { "Kurulu" } else { "Installed" }
+    $lblMis = if ($isTR) { "Eksik (Uygulama Kur'dan kurulabilir)" } else { "Missing (install via App Installer)" }
+    $lblRdy = if ($isTR) { "Hazır" } else { "Ready" }
+    $lblNo  = if ($isTR) { "Eksik" } else { "Missing" }
+
     $checks = @(
-        @{ Name = (if ($isTR) { "Donanım Hızlandırmalı GPU Zamanlama (HAGS)" } else { "Hardware-Accelerated GPU Scheduling (HAGS)" }); Ok = $hagsOn; Note = (if ($hagsOn) { "Aktif" } else { "Kapalı" }) }
-        @{ Name = (if ($isTR) { "Windows Oyun Modu (Game Mode)" } else { "Windows Game Mode" }); Ok = $gmOn; Note = (if ($gmOn) { "Aktif" } else { "Kapalı" }) }
-        @{ Name = "Visual C++ 2015–2022 Redistributable"; Ok = $vcInstalled; Note = (if ($vcInstalled) { "Kurulu" } else { "Eksik (Uygulama Kur'dan kurulabilir)" }) }
-        @{ Name = ".NET Desktop Runtime (8 / 9)"; Ok = $dnInstalled; Note = (if ($dnInstalled) { "Kurulu" } else { "Eksik (Uygulama Kur'dan kurulabilir)" }) }
-        @{ Name = "DirectX 12 Runtime (d3d12.dll)"; Ok = $dx12; Note = (if ($dx12) { "Hazır" } else { "Eksik" }) }
-        @{ Name = (if ($isTR) { "Aktif Güç Planı" } else { "Active Power Plan" }); Ok = $isUlt; Note = $pwrName }
+        @{ Name = $(if ($isTR) { "Donanım Hızlandırmalı GPU Zamanlama (HAGS)" } else { "Hardware-Accelerated GPU Scheduling (HAGS)" }); Ok = $hagsOn; Note = $(if ($hagsOn) { $lblOn } else { $lblOff }) }
+        @{ Name = $(if ($isTR) { "Windows Oyun Modu (Game Mode)" } else { "Windows Game Mode" }); Ok = $gmOn; Note = $(if ($gmOn) { $lblOn } else { $lblOff }) }
+        @{ Name = "Visual C++ 2015–2022 Redistributable"; Ok = $vcInstalled; Note = $(if ($vcInstalled) { $lblIns } else { $lblMis }) }
+        @{ Name = ".NET Desktop Runtime (8 / 9)"; Ok = $dnInstalled; Note = $(if ($dnInstalled) { $lblIns } else { $lblMis }) }
+        @{ Name = "DirectX 12 Runtime (d3d12.dll)"; Ok = $dx12; Note = $(if ($dx12) { $lblRdy } else { $lblNo }) }
+        @{ Name = $(if ($isTR) { "Aktif Güç Planı" } else { "Active Power Plan" }); Ok = $isUlt; Note = $pwrName }
     )
     foreach ($c in $checks) {
         $rowB = New-Object System.Windows.Controls.Border
@@ -5882,7 +5911,7 @@ $BtnRunDiskClean.Add_Click({
     } else {
         "Safely clean the scanned temporary caches (Temp, Windows Update, Delivery Optimization, GPU Shader, WinGet)?`r`nNo personal files will be touched."
     }
-    if ([System.Windows.MessageBox]::Show($ask, "ASTR WinUtil v28", "YesNo", "Question") -ne "Yes") { return }
+    if ([System.Windows.MessageBox]::Show($ask, "ASTR WinUtil v30", "YesNo", "Question") -ne "Yes") { return }
 
     Show-BusyOverlay -Title ($(if ($isTR) { "Önbellekler Güvenle Temizleniyor..." } else { "Safely Cleaning Caches..." })) -Detail "Temp / Windows Update / GPU Shader"
     try {
@@ -5960,7 +5989,7 @@ $BtnScanBigFolders.Add_Click({
     if ($maxB -le 0) { $maxB = 1 }
 
     $dlg = New-Object System.Windows.Window
-    $dlg.Title = if ($isTR) { "ASTR WinUtil v28 — 📊 C: En Büyük 15 Klasör" } else { "ASTR WinUtil v28 — 📊 Top 15 Largest Folders (C:)" }
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v30 — 📊 C: En Büyük 15 Klasör" } else { "ASTR WinUtil v30 — 📊 Top 15 Largest Folders (C:)" }
     $dlg.Width = 680; $dlg.Height = 520; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
     $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F8FAFC"
 
@@ -6093,7 +6122,7 @@ $BtnShowPorts.Add_Click({
         $out = (& netstat.exe -ano 2>$null | Select-String "LISTENING|D.NLEN.YOR" | Select-Object -First 45 | ForEach-Object { $_.Line.Trim() }) -join "`r`n"
         if (-not $out) { $out = if ($isTR) { "Dinlenen aktif port bulunamadı." } else { "No listening ports found." } }
         $w = New-Object System.Windows.Window
-        $w.Title = if ($isTR) { "ASTR WinUtil v28 — 🔌 Dinlenen Açık Portlar (netstat -ano)" } else { "ASTR WinUtil v28 — 🔌 Listening Ports (netstat -ano)" }
+        $w.Title = if ($isTR) { "ASTR WinUtil v30 — 🔌 Dinlenen Açık Portlar (netstat -ano)" } else { "ASTR WinUtil v30 — 🔌 Listening Ports (netstat -ano)" }
         $w.Width = 620; $w.Height = 460; $w.WindowStartupLocation = "CenterOwner"; $w.Owner = $window
         $w.Background = New-Brush "#0F1117"; $w.Foreground = New-Brush "#F8FAFC"
         $tb = New-Object System.Windows.Controls.TextBox
@@ -6115,5 +6144,336 @@ $window.Add_ContentRendered({
     Update-LiveMetrics
     $script:LiveTimer.Start()
 })
-Write-Log "ASTR WinUtil v28 (by Ahmet Seval) hazır."
+Write-Log "ASTR WinUtil v30 (by Ahmet Seval) hazır."
+
+# ==============================================================================
+# V30: MERKEZİ DEĞİŞİKLİK GEÇMİŞİ & TEK TEK GERİ ALMA MOTORU
+# ==============================================================================
+$script:AppliedTweaksPath = Join-Path $env:APPDATA "ASTR_WinUtil\applied_tweaks.json"
+
+function Get-AppliedTweakHistory {
+    $map = @{}
+    try {
+        if (Test-Path $script:AppliedTweaksPath) {
+            $raw = Get-Content $script:AppliedTweaksPath -Raw -Encoding UTF8 -ErrorAction Stop
+            if ($raw -and $raw.Trim().StartsWith("{")) {
+                $obj = $raw | ConvertFrom-Json -ErrorAction Stop
+                foreach ($p in $obj.PSObject.Properties) { $map[$p.Name] = "$($p.Value)" }
+            }
+        }
+    } catch {}
+    return $map
+}
+
+function Save-AppliedTweakHistory {
+    param([string[]]$AddKeys = @(), [string[]]$RemoveKeys = @())
+    try {
+        $dir = Split-Path $script:AppliedTweaksPath -Parent
+        if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+        $map = Get-AppliedTweakHistory
+        $nowStr = (Get-Date).ToString("dd.MM HH:mm")
+        foreach ($k in @($AddKeys)) { if ($k) { $map[$k] = $nowStr } }
+        foreach ($k in @($RemoveKeys)) { if ($k -and $map.ContainsKey($k)) { $map.Remove($k) } }
+        $map | ConvertTo-Json -Depth 3 | Set-Content -Path $script:AppliedTweaksPath -Encoding UTF8 -Force
+    } catch {}
+}
+
+function Get-ReversibleTweakCatalog {
+    return @(
+        @{ Key="TwEndTaskRightClick";   CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Görev Çubuğuna 'Görevi Sonlandır' Ekle";          EN="Add 'End Task' to Taskbar Right-Click";     Type="Reg"; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings"; Name="TaskbarEndTask"; Val="1" }
+        @{ Key="TwFolderDiscovery";     CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Klasörlerin Yavaş Açılmasını Düzelt";             EN="Fix Slow Folder Opening";                   Type="Reg"; Path="HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell"; Name="FolderType"; Val="NotSpecified" }
+        @{ Key="DbExplorerHome";        CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Dosya Gezgini 'Bu Bilgisayar' ile Açılsın";       EN="Open File Explorer to 'This PC'";           Type="Reg"; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer"; Name="LaunchTo"; Val="1" }
+        @{ Key="TwClassicRightClick";   CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Klasik Tam Sağ Tık Menüsü (Win 10 Tarzı)";        EN="Classic Full Right-Click Menu (Win 10)";    Type="KeyExists"; Path="HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" }
+        @{ Key="TwPowerThrottling";     CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="İşlemci Güç Kısıtlamasını Kaldır";                EN="Disable CPU Power Throttling";              Type="Reg"; Path="HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling"; Name="PowerThrottlingOff"; Val="1" }
+        @{ Key="TwUsbPciePower";        CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Ekran Kartı & USB Uyku Kesintisini Kapat";        EN="Disable PCIe & USB Power Saving";           Type="HistoryOnly" }
+        @{ Key="TwPrioritySep";         CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Açık Oyuna / Uygulamaya İşlemci Önceliği Ver";    EN="Prioritize Active Game / Foreground App";   Type="Reg"; Path="HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl"; Name="Win32PrioritySeparation"; Val="38" }
+        @{ Key="TwGameDvrOff";          CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Arka Planda Gizli Oyun Kaydını Kapat";            EN="Disable Background Game DVR Capture";       Type="Reg"; Path="HKCU:\System\GameConfigStore"; Name="GameDVR_Enabled"; Val="0" }
+        @{ Key="TwMenuDelay";           CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Anında Açılan Menüler & Yapışkan Tuş Kapat";      EN="Instant Menus & Disable Sticky Keys";       Type="Reg"; Path="HKCU:\Control Panel\Desktop"; Name="MenuShowDelay"; Val="0" }
+        @{ Key="TwNagleOff";            CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Çevrimiçi Oyunlarda Paket Gecikmesini Azalt";     EN="Reduce Online Game Packet Latency (Nagle)"; Type="Nagle" }
+        @{ Key="TwHiberOff";            CatTR="Hız & Oyun";       CatEN="Speed & Gaming";   TR="Hazırda Bekletmeyi Kapat (15–20 GB Yer Açar)";    EN="Disable Hibernation (Frees 15–20 GB)";      Type="Reg"; Path="HKLM:\SYSTEM\CurrentControlSet\Control\Power"; Name="HibernateEnabled"; Val="0" }
+        @{ Key="PrefDarkTheme";         CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Windows Koyu Tema (Göz Dostu)";                   EN="Windows Dark Mode";                         Type="Reg"; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"; Name="AppsUseLightTheme"; Val="0" }
+        @{ Key="PrefFileExt";           CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Dosya Uzantılarını Göster (.exe, .zip)";          EN="Show File Extensions (.exe, .zip)";         Type="Reg"; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"; Name="HideFileExt"; Val="0" }
+        @{ Key="PrefHiddenFiles";       CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Gizli Dosya ve Klasörleri Göster";                EN="Show Hidden Files & Folders";               Type="Reg"; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"; Name="Hidden"; Val="1" }
+        @{ Key="PrefGameMode";          CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Windows Oyun Modu Açık";                          EN="Windows Game Mode ON";                      Type="Reg"; Path="HKCU:\Software\Microsoft\GameBar"; Name="AutoGameModeEnabled"; Val="1" }
+        @{ Key="PrefLockScreenDisable"; CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Açılış Kilit Ekranını Kapat";                     EN="Disable Lock Screen";                       Type="Reg"; Path="HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization"; Name="NoLockScreen"; Val="1" }
+        @{ Key="PrefMouseAccel";        CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Fare İvmesini Kapat (1:1 Net Nişan)";             EN="Disable Mouse Acceleration (1:1 Aim)";      Type="Reg"; Path="HKCU:\Control Panel\Mouse"; Name="MouseSpeed"; Val="0" }
+        @{ Key="PrefNumLock";           CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Bilgisayar Açılınca Num Lock Açık Olsun";         EN="Num Lock ON at Startup";                    Type="Reg"; Path="HKCU:\Control Panel\Keyboard"; Name="InitialKeyboardIndicators"; Val="2" }
+        @{ Key="PrefScrollbarsVisible"; CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Kaydırma Çubukları Gizlenmesin";                  EN="Always Show Scrollbars";                    Type="Reg"; Path="HKCU:\Control Panel\Accessibility"; Name="DynamicScrollbars"; Val="0" }
+        @{ Key="PrefTaskbarCentered";   CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Görev Çubuğu Simgeleri Ortada";                   EN="Center Taskbar Icons";                      Type="Reg"; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"; Name="TaskbarAl"; Val="1" }
+        @{ Key="PrefTaskbarSearchIcon"; CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Görev Çubuğunda Arama Simgesi";                   EN="Taskbar Search Icon";                       Type="Reg"; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Search"; Name="SearchboxTaskbarMode"; Val="1" }
+        @{ Key="PrefTaskbarTaskView";   CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Görev Görünümü (Masaüstü) Düğmesi";               EN="Task View Button Visible";                  Type="Reg"; Path="HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"; Name="ShowTaskViewButton"; Val="1" }
+        @{ Key="PrefWindowSnapping";    CatTR="Görünüm & Konfor"; CatEN="UI & Comfort";     TR="Pencereleri Kenara Yapıştır (Snap)";              EN="Window Snapping Enabled";                   Type="Reg"; Path="HKCU:\Control Panel\Desktop"; Name="WindowArrangementActive"; Val="1" }
+        @{ Key="SvcDiagTrack";          CatTR="Servis";           CatEN="Service";          TR="Telemetri & Veri Toplamayı Kapat (DiagTrack)";    EN="Disable Telemetry (DiagTrack)";             Type="Svc"; Svc="DiagTrack" }
+        @{ Key="SvcWapPush";            CatTR="Servis";           CatEN="Service";          TR="Telemetri İletişim Servisini Kapat (WAP)";        EN="Disable WAP Push Service";                  Type="Svc"; Svc="dmwappushservice" }
+        @{ Key="SvcSysMain";            CatTR="Servis";           CatEN="Service";          TR="SysMain'i Kapat (Hızlı NVMe SSD İçin)";           EN="Disable SysMain (NVMe SSD)";                Type="Svc"; Svc="SysMain" }
+        @{ Key="TwSearchIndexing";      CatTR="Servis";           CatEN="Service";          TR="Sürekli Disk İndekslemeyi Kapat (WSearch)";       EN="Disable Search Indexing (WSearch)";         Type="Svc"; Svc="WSearch" }
+        @{ Key="SvcWerSvc";             CatTR="Servis";           CatEN="Service";          TR="Microsoft Hata Raporlamayı Kapat (WerSvc)";       EN="Disable Windows Error Reporting";           Type="Svc"; Svc="WerSvc" }
+        @{ Key="SvcMapsBroker";         CatTR="Servis";           CatEN="Service";          TR="Çevrimdışı Harita Servisini Kapat (MapsBroker)";  EN="Disable Offline Maps Service";              Type="Svc"; Svc="MapsBroker" }
+        @{ Key="SvcRetailDemo";         CatTR="Servis";           CatEN="Service";          TR="Mağaza Tanıtım (Demo) Modunu Kapat";              EN="Disable Retail Demo Service";               Type="Svc"; Svc="RetailDemo" }
+        @{ Key="SvcRemoteRegistry";     CatTR="Servis";           CatEN="Service";          TR="Uzaktan Kayıt Defteri Erişimini Kapat";           EN="Disable Remote Registry";                   Type="Svc"; Svc="RemoteRegistry" }
+        @{ Key="SvcLfsvc";              CatTR="Servis";           CatEN="Service";          TR="Konum Takibi Servisini Kapat (lfsvc)";            EN="Disable Geolocation Service (lfsvc)";       Type="Svc"; Svc="lfsvc" }
+        @{ Key="SvcSpooler";            CatTR="Servis";           CatEN="Service";          TR="Yazıcı Servisini Kapat (Spooler)";                EN="Disable Print Spooler";                     Type="Svc"; Svc="Spooler" }
+        @{ Key="SvcWbioSrvc";           CatTR="Servis";           CatEN="Service";          TR="Parmak İzi / Yüz Tanımayı Kapat (WbioSrvc)";      EN="Disable Biometrics (WbioSrvc)";             Type="Svc"; Svc="WbioSrvc" }
+    )
+}
+
+function Test-ReversibleTweakActive {
+    param([hashtable]$Def, [hashtable]$History)
+    try {
+        switch ($Def.Type) {
+            "Reg" {
+                $v = (Get-ItemProperty -Path $Def.Path -Name $Def.Name -ErrorAction Stop).($Def.Name)
+                return ("$v" -eq $Def.Val)
+            }
+            "KeyExists" {
+                return (Test-Path $Def.Path)
+            }
+            "Svc" {
+                $sv = Get-Service -Name $Def.Svc -ErrorAction Stop
+                return ($sv.StartType -eq "Disabled")
+            }
+            "Nagle" {
+                foreach ($iface in @(Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces" -ErrorAction SilentlyContinue)) {
+                    $p = Get-ItemProperty -Path $iface.PSPath -ErrorAction SilentlyContinue
+                    if ($p -and "$($p.TCPNoDelay)" -eq "1" -and "$($p.TcpAckFrequency)" -eq "1") { return $true }
+                }
+                return $false
+            }
+            "HistoryOnly" {
+                return ($History -and $History.ContainsKey($Def.Key))
+            }
+        }
+    } catch {}
+    return $false
+}
+
+function Invoke-UndoSingleTweak {
+    param([string]$Key)
+    $isTR = ($script:Lang -eq "TR")
+    $isWin11 = ([System.Environment]::OSVersion.Version.Build -ge 22000)
+    $defAlign = if ($isWin11) { 1 } else { 0 }
+    $cat = Get-ReversibleTweakCatalog
+    $def = $cat | Where-Object { $_.Key -eq $Key } | Select-Object -First 1
+    if (-not $def) { return $null }
+    $label = if ($isTR) { $def.TR } else { $def.EN }
+    $done = $false
+
+    switch ($Key) {
+        "TwEndTaskRightClick"   { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings" "TaskbarEndTask" 0; $done = $true }
+        "TwFolderDiscovery"     { Remove-RegValue "HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell" "FolderType"; $done = $true }
+        "DbExplorerHome"        { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer" "LaunchTo" 2; $done = $true }
+        "TwClassicRightClick"   { if (Test-Path "HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}") { Remove-Item "HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" -Recurse -Force -ErrorAction SilentlyContinue }; $done = $true }
+        "TwSearchIndexing"      { if (Need-Admin "WSearch") { Set-Service WSearch -StartupType Automatic -ErrorAction SilentlyContinue; Start-Service WSearch -ErrorAction SilentlyContinue; $done = $true } }
+        "TwPowerThrottling"     { if (Need-Admin "PowerThrottling") { Set-Reg "HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling" "PowerThrottlingOff" 0; $done = $true } }
+        "TwUsbPciePower"        { if (Need-Admin "PCIe/USB") { try { powercfg /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 1 2>&1|Out-Null; powercfg /setacvalueindex SCHEME_CURRENT 501a4d13-42af-4429-9fd1-a8218c268e20 ee12f906-d277-404b-b6da-e5fa1a576df5 1 2>&1|Out-Null; powercfg /S SCHEME_CURRENT 2>&1|Out-Null } catch {}; $done = $true } }
+        "TwNagleOff"            { if (Need-Admin "Nagle") { Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces" -ErrorAction SilentlyContinue | ForEach-Object { Remove-RegValue $_.PSPath "TcpAckFrequency"; Remove-RegValue $_.PSPath "TCPNoDelay" }; $done = $true } }
+        "TwPrioritySep"         { if (Need-Admin "Win32PrioritySeparation") { Set-Reg "HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl" "Win32PrioritySeparation" 2; $done = $true } }
+        "TwGameDvrOff"          { Set-Reg "HKCU:\System\GameConfigStore" "GameDVR_Enabled" 1; Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR" "AppCaptureEnabled" 1; $done = $true }
+        "TwMenuDelay"           { Set-Reg "HKCU:\Control Panel\Desktop" "MenuShowDelay" "400" "String"; Set-Reg "HKCU:\Control Panel\Accessibility\StickyKeys" "Flags" "510" "String"; $done = $true }
+        "TwHiberOff"            { if (Need-Admin "Hibernation") { try { powercfg -h on 2>&1 | Out-Null } catch {}; $done = $true } }
+        "PrefDarkTheme"         { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" "AppsUseLightTheme" 1; Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" "SystemUsesLightTheme" 1; $done = $true }
+        "PrefFileExt"           { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "HideFileExt" 1; $done = $true }
+        "PrefHiddenFiles"       { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "Hidden" 2; $done = $true }
+        "PrefTaskbarCentered"   { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "TaskbarAl" $defAlign; $done = $true }
+        "PrefTaskbarSearchIcon" { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Search" "SearchboxTaskbarMode" 2; $done = $true }
+        "PrefTaskbarTaskView"   { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" "ShowTaskViewButton" 1; $done = $true }
+        "PrefWindowSnapping"    { Set-Reg "HKCU:\Control Panel\Desktop" "WindowArrangementActive" "1" "String"; $done = $true }
+        "PrefMouseAccel"        { Set-Reg "HKCU:\Control Panel\Mouse" "MouseSpeed" "1" "String"; Set-Reg "HKCU:\Control Panel\Mouse" "MouseThreshold1" "6" "String"; Set-Reg "HKCU:\Control Panel\Mouse" "MouseThreshold2" "10" "String"; $done = $true }
+        "PrefGameMode"          { Set-Reg "HKCU:\Software\Microsoft\GameBar" "AutoGameModeEnabled" 1; $done = $true }
+        "PrefLockScreenDisable" { Remove-RegValue "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization" "NoLockScreen"; $done = $true }
+        "PrefNumLock"           { Set-Reg "HKCU:\Control Panel\Keyboard" "InitialKeyboardIndicators" "0" "String"; $done = $true }
+        "PrefScrollbarsVisible" { Set-Reg "HKCU:\Control Panel\Accessibility" "DynamicScrollbars" 1; $done = $true }
+        default {
+            if ($def.Type -eq "Svc" -and (Need-Admin $def.Svc)) {
+                Set-Service $def.Svc -StartupType Manual -ErrorAction SilentlyContinue
+                $done = $true
+            }
+        }
+    }
+    if ($done) {
+        Save-AppliedTweakHistory -RemoveKeys @($Key)
+        return $label
+    }
+    return $null
+}
+
+$BtnAppliedChanges.Add_Click({
+    $isTR = ($script:Lang -eq "TR")
+    $dlg = New-Object System.Windows.Window
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v30 — 📋 Uygulanan Değişiklikler & Tek Tek Geri Al" } else { "ASTR WinUtil v30 — 📋 Applied Changes & Individual Undo" }
+    $dlg.Width = 760; $dlg.Height = 590; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
+    $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F1F5F9"
+    $dlg.FontFamily = New-Object System.Windows.Media.FontFamily("Segoe UI")
+
+    $root = New-Object System.Windows.Controls.Grid; $root.Margin = "14"
+    $r0 = New-Object System.Windows.Controls.RowDefinition; $r0.Height = "Auto"
+    $r1 = New-Object System.Windows.Controls.RowDefinition; $r1.Height = "*"
+    $r2 = New-Object System.Windows.Controls.RowDefinition; $r2.Height = "Auto"
+    $r3 = New-Object System.Windows.Controls.RowDefinition; $r3.Height = "Auto"
+    [void]$root.RowDefinitions.Add($r0); [void]$root.RowDefinitions.Add($r1); [void]$root.RowDefinitions.Add($r2); [void]$root.RowDefinitions.Add($r3)
+
+    # Üst çubuk: Başlık + Filtre + Ara + Yenile
+    $topDock = New-Object System.Windows.Controls.DockPanel; $topDock.Margin = "0,0,0,10"
+    $lblHdr = New-Object System.Windows.Controls.TextBlock
+    $lblHdr.FontSize = 14; $lblHdr.FontWeight = "Bold"; $lblHdr.Foreground = New-Brush "#FDE68A"; $lblHdr.VerticalAlignment = "Center"
+    [System.Windows.Controls.DockPanel]::SetDock($lblHdr, "Left")
+
+    $topRight = New-Object System.Windows.Controls.StackPanel; $topRight.Orientation = "Horizontal"; $topRight.HorizontalAlignment = "Right"
+    $chkOnlyAstr = New-Object System.Windows.Controls.CheckBox
+    $chkOnlyAstr.Content = if ($isTR) { "Sadece ASTR ile yapılanlar" } else { "Only ASTR-applied" }
+    $chkOnlyAstr.Foreground = New-Brush "#CBD5E1"; $chkOnlyAstr.FontSize = 11; $chkOnlyAstr.VerticalAlignment = "Center"; $chkOnlyAstr.Margin = "0,0,10,0"
+    $txtSearch = New-Object System.Windows.Controls.TextBox
+    $txtSearch.Width = 170; $txtSearch.Background = New-Brush "#1A1E28"; $txtSearch.Foreground = New-Brush "#FFFFFF"
+    $txtSearch.BorderBrush = New-Brush "#3F4654"; $txtSearch.Padding = "7,4"; $txtSearch.FontSize = 11.5; $txtSearch.Margin = "0,0,6,0"
+    $btnRef = New-Object System.Windows.Controls.Button
+    $btnRef.Content = if ($isTR) { "↻ Yenile" } else { "↻ Refresh" }
+    $btnRef.Background = New-Brush "#1E222B"; $btnRef.Foreground = New-Brush "#F1F5F9"; $btnRef.BorderBrush = New-Brush "#3F4654"
+    $btnRef.Padding = "10,4"; $btnRef.Cursor = "Hand"
+    [void]$topRight.Children.Add($chkOnlyAstr); [void]$topRight.Children.Add($txtSearch); [void]$topRight.Children.Add($btnRef)
+    [System.Windows.Controls.DockPanel]::SetDock($topRight, "Right")
+    [void]$topDock.Children.Add($lblHdr); [void]$topDock.Children.Add($topRight)
+    [System.Windows.Controls.Grid]::SetRow($topDock, 0); [void]$root.Children.Add($topDock)
+
+    # Orta: Aktif değişiklikler listesi
+    $sv = New-Object System.Windows.Controls.ScrollViewer; $sv.VerticalScrollBarVisibility = "Auto"
+    $listSp = New-Object System.Windows.Controls.StackPanel
+    $sv.Content = $listSp
+    [System.Windows.Controls.Grid]::SetRow($sv, 1); [void]$root.Children.Add($sv)
+
+    # Alt bilgi: Bu oturumda geri alınanlar şeridi
+    $revBanner = New-Object System.Windows.Controls.Border
+    $revBanner.Background = New-Brush "#161B26"; $revBanner.BorderBrush = New-Brush "#334155"; $revBanner.BorderThickness = "1"
+    $revBanner.CornerRadius = "6"; $revBanner.Padding = "10,6"; $revBanner.Margin = "0,8,0,0"
+    $txtRevBanner = New-Object System.Windows.Controls.TextBlock
+    $txtRevBanner.Text = if ($isTR) { "İpucu: Her satırdaki '↩ Geri Al' butonu yalnızca o ayarı Windows varsayılanına döndürür." } else { "Tip: Clicking '↩ Undo' on any row reverts only that single setting to Windows defaults." }
+    $txtRevBanner.Foreground = New-Brush "#94A3B8"; $txtRevBanner.FontSize = 11; $txtRevBanner.TextWrapping = "Wrap"
+    $revBanner.Child = $txtRevBanner
+    [System.Windows.Controls.Grid]::SetRow($revBanner, 2); [void]$root.Children.Add($revBanner)
+
+    # En alt butonlar
+    $foot = New-Object System.Windows.Controls.DockPanel; $foot.Margin = "0,10,0,0"
+    $btnUndoAllListed = New-Object System.Windows.Controls.Button
+    $btnUndoAllListed.Content = if ($isTR) { "↩ Listelenen Tümünü Geri Al" } else { "↩ Revert All Listed" }
+    $btnUndoAllListed.Background = New-Brush "#78350F"; $btnUndoAllListed.Foreground = New-Brush "#FEF3C7"; $btnUndoAllListed.BorderBrush = New-Brush "#F59E0B"
+    $btnUndoAllListed.Padding = "12,5"; $btnUndoAllListed.FontSize = 11.5; $btnUndoAllListed.Cursor = "Hand"
+    [System.Windows.Controls.DockPanel]::SetDock($btnUndoAllListed, "Left")
+    $btnClose = New-Object System.Windows.Controls.Button
+    $btnClose.Content = if ($isTR) { "Kapat" } else { "Close" }
+    $btnClose.Background = New-Brush "#1E293B"; $btnClose.Foreground = New-Brush "#F8FAFC"; $btnClose.BorderBrush = New-Brush "#475569"
+    $btnClose.Padding = "14,5"; $btnClose.FontSize = 11.5; $btnClose.Cursor = "Hand"
+    [System.Windows.Controls.DockPanel]::SetDock($btnClose, "Right")
+    [void]$foot.Children.Add($btnUndoAllListed); [void]$foot.Children.Add($btnClose)
+    [System.Windows.Controls.Grid]::SetRow($foot, 3); [void]$root.Children.Add($foot)
+    $dlg.Content = $root
+
+    $sessionReverted = New-Object System.Collections.Generic.List[string]
+    $visibleKeys = New-Object System.Collections.Generic.List[string]
+
+    $renderList = {
+        $listSp.Children.Clear()
+        $visibleKeys.Clear()
+        $hist = Get-AppliedTweakHistory
+        $q = $txtSearch.Text.Trim().ToLowerInvariant()
+        $onlyA = [bool]$chkOnlyAstr.IsChecked
+        $activeItems = @()
+        foreach ($d in (Get-ReversibleTweakCatalog)) {
+            $isAct = Test-ReversibleTweakActive -Def $d -History $hist
+            if (-not $isAct) { continue }
+            $ts = if ($hist.ContainsKey($d.Key)) { $hist[$d.Key] } else { "" }
+            if ($onlyA -and -not $ts) { continue }
+            $nm = if ($isTR) { $d.TR } else { $d.EN }
+            $ct = if ($isTR) { $d.CatTR } else { $d.CatEN }
+            if ($q -and -not (($nm + " " + $ct).ToLowerInvariant().Contains($q))) { continue }
+            $activeItems += @{ Def = $d; Name = $nm; Cat = $ct; Ts = $ts }
+        }
+        $lblHdr.Text = if ($isTR) { "📋 Şu An Aktif Değişiklikler ($($activeItems.Count))" } else { "📋 Currently Active Changes ($($activeItems.Count))" }
+        if ($activeItems.Count -eq 0) {
+            $emp = New-Object System.Windows.Controls.TextBlock
+            $emp.Text = if ($isTR) { "Bu filtrede aktif değişiklik bulunamadı — tüm ayarlar Windows varsayılanında görünüyor." } else { "No active changes match this filter — settings appear to be at Windows defaults." }
+            $emp.Foreground = New-Brush "#94A3B8"; $emp.FontSize = 12; $emp.Margin = "6,18,6,6"
+            [void]$listSp.Children.Add($emp)
+            return
+        }
+        foreach ($item in $activeItems) {
+            [void]$visibleKeys.Add($item.Def.Key)
+            $card = New-Object System.Windows.Controls.Border
+            $card.Background = New-Brush "#151923"; $card.BorderBrush = New-Brush "#262B36"; $card.BorderThickness = "1"
+            $card.CornerRadius = "7"; $card.Padding = "10,7"; $card.Margin = "0,0,4,6"
+            $g = New-Object System.Windows.Controls.Grid
+            $c0 = New-Object System.Windows.Controls.ColumnDefinition; $c0.Width = "*"
+            $c1 = New-Object System.Windows.Controls.ColumnDefinition; $c1.Width = "Auto"
+            [void]$g.ColumnDefinitions.Add($c0); [void]$g.ColumnDefinitions.Add($c1)
+
+            $info = New-Object System.Windows.Controls.StackPanel
+            $t1 = New-Object System.Windows.Controls.TextBlock
+            $t1.Text = "✓  $($item.Name)"
+            $t1.FontSize = 12; $t1.FontWeight = "SemiBold"; $t1.Foreground = New-Brush "#F8FAFC"
+            $subStr = if ($item.Ts) {
+                if ($isTR) { "$($item.Cat) • Windows'ta Aktif • ASTR ile uygulandı ($($item.Ts))" } else { "$($item.Cat) • Active in Windows • Applied via ASTR ($($item.Ts))" }
+            } else {
+                if ($isTR) { "$($item.Cat) • Windows'ta Aktif" } else { "$($item.Cat) • Active in Windows" }
+            }
+            $t2 = New-Object System.Windows.Controls.TextBlock
+            $t2.Text = $subStr; $t2.FontSize = 10.5; $t2.Foreground = New-Brush ($(if ($item.Ts) { "#38BDF8" } else { "#94A3B8" })); $t2.Margin = "16,2,0,0"
+            [void]$info.Children.Add($t1); [void]$info.Children.Add($t2)
+            [System.Windows.Controls.Grid]::SetColumn($info, 0); [void]$g.Children.Add($info)
+
+            $btnRev = New-Object System.Windows.Controls.Button
+            $btnRev.Content = if ($isTR) { "↩ Geri Al" } else { "↩ Undo" }
+            $btnRev.Background = New-Brush "#78350F"; $btnRev.Foreground = New-Brush "#FEF3C7"; $btnRev.BorderBrush = New-Brush "#F59E0B"
+            $btnRev.Padding = "11,4"; $btnRev.FontSize = 11; $btnRev.FontWeight = "SemiBold"; $btnRev.VerticalAlignment = "Center"; $btnRev.Cursor = "Hand"
+            $keyVal = $item.Def.Key
+            $btnRev.Tag = $keyVal
+            $btnRev.Add_Click({
+                $rev = Invoke-UndoSingleTweak -Key $keyVal
+                if ($rev) {
+                    [void]$sessionReverted.Add($rev)
+                    Write-Log ($(if ($isTR) { "↩ Tekil geri alındı: $rev" } else { "↩ Individually reverted: $rev" })) "OK"
+                    $revBanner.BorderBrush = New-Brush "#22C55E"
+                    $txtRevBanner.Foreground = New-Brush "#86EFAC"
+                    $txtRevBanner.Text = if ($isTR) { "✓ Geri alındı ($($sessionReverted.Count)): $($sessionReverted -join ', ')" } else { "✓ Reverted ($($sessionReverted.Count)): $($sessionReverted -join ', ')" }
+                    & $renderList
+                }
+            }.GetNewClosure())
+            [System.Windows.Controls.Grid]::SetColumn($btnRev, 1); [void]$g.Children.Add($btnRev)
+            $card.Child = $g
+            [void]$listSp.Children.Add($card)
+        }
+    }
+
+    $txtSearch.Add_TextChanged({ & $renderList }.GetNewClosure())
+    $chkOnlyAstr.Add_Checked({ & $renderList }.GetNewClosure())
+    $chkOnlyAstr.Add_Unchecked({ & $renderList }.GetNewClosure())
+    $btnRef.Add_Click({ & $renderList }.GetNewClosure())
+    $btnUndoAllListed.Add_Click({
+        if ($visibleKeys.Count -eq 0) { return }
+        $qMsg = if ($isTR) { "Listelenen $($visibleKeys.Count) aktif değişikliğin tamamı Windows varsayılanına geri alınsın mı?" } else { "Revert all $($visibleKeys.Count) listed active change(s) to Windows defaults?" }
+        if ([System.Windows.MessageBox]::Show($qMsg, "ASTR WinUtil v30", "YesNo", "Warning") -ne "Yes") { return }
+        $keysCopy = @($visibleKeys)
+        foreach ($k in $keysCopy) {
+            $rev = Invoke-UndoSingleTweak -Key $k
+            if ($rev) {
+                [void]$sessionReverted.Add($rev)
+                Write-Log ($(if ($isTR) { "↩ Geri alındı: $rev" } else { "↩ Reverted: $rev" })) "OK"
+            }
+        }
+        $revBanner.BorderBrush = New-Brush "#22C55E"
+        $txtRevBanner.Foreground = New-Brush "#86EFAC"
+        $txtRevBanner.Text = if ($isTR) { "✓ Toplu geri alındı ($($sessionReverted.Count)): $($sessionReverted -join ', ')" } else { "✓ Batch reverted ($($sessionReverted.Count)): $($sessionReverted -join ', ')" }
+        & $renderList
+    }.GetNewClosure())
+    $btnClose.Add_Click({ $dlg.Close() }.GetNewClosure())
+
+    & $renderList
+    [void]$dlg.ShowDialog()
+
+    if ($sessionReverted.Count -gt 0) {
+        $BtnScanTweakStatus.RaiseEvent((New-Object System.Windows.RoutedEventArgs([System.Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+        Update-UndoCountLabel
+        $preview = if ($sessionReverted.Count -le 4) { $sessionReverted -join ", " } else { (($sessionReverted[0..3]) -join ", ") + $(if ($isTR) { " (+$($sessionReverted.Count - 4) diğer)" } else { " (+$($sessionReverted.Count - 4) more)" }) }
+        $ProfileInfoBorder.BorderBrush = New-Brush "#F59E0B"
+        $LblTweakHint.Text = if ($isTR) { "↩ Geri alındı ($($sessionReverted.Count)): $preview" } else { "↩ Reverted ($($sessionReverted.Count)): $preview" }
+    }
+})
+
 $window.ShowDialog() | Out-Null
