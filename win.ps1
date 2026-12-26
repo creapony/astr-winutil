@@ -1,7 +1,7 @@
-# VERSION: 27
+# VERSION: 34
 <#
 .SYNOPSIS
-    ASTR WinUtil v33 - Ahmet Seval imzali Windows 10/11 Hepsi-Bir-Arada Sistem Araci.
+    ASTR WinUtil v34 - Ahmet Seval imzali Windows 10/11 Hepsi-Bir-Arada Sistem Araci.
 .DESCRIPTION
     Tek dosya, sifir dis bagimlilik, %100 Ucretsiz, TR/EN, Windows PowerShell 5.1+ & 7 uyumlu WPF arayuzu.
     Asenkron baslangic, 16-is parcacikli paralel ikon onbellegi, paralel WinGet taramasi ve anlik iptal destegi.
@@ -9,6 +9,9 @@
     Author : Ahmet Seval (ASTR WinUtil)
     Repo   : https://github.com/creapony/astr-winutil
 #>
+
+# Tek surum kaynagi (v34): baslik (# VERSION), guncelleme kontrolu, rozet ve UserAgent bu degerden beslenir.
+$script:AppVersion = 34
 
 $ErrorActionPreference = "Continue"
 $ProgressPreference    = "SilentlyContinue"
@@ -319,7 +322,7 @@ $script:TweakMeta = @{
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ASTR WinUtil v33 — Sistem Sağlığı &amp; Donanım — by Ahmet Seval"
+        Title="ASTR WinUtil v34 — Sistem Sağlığı &amp; Donanım — by Ahmet Seval"
         Height="860" Width="1240"
         MinHeight="720" MinWidth="1020"
         WindowStartupLocation="CenterScreen"
@@ -480,7 +483,7 @@ $script:TweakMeta = @{
                                 <TextBlock Text="S" FontSize="24" FontWeight="ExtraBold" Foreground="#FFFFFF"/>
                                 <TextBlock Text="TR" FontSize="15" FontWeight="Bold" Foreground="#F1F5F9" VerticalAlignment="Bottom" Margin="2,0,0,3"/>
                             </StackPanel>
-                            <TextBlock Text="WinUtil v33 • Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
+                            <TextBlock Text="WinUtil v34 • Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Name="TxtAppSubtitle" Text="Özgün Sistem Sağlığı, Gizlilik &amp; Kurulum Merkezi" FontSize="10.2" Foreground="#94A3B8" TextWrapping="Wrap"/>
@@ -488,7 +491,7 @@ $script:TweakMeta = @{
                         <Border Name="FreeBadge" Background="#0C4A6E" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Left">
                             <TextBlock Name="FreeBadgeText" Text="100% Ücretsiz" FontSize="10" FontWeight="SemiBold" Foreground="#BAE6FD"/>
                         </Border>
-                        <Button Name="BtnVersionNotes" Content="v33" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0" ToolTip="Sürüm notlarını görüntüle"/>
+                        <Button Name="BtnVersionNotes" Content="v34" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0" ToolTip="Sürüm notlarını görüntüle"/>
                     </StackPanel>
                 </StackPanel>
 
@@ -1479,7 +1482,7 @@ function Set-Reg {
         $script:ActionHistory.Push(@{ Kind = "Reg"; Path = $Path; Name = $Name; HadPrev = $prevExists; PrevVal = $prevVal; Type = $Type })
         return $true
     } catch {
-        Write-Log "Registry atlandı ($Name): $($_.Exception.Message)" "WARN"
+        Write-Log $(if ($script:Lang -eq "TR") { "Registry atlandı ($Name): $($_.Exception.Message)" } else { "Registry skipped ($Name): $($_.Exception.Message)" }) "WARN"
         return $false
     }
 }
@@ -1488,6 +1491,30 @@ function Remove-RegValue {
     try {
         if (Test-Path $Path) { Remove-ItemProperty -Path $Path -Name $Name -ErrorAction SilentlyContinue }
     } catch {}
+}
+function Get-ServiceDefaultStartType {
+    # v34: Windows varsayilan servis baslangic turleri (Undo ve sifirlama bu tabloyu kullanir)
+    return @{
+        "DiagTrack"        = "Automatic"
+        "dmwappushservice" = "Manual"
+        "SysMain"          = "Automatic"
+        "WSearch"          = "Automatic"
+        "WerSvc"           = "Manual"
+        "MapsBroker"       = "Automatic"
+        "RetailDemo"       = "Manual"
+        "RemoteRegistry"   = "Manual"
+        "lfsvc"            = "Manual"
+        "Spooler"          = "Automatic"
+        "WbioSrvc"         = "Manual"
+    }
+}
+function Save-TextFileNoBom {
+    param([string]$Path, [string]$Text)
+    try {
+        $encNoBom = New-Object System.Text.UTF8Encoding($false)
+        [System.IO.File]::WriteAllText($Path, $Text, $encNoBom)
+        return $true
+    } catch { return $false }
 }
 function Need-Admin { param([string]$ActionName); if (-not $script:IsAdmin) { Write-Log "$ActionName skipped (Admin required)." "WARN"; return $false }; return $true }
 function Restart-ExplorerNow { Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 600; Start-Process explorer.exe; Write-Log "Explorer restarted." "OK" }
@@ -2388,7 +2415,7 @@ function Get-AppIconImage {
         try {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
             $wc = New-Object System.Net.WebClient
-            $wc.Headers.Add("User-Agent","ASTR-WinUtil/33")
+            $wc.Headers.Add("User-Agent","ASTR-WinUtil/34")
             $wc.DownloadFile("https://www.google.com/s2/favicons?sz=128&domain=$domain", $cachePath)
         } catch {}
     }
@@ -2448,7 +2475,7 @@ function Populate-RealAppIcons {
                         $req = [System.Net.HttpWebRequest]::Create("https://www.google.com/s2/favicons?sz=128&domain=$dom")
                         $req.Timeout = 2500
                         $req.ReadWriteTimeout = 2500
-                        $req.UserAgent = "ASTR-WinUtil/33"
+                        $req.UserAgent = "ASTR-WinUtil/34"
                         $resp = $req.GetResponse()
                         $st = $resp.GetResponseStream()
                         $fs = [System.IO.File]::Create($outPath)
@@ -3229,7 +3256,7 @@ function Set-Language {
         }
     }
 
-    # v33 yeni kontrollerin %100 TR/EN çevirisi
+    # v34 yeni kontrollerin %100 TR/EN çevirisi
     $BtnStarterPack.Content     = if ($isTR) { "⭐ Başlangıç Paketi" } else { "⭐ Starter Pack" }
     $BtnAllUninstaller.Content  = if ($isTR) { "🗑 PC'den Kaldır (Tümü)" } else { "🗑 PC Uninstaller (All)" }
     $LblPrivStatusTitle.Text    = if ($isTR) { "🔍 Mevcut Windows Gizlilik Durumu (Salt Okunur Özet)" } else { "🔍 Current Windows Privacy Status (Read-Only Summary)" }
@@ -3254,7 +3281,7 @@ function Set-Language {
     $LblTweakHint.Text          = if ($isTR) { "● Güvenli (Önerilen)   ▲ Dikkat (Kullanımına bağlı)   ■ İleri Seviye — Fareyi herhangi bir ayarın üzerine getirince sade açıklaması görünür." } else { "● Safe (Recommended)   ▲ Caution (Depends on use)   ■ Advanced — Hover over any option for a plain-language explanation." }
     $LblUpdRecTitle.Text        = if ($isTR) { "🟢 Önerilen (Güvenli)" } else { "🟢 Recommended (Safe)" }
     $LblUpdDisTitle.Text        = if ($isTR) { "🔴 Güncellemeleri Kapat (İleri Seviye)" } else { "🔴 Disable Updates (Advanced)" }
-    # v33 yeni kontrollerin %100 TR/EN çevirisi
+    # v34 yeni kontrollerin %100 TR/EN çevirisi
     $LblLiveTag.Text            = if ($isTR) { "● CANLI" } else { "● LIVE" }
     $BtnGameReadiness.Content   = if ($isTR) { "🎯 Oyun Hazırlık" } else { "🎯 Game Ready" }
     $BtnCreateRestorePoint.Content = if ($isTR) { "🛡 Geri Yükleme Noktası" } else { "🛡 Restore Point" }
@@ -3348,6 +3375,8 @@ function Set-UiZoom {
     $UiScale.ScaleX = $script:ZoomLevel
     $UiScale.ScaleY = $script:ZoomLevel
     $BtnZoomReset.Content = "$([int]([math]::Round($script:ZoomLevel * 100)))%"
+    # v34: Zoom artik hatirlanir (tema/dil gibi ayar dosyasina yazilir)
+    if ($script:SettingsFile -and (Get-Command Save-UserSettings -ErrorAction SilentlyContinue)) { try { Save-UserSettings } catch {} }
 }
 
 $BtnThemeCycle.Add_Click({
@@ -3376,17 +3405,19 @@ $window.Add_PreviewMouseWheel({
 
 function Start-OfficialShutUp10 {
     $isTR = ($script:Lang -eq "TR")
-    $candidates = @(
-        "$env:TEMP\OOSU10.exe",
-        "$env:LOCALAPPDATA\Microsoft\WinGet\Packages",
-        "$env:USERPROFILE\Downloads",
-        "$env:ProgramFiles",
-        "${env:ProgramFiles(x86)}"
-    )
+    # v34: Genis -Recurse aramasi (UI donmasi) yerine once bilinen yollar, sonra sinirli derinlik
     $exe = $null
-    if (Test-Path "$env:TEMP\OOSU10.exe") { $exe = Get-Item "$env:TEMP\OOSU10.exe" }
+    $quickPaths = @(
+        "$env:TEMP\OOSU10.exe",
+        "$env:LOCALAPPDATA\Microsoft\WinGet\Links\OOSU10.exe",
+        "$env:USERPROFILE\Downloads\OOSU10.exe",
+        "$env:ProgramFiles\OOSU10.exe",
+        "${env:ProgramFiles(x86)}\OOSU10.exe"
+    )
+    foreach ($qp in $quickPaths) { if ($qp -and (Test-Path -LiteralPath $qp -PathType Leaf)) { $exe = Get-Item -LiteralPath $qp; break } }
     if (-not $exe) {
-        $exe = Get-ChildItem $candidates[1..4] -Filter "OOSU10.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+        $scanDirs = @("$env:LOCALAPPDATA\Microsoft\WinGet\Packages", "$env:USERPROFILE\Downloads") | Where-Object { Test-Path $_ }
+        if ($scanDirs) { $exe = Get-ChildItem -Path $scanDirs -Filter "OOSU10.exe" -Recurse -Depth 2 -File -ErrorAction SilentlyContinue | Select-Object -First 1 }
     }
     if ($exe) {
         Start-Process $exe.FullName -Verb RunAs
@@ -3406,6 +3437,12 @@ function Start-OfficialShutUp10 {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
             Invoke-WebRequest -Uri "https://dl5.oo-software.com/files/ooshutup10/OOSU10.exe" -OutFile $outPath -UseBasicParsing -ErrorAction Stop
             Unblock-File $outPath -ErrorAction SilentlyContinue
+            # v34: Indirilen exe imza dogrulamasi olmadan Yonetici olarak calistirilmaz
+            $sig = Get-AuthenticodeSignature -FilePath $outPath -ErrorAction Stop
+            if ($sig.Status -ne "Valid" -or -not $sig.SignerCertificate -or $sig.SignerCertificate.Subject -notmatch 'O&O') {
+                Remove-Item $outPath -Force -ErrorAction SilentlyContinue
+                throw "Dijital imza dogrulanamadi (Durum: $($sig.Status))"
+            }
             Start-Process $outPath -Verb RunAs
             Write-Log ($(if ($isTR) { "O&O ShutUp10++ indirildi ve açıldı." } else { "O&O ShutUp10++ downloaded & launched." })) "OK"
         } catch {
@@ -3477,7 +3514,7 @@ $BtnOpenHWiNFO.Add_Click({
             } else {
                 "To safely display Fan RPM and CPU temperatures, the free official tool HWiNFO64 will be used.`r`n`r`nIt is not installed yet — install via WinGet and launch now?"
             }
-            $ans = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v33 — HWiNFO64", "YesNo", "Information")
+            $ans = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v34 — HWiNFO64", "YesNo", "Information")
             if ($ans -eq "Yes") {
                 Write-Log ($(if ($isTR) { "Lütfen bekleyin, HWiNFO64 kuruluyor..." } else { "Please wait, installing HWiNFO64..." })) "INFO"
                 $wgH = Ensure-WinGetReady; if ($wgH) { Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'ASTR WinUtil: HWiNFO64 resmi kaynaktan kuruluyor, lutfen bekleyin...' -ForegroundColor Cyan; & '$wgH' install -e --id REALiX.HWiNFO --source winget --accept-package-agreements --accept-source-agreements`"" }
@@ -3641,7 +3678,7 @@ function Ensure-WinGetReady {
     } else {
         "Microsoft WinGet (App Installer) is not installed or could not be found on this PC.`r`n`r`nDownload and install the official Microsoft WinGet package and required dependencies automatically now?"
     }
-    if ([System.Windows.MessageBox]::Show($ask, "ASTR WinUtil v33 — WinGet", "YesNo", "Question") -ne "Yes") { return $null }
+    if ([System.Windows.MessageBox]::Show($ask, "ASTR WinUtil v34 — WinGet", "YesNo", "Question") -ne "Yes") { return $null }
 
     Show-BusyOverlay -Title ($(if ($isTR) { "Resmi Microsoft WinGet Kuruluyor..." } else { "Installing Official Microsoft WinGet..." })) -Detail "Microsoft.DesktopAppInstaller + VCLibs / UI.Xaml"
     $wgTmpDir = Join-Path $env:TEMP ("ASTR_WinGetSetup_" + [guid]::NewGuid().ToString("N").Substring(0,8))
@@ -3652,7 +3689,7 @@ function Ensure-WinGetReady {
         $dlUrl = "https://aka.ms/getwinget"
         $depZipUrl = $null
         try {
-            $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/microsoft/winget-cli/releases/latest" -Headers @{ "User-Agent" = "ASTR-WinUtil/33" } -TimeoutSec 12 -ErrorAction Stop
+            $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/microsoft/winget-cli/releases/latest" -Headers @{ "User-Agent" = "ASTR-WinUtil/$($script:AppVersion)" } -TimeoutSec 12 -ErrorAction Stop
             $asset = @($rel.assets | Where-Object { $_.name -like "*.msixbundle" }) | Select-Object -First 1
             if ($asset -and $asset.browser_download_url) { $dlUrl = $asset.browser_download_url }
             $depAsset = @($rel.assets | Where-Object { $_.name -like "*Dependencies*.zip" }) | Select-Object -First 1
@@ -3734,7 +3771,13 @@ function Invoke-WinGetNonBlocking {
         $errTask = $p.StandardError.ReadToEndAsync()
         while (-not $p.HasExited) {
             if ($script:CancelInstall) {
-                try { $p.Kill() } catch {}
+                # v34: Sadece winget.exe'yi degil, kurucu alt sureclerini de sonlandir (msiexec/NSIS/Squirrel)
+                try {
+                    if (-not $p.HasExited) {
+                        Start-Process -FilePath "taskkill.exe" -ArgumentList @("/T","/F","/PID",$p.Id) -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue
+                    }
+                } catch {}
+                try { if (-not $p.HasExited) { $p.Kill() } } catch {}
                 break
             }
             Update-UI
@@ -3837,7 +3880,7 @@ $BtnInstallApps.Add_Click({
             $ok = Test-WinGetSuccess -Code $wgCode -Out $wgOut
 
             # Aşama 2: Kaynak indeksi bozuk/eskiyse 1 kez source reset --force + source update yap ve tekrar dene
-            if (-not $ok -and -not $script:CancelInstall -and -not $script:WinGetSourceRefreshed -and ($wgCode -in @(-1978335230, -1978335217, -1978335212, -1978335226, -1978335138) -or $wgOut -match "No package found|source|Failed when searching|certificate|0x8a1500")) {
+            if (-not $ok -and -not $script:CancelInstall -and -not $script:WinGetSourceRefreshed -and ($wgCode -in @(-1978335230, -1978335217, -1978335212, -1978335226, -1978335138) -or $wgOut -match "(?i)No package found|Failed when searching|Failed to update source|source data is corrupt|certificate|0x8a1500")) {
                 $script:WinGetSourceRefreshed = $true
                 Write-Log ($(if($isTR){"WinGet kaynakları sıfırlanıp yenileniyor (source reset --force), tekrar denenecek..."}else{"Resetting & refreshing WinGet sources (source reset --force) before retry..."})) "INFO"
                 $null = Invoke-WinGetNonBlocking -ArgList (@("source","reset","--force") + $xFlags)
@@ -3854,7 +3897,7 @@ $BtnInstallApps.Add_Click({
                 $TxtInstallProgress.Text = if ($isTR) { "Alternatif mod ile tekrar deneniyor ($idx/$total): $($app.Name)..." } else { "Retrying with fallback mode ($idx/$total): $($app.Name)..." }
                 Update-UI
                 Write-Log ($(if($isTR){"$($app.Name): Sessiz kurulum kodu $wgCode, alternatif mod ile tekrar deneniyor..."}else{"$($app.Name): Silent code $wgCode, retrying with fallback mode..."})) "INFO"
-                $a2 = @("install","-e","--id",$app.Id,"--source",$wgSrc,"--accept-package-agreements","--accept-source-agreements","--force")
+                $a2 = @("install","-e","--id",$app.Id,"--source",$wgSrc,"--silent","--accept-package-agreements","--accept-source-agreements","--force")
                 $wgRes = Invoke-WinGetNonBlocking -ArgList $a2
                 if ($script:CancelInstall) { break }
                 $wgCode = $wgRes.ExitCode; $wgOut = $wgRes.Output
@@ -3864,7 +3907,7 @@ $BtnInstallApps.Add_Click({
             # Aşama 4: Kullanıcı kapsamlı (Spotify/Discord/Brave) uygulamalarda Yönetici çakışması varsa --scope user dene
             if (-not $ok -and -not $script:CancelInstall -and $wgSrc -eq "winget") {
                 Write-Log ($(if($isTR){"$($app.Name): Kullanıcı kapsamı (--scope user) ile son deneme yapılıyor..."}else{"$($app.Name): Final retry with user scope (--scope user)..."})) "INFO"
-                $a3 = @("install","-e","--id",$app.Id,"--source","winget","--scope","user","--accept-package-agreements","--accept-source-agreements")
+                $a3 = @("install","-e","--id",$app.Id,"--source","winget","--scope","user","--silent","--accept-package-agreements","--accept-source-agreements")
                 $wgRes = Invoke-WinGetNonBlocking -ArgList $a3
                 if ($script:CancelInstall) { break }
                 $wgCode = $wgRes.ExitCode; $wgOut = $wgRes.Output
@@ -3903,7 +3946,7 @@ $BtnInstallApps.Add_Click({
             $TxtInstallProgress.Text = if ($isTR) { "✕ İptal edildi ($okCnt/$total tamamlandı • ${totSec}sn)" } else { "✕ Canceled ($okCnt/$total done • ${totSec}s)" }
             if ($installedThisRun.Count -gt 0) {
                 $rbMsg = if ($isTR) { "İptal edildi. Bu turda yeni kurulan $($installedThisRun.Count) uygulama geri alınsın (kaldırılsın) mı?" } else { "Canceled. Roll back (uninstall) $($installedThisRun.Count) app(s) installed in this batch?" }
-                if ([System.Windows.MessageBox]::Show($rbMsg, "ASTR WinUtil v33", "YesNo", "Question") -eq "Yes") {
+                if ([System.Windows.MessageBox]::Show($rbMsg, "ASTR WinUtil v34", "YesNo", "Question") -eq "Yes") {
                     foreach ($ra in $installedThisRun) {
                         $null = Invoke-WinGetNonBlocking -ArgList @("uninstall","-e","--id",$ra.Id,"--silent","--accept-source-agreements")
                         Write-Log "Rollback uninstalled: $($ra.Name)" "INFO"
@@ -3933,10 +3976,49 @@ $BtnUpgradeAllApps.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     $wgExe = Ensure-WinGetReady
     if (-not $wgExe) { return }
+    $script:CancelInstall = $false
+    $script:BusyOperation = $true
+    $BtnUpgradeAllApps.IsEnabled = $false
+    $InstallProgressBorder.Visibility = "Visible"
+    $InstallProgressBorder.BorderBrush = New-Brush "#38BDF8"
+    $BarInstallProgress.Foreground = New-Brush "#38BDF8"
+    $BarInstallProgress.IsIndeterminate = $true
+    $BtnCancelInstall.Visibility = "Visible"
+    $BtnRetryFailed.Visibility   = "Collapsed"
+    $BtnCloseProgress.Visibility = "Collapsed"
+    $TxtInstallPct.Text = ""
+    $TxtInstallProgress.Text = if ($isTR) { "⏳ Tüm uygulamalar güncelleniyor (winget upgrade --all)..." } else { "⏳ Upgrading all apps (winget upgrade --all)..." }
+    Update-UI
     Write-Log ($(if ($isTR) { "Tüm uygulamalar güncelleniyor (winget upgrade --all)..." } else { "Upgrading all apps (winget upgrade --all)..." })) "INFO"
-    $p = Start-Process powershell.exe -ArgumentList "-Command `"& '$wgExe' upgrade --all --source winget --accept-package-agreements --accept-source-agreements`"" -Wait -PassThru
-    Invoke-ScanInstalled
-    Write-Log ($(if ($isTR) { "Toplu güncelleme tamamlandı ve liste yenilendi." } else { "Bulk upgrade finished and app list rescanned." })) "OK"
+    try {
+        $xFlags = Get-WinGetExtraFlags
+        $res = Invoke-WinGetNonBlocking -ArgList (@("upgrade","--all","--source","winget","--accept-package-agreements","--accept-source-agreements") + $xFlags)
+        $ok = ($res.ExitCode -in @(0, 1641, 3010, -1978335189, -1978335135)) -or ($res.Output -match "No applicable update found|No available upgrade found|Successfully installed|Successfully updated|already installed|uygun güncelleme bulunamadı|Başarıyla yüklendi")
+        $BtnCancelInstall.Visibility = "Collapsed"
+        $BtnCloseProgress.Visibility = "Visible"
+        if ($script:CancelInstall) {
+            $InstallProgressBorder.BorderBrush = New-Brush "#F59E0B"
+            $TxtInstallProgress.Text = if ($isTR) { "✕ Toplu güncelleme iptal edildi." } else { "✕ Bulk upgrade canceled." }
+            Write-Log ($(if ($isTR) { "Toplu güncelleme kullanıcı tarafından iptal edildi." } else { "Bulk upgrade canceled by user." })) "WARN"
+        } elseif ($ok) {
+            $InstallProgressBorder.BorderBrush = New-Brush "#22C55E"
+            $TxtInstallProgress.Text = if ($isTR) { "✓ Toplu güncelleme tamamlandı ve liste yenilendi." } else { "✓ Bulk upgrade finished and app list rescanned." }
+            Write-Log ($(if ($isTR) { "Toplu güncelleme tamamlandı ve liste yenilendi." } else { "Bulk upgrade finished and app list rescanned." })) "OK"
+        } else {
+            $InstallProgressBorder.BorderBrush = New-Brush "#F59E0B"
+            $hint = Get-WinGetCleanErrorLine -RawOutput $res.Output
+            $TxtInstallProgress.Text = if ($isTR) { "⚠ Toplu güncelleme tamamlandı: bazı uygulamalar güncellenemedi (kod $($res.ExitCode))." } else { "⚠ Bulk upgrade finished: some apps could not be updated (code $($res.ExitCode))." }
+            Write-Log ($(if ($isTR) { "Toplu güncelleme kodu $($res.ExitCode) | $hint" } else { "Bulk upgrade code $($res.ExitCode) | $hint" })) "WARN"
+        }
+        Invoke-ScanInstalled
+    } catch {
+        Write-Log ($(if ($isTR) { "Toplu güncelleme hatası: $($_.Exception.Message)" } else { "Bulk upgrade error: $($_.Exception.Message)" })) "ERR"
+    } finally {
+        $BarInstallProgress.IsIndeterminate = $false
+        $BtnCancelInstall.Visibility = "Collapsed"
+        $BtnUpgradeAllApps.IsEnabled = $true
+        $script:BusyOperation = $false
+    }
 })
 
 $BtnSaveProfile.Add_Click({
@@ -3951,7 +4033,7 @@ $BtnSaveProfile.Add_Click({
             if ($upAd) { $dnsList = @((Get-DnsClientServerAddress -InterfaceIndex $upAd.ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue).ServerAddresses) }
         } catch {}
         $profObj = @{
-            Tool      = "ASTR WinUtil v33"
+            Tool      = "ASTR WinUtil v34"
             Author    = "Ahmet Seval"
             SavedAt   = (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
             Apps      = $selApps
@@ -3960,7 +4042,7 @@ $BtnSaveProfile.Add_Click({
             Theme     = $script:ThemeMode
             Lang      = $script:Lang
         }
-        $profObj | ConvertTo-Json -Depth 5 | Set-Content $dlg.FileName -Encoding UTF8
+        $null = Save-TextFileNoBom -Path $dlg.FileName -Text ($profObj | ConvertTo-Json -Depth 5)
         Write-Log ($(if ($isTR) { "Birleşik profil kaydedildi ($($selApps.Count) uygulama, $($selTweaks.Count) ayar): $($dlg.FileName)" } else { "Unified profile saved ($($selApps.Count) apps, $($selTweaks.Count) tweaks): $($dlg.FileName)" })) "OK"
     }
 })
@@ -3991,10 +4073,17 @@ $BtnLoadProfile.Add_Click({
             }
             Write-Log ($(if ($isTR) { "Birleşik profil yüklendi: $aCnt uygulama, $tCnt ayar seçildi." } else { "Unified profile loaded: $aCnt app(s), $tCnt tweak(s) selected." })) "OK"
             if ($d.ActiveDns -and @($d.ActiveDns).Count -gt 0) {
-                $dnsStr = (@($d.ActiveDns) -join ", ")
-                $askDns = if ($isTR) { "Profilde kayıtlı DNS sunucuları ($dnsStr) şimdi uygulansın mı?" } else { "Apply saved DNS servers ($dnsStr) from this profile now?" }
-                if ([System.Windows.MessageBox]::Show($askDns, "ASTR WinUtil v33", "YesNo", "Question") -eq "Yes") {
-                    Set-QuickDns "Profil DNS" @($d.ActiveDns)
+                # v34: Profilden gelen DNS adreslerini dogrula (gecersiz/kotu niyetli JSON DNS'i degistiremez)
+                $rawDns = @($d.ActiveDns)
+                $dnsList = @($rawDns | Where-Object { $_ -and ($_ -as [System.Net.IPAddress]) -ne $null } | ForEach-Object { "$_".Trim() })
+                if ($dnsList.Count -ne $rawDns.Count -or $dnsList.Count -eq 0) {
+                    Write-Log ($(if ($isTR) { "Profil DNS listesi geçersiz adres içeriyor, DNS değiştirilmedi: $($rawDns -join ', ')" } else { "Profile DNS list contains invalid address(es), DNS not changed: $($rawDns -join ', ')" })) "WARN"
+                } else {
+                    $dnsStr = ($dnsList -join ", ")
+                    $askDns = if ($isTR) { "Profilde kayıtlı DNS sunucuları ($dnsStr) şimdi uygulansın mı?" } else { "Apply saved DNS servers ($dnsStr) from this profile now?" }
+                    if ([System.Windows.MessageBox]::Show($askDns, "ASTR WinUtil v34", "YesNo", "Question") -eq "Yes") {
+                        Set-QuickDns "Profil DNS" $dnsList
+                    }
                 }
             }
         } catch {
@@ -4003,10 +4092,25 @@ $BtnLoadProfile.Add_Click({
     }
 })
 $BtnCleanWingetCache.Add_Click({
+    $isTR = ($script:Lang -eq "TR")
+    # v34: Silmeden once onizleme (adet + boyut) ve onay; standart Dry-Run gereksinimi
     $cutoff = (Get-Date).AddDays(-1)
-    Get-ChildItem $env:TEMP -Recurse -Force -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer -and $_.LastWriteTime -lt $cutoff } | ForEach-Object { Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue }
+    $oldFiles = @(Get-ChildItem $env:TEMP -Recurse -Force -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer -and $_.LastWriteTime -lt $cutoff })
+    $bytes = 0
+    foreach ($f in $oldFiles) { $bytes += $f.Length }
+    $mb = [math]::Round($bytes / 1MB, 1)
+    $q = if ($isTR) {
+        "1 günden eski $($oldFiles.Count) geçici dosya ($mb MB) ve WinGet önbelleği silinsin mi?`r`n`r`nBu dosyalar başka uygulamaların geçici verileri olabilir; kişisel dosyalarınıza dokunulmaz."
+    } else {
+        "Delete $($oldFiles.Count) temp file(s) older than 1 day ($mb MB) and the WinGet cache?`r`n`r`nThese may include other apps' temporary data; personal files are not touched."
+    }
+    if ([System.Windows.MessageBox]::Show($q, "ASTR WinUtil v34", "YesNo", "Question") -ne "Yes") { return }
+    $removed = 0
+    foreach ($f in $oldFiles) {
+        try { Remove-Item -LiteralPath $f.FullName -Force -ErrorAction Stop; $removed++ } catch {}
+    }
     if (Test-Path "$env:TEMP\WinGet") { Remove-Item "$env:TEMP\WinGet\*" -Recurse -Force -ErrorAction SilentlyContinue }
-    Write-Log "Temp & WinGet cache cleaned." "OK"
+    Write-Log ($(if ($isTR) { "Temp & WinGet önbelleği temizlendi: $removed / $($oldFiles.Count) dosya ($mb MB) silindi." } else { "Temp & WinGet cache cleaned: removed $removed / $($oldFiles.Count) file(s) ($mb MB)." })) "OK"
 })
 
 
@@ -4058,7 +4162,7 @@ $script:V5Tooltips = @{
     "SvcWbioSrvc"           = @{ TR="👆 DİKKAT: Parmak izi veya yüz tanıma (Windows Hello) kullanıyorsan işaretleme! Kullanmıyorsan güvenle kapatabilirsin."; EN="👆 CAUTION: Leave unchecked if you use fingerprint or Windows Hello face sign-in." }
 
     # --- Global Üst/Yan Butonlar & Araçlar (TR/EN Tam Çift Dil) ---
-    "BtnVersionNotes"       = @{ TR="✨ ASTR WinUtil v33 yeniliklerini ve sürüm notlarını görüntüle."; EN="✨ View ASTR WinUtil v33 changelog and release notes." }
+    "BtnVersionNotes"       = @{ TR="✨ ASTR WinUtil v34 yeniliklerini ve sürüm notlarını görüntüle."; EN="✨ View ASTR WinUtil v34 changelog and release notes." }
     "BtnThemeCycle"         = @{ TR="🎨 Temalar arasında geçiş yap: Türkiye ☾★ → Koyu → Açık → Oto."; EN="🎨 Cycle themes: Turkey ☾★ → Dark → Light → Auto." }
     "BtnZoomOut"            = @{ TR="🔍 Yazı ve arayüz boyutunu küçült (Ctrl + Fare Tekerleği de çalışır)."; EN="🔍 Zoom out interface (Ctrl + Mouse Wheel also works)." }
     "BtnZoomReset"          = @{ TR="🔄 Arayüz yakınlaştırmasını %100 varsayılana sıfırla."; EN="🔄 Reset UI zoom back to 100%." }
@@ -4211,7 +4315,7 @@ $BtnRunTweaks.Add_Click({
     $LblTweakHint.Text = if ($isTR) { "⏳ $appliedCnt seçili ayar ve servis uygulanıyor, lütfen bekleyin..." } else { "⏳ Applying $appliedCnt selected tweak(s) & service(s), please wait..." }
     Update-UI
     try {
-    if ($TwRestorePoint.IsChecked -and (Need-Admin "Restore Point")) { Invoke-CreateSafeRestorePoint "ASTR WinUtil v33 (Ayarlar)" }
+    if ($TwRestorePoint.IsChecked -and (Need-Admin "Restore Point")) { Invoke-CreateSafeRestorePoint "ASTR WinUtil v34 (Ayarlar)" }
     if ($TwTempFiles.IsChecked) { Get-ChildItem $env:TEMP -Recurse -Force -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer -and $_.LastWriteTime -lt (Get-Date).AddDays(-1) } | ForEach-Object { Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue }; Write-Log "Temp cleaned." "OK" }
     if ($TwEndTaskRightClick.IsChecked) { Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings" "TaskbarEndTask" 1 }
     if ($TwFolderDiscovery.IsChecked) { Set-Reg "HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell" "FolderType" "NotSpecified" "String" }
@@ -4239,7 +4343,7 @@ $BtnRunTweaks.Add_Click({
     if ($TwPrioritySep.IsChecked -and (Need-Admin "Win32PrioritySeparation")) { Set-Reg "HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl" "Win32PrioritySeparation" 38 }
     if ($TwGameDvrOff.IsChecked) { Set-Reg "HKCU:\Software\Microsoft\GameBar" "AllowAutoGameMode" 1; Set-Reg "HKCU:\System\GameConfigStore" "GameDVR_Enabled" 0; Set-Reg "HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR" "AppCaptureEnabled" 0 }
     if ($TwMenuDelay.IsChecked) { Set-Reg "HKCU:\Control Panel\Desktop" "MenuShowDelay" "0" "String"; Set-Reg "HKCU:\Control Panel\Accessibility\StickyKeys" "Flags" "506" "String" }
-    if ($TwNagleOff.IsChecked -and (Need-Admin "Nagle")) { Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces" -ErrorAction SilentlyContinue | ForEach-Object { Set-ItemProperty $_.PSPath -Name "TCPNoDelay" -Value 1 -Type DWord -ErrorAction SilentlyContinue; Set-ItemProperty $_.PSPath -Name "TcpAckFrequency" -Value 1 -Type DWord -ErrorAction SilentlyContinue } }
+    if ($TwNagleOff.IsChecked -and (Need-Admin "Nagle")) { Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces" -ErrorAction SilentlyContinue | ForEach-Object { [void](Set-Reg $_.PSPath "TCPNoDelay" 1); [void](Set-Reg $_.PSPath "TcpAckFrequency" 1) } }
     if ($TwHiberOff.IsChecked -and (Need-Admin "Hibernation")) { powercfg -h off 2>&1|Out-Null }
     foreach ($svcMap in @(@{B=$SvcDiagTrack;S="DiagTrack"},@{B=$SvcWapPush;S="dmwappushservice"},@{B=$SvcSysMain;S="SysMain"},@{B=$SvcWerSvc;S="WerSvc"},@{B=$SvcMapsBroker;S="MapsBroker"},@{B=$SvcRetailDemo;S="RetailDemo"},@{B=$SvcRemoteRegistry;S="RemoteRegistry"},@{B=$SvcLfsvc;S="lfsvc"},@{B=$SvcSpooler;S="Spooler"},@{B=$SvcWbioSrvc;S="WbioSrvc"})) {
         if ($svcMap.B.IsChecked -and (Need-Admin $svcMap.S)) { Stop-Service $svcMap.S -Force -ErrorAction SilentlyContinue; Set-Service $svcMap.S -StartupType Disabled -ErrorAction SilentlyContinue; Write-Log "$($svcMap.S) disabled." "OK" }
@@ -4250,6 +4354,10 @@ $BtnRunTweaks.Add_Click({
     $ProfileInfoBorder.BorderBrush = New-Brush "#22C55E"
     $LblTweakHint.Text = if ($isTR) { "✓ $appliedCnt ayar başarıyla uygulandı ve [AKTİF] durumları güncellendi — tam etki için yeniden başlatma önerilir." } else { "✓ $appliedCnt tweak(s) applied and [ACTIVE] status refreshed — a reboot is recommended for full effect." }
     Write-Log ($(if ($isTR) { "$appliedCnt ayar başarıyla uygulandı ve durumlar doğrulandı." } else { "$appliedCnt tweak(s) applied and verified." })) "DONE"
+    } catch {
+        $ProfileInfoBorder.BorderBrush = New-Brush "#EF4444"
+        $LblTweakHint.Text = if ($isTR) { "✕ Ayar uygulanırken beklenmeyen hata: $($_.Exception.Message)" } else { "✕ Unexpected error while applying tweaks: $($_.Exception.Message)" }
+        Write-Log ($(if ($isTR) { "Ayar uygulama hatası: $($_.Exception.Message)" } else { "Tweak apply error: $($_.Exception.Message)" })) "ERR"
     } finally {
         $BtnRunTweaks.Content = $origBtnTxt
         $BtnRunTweaks.IsEnabled = $true
@@ -4295,7 +4403,7 @@ $BtnResetAll.Add_Click({
     } else {
         "Restore fresh post-format $osLabel defaults?`r`n• Taskbar alignment: $(if($isWin11){'Center'}else{'Left'})`r`n• Search & Task View icons: ON`r`n• Classic right-click menu: OFF`r`n• Power plan: Balanced`r`n• Services & tweaks: Standard Windows defaults`r`n`r`nContinue?"
     }
-    if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v33", "YesNo", "Warning") -ne "Yes") { return }
+    if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v34", "YesNo", "Warning") -ne "Yes") { return }
 
     Show-BusyOverlay -Title ($(if ($isTR) { "$osLabel ilk haline döndürülüyor..." } else { "Restoring fresh $osLabel defaults..." })) -Detail ($(if ($isTR) { "Lütfen bekleyin, korumalı anahtarlar güvenle atlanır." } else { "Please wait, protected keys are safely skipped." }))
     try {
@@ -4317,14 +4425,20 @@ $BtnResetAll.Add_Click({
         Set-Reg "HKCU:\Control Panel\Desktop" "WindowArrangementActive" "1" "String"
         Set-Reg "HKCU:\Control Panel\Accessibility\StickyKeys" "Flags" "510" "String"
         Set-Reg "HKCU:\Control Panel\Mouse" "MouseSpeed" "1" "String"
+        Set-Reg "HKCU:\Control Panel\Mouse" "MouseThreshold1" "6" "String"
+        Set-Reg "HKCU:\Control Panel\Mouse" "MouseThreshold2" "10" "String"
 
         if ($script:IsAdmin) {
             Set-Reg "HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling" "PowerThrottlingOff" 0
             Set-Reg "HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl" "Win32PrioritySeparation" 2
             try { powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e 2>&1 | Out-Null } catch {}
             try { powercfg -h on 2>&1 | Out-Null } catch {}
-            foreach ($svcName in @("DiagTrack","dmwappushservice","SysMain","WSearch","WerSvc","MapsBroker","RetailDemo","RemoteRegistry","lfsvc","Spooler","WbioSrvc")) {
-                try { Set-Service -Name $svcName -StartupType Manual -ErrorAction SilentlyContinue } catch {}
+            $svcDefaults = Get-ServiceDefaultStartType
+            foreach ($svcName in $svcDefaults.Keys) {
+                try {
+                    Set-Service -Name $svcName -StartupType $svcDefaults[$svcName] -ErrorAction SilentlyContinue
+                    if ($svcDefaults[$svcName] -eq "Automatic") { Start-Service -Name $svcName -ErrorAction SilentlyContinue }
+                } catch {}
             }
         }
         try { if (Test-Path $script:AppliedTweaksPath) { Remove-Item $script:AppliedTweaksPath -Force -ErrorAction SilentlyContinue } } catch {}
@@ -4337,13 +4451,13 @@ $BtnResetAll.Add_Click({
         Update-UndoCountLabel
     }
     $askExp = if ($isTR) { "Görsel değişikliklerin (görev çubuğu hizalaması vb.) hemen uygulanması için Masaüstü Arayüzü (explorer.exe) 1-2 saniyeliğine yenilensin mi?" } else { "Refresh Desktop UI (explorer.exe) now so visual changes apply immediately?" }
-    if ([System.Windows.MessageBox]::Show($askExp, "ASTR WinUtil v33", "YesNo", "Question") -eq "Yes") {
+    if ([System.Windows.MessageBox]::Show($askExp, "ASTR WinUtil v34", "YesNo", "Question") -eq "Yes") {
         Restart-ExplorerNow
     }
 })
 
 $BtnUltimateEnable.Add_Click({ if (Need-Admin "Ultimate Power") { $dup = (powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2>&1) -join " "; if ($dup -match "([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})") { powercfg /setactive $matches[1] 2>&1 | Out-Null } else { powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 2>&1 | Out-Null }; $np = Get-ActivePowerPlanShort; $TxtLivePower.Text = if ($script:Lang -eq "TR") { "⚡ Güç: $np" } else { "⚡ Power: $np" }; Write-Log "Power plan ON: $np" "OK" } })
-$BtnUltimateDisable.Add_Click({ powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e 2>&1|Out-Null; Write-Log "Balanced plan ON." "OK" })
+$BtnUltimateDisable.Add_Click({ powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e 2>&1|Out-Null; Write-Log $(if ($script:Lang -eq "TR") { "Dengeli güç planı açıldı." } else { "Balanced power plan ON." }) "OK" })
 
 function Set-QuickDns { param([string]$L,[string[]]$S); if(-not(Need-Admin "DNS")){return}; Get-NetAdapter -Physical|Where-Object{$_.Status -eq "Up"}|ForEach-Object{ if($S.Count -eq 0){Set-DnsClientServerAddress -InterfaceIndex $_.ifIndex -ResetServerAddresses}else{Set-DnsClientServerAddress -InterfaceIndex $_.ifIndex -ServerAddresses $S}; Write-Log "$($_.Name) -> $L" "OK" }; Clear-DnsClientCache -ErrorAction SilentlyContinue; Update-ActiveDnsLabel }
 $BtnDnsDefault.Add_Click({Set-QuickDns "DHCP" @()})
@@ -4514,7 +4628,7 @@ $BtnRunSpeedTest.Add_Click({
         } catch {}
 
         $req = [System.Net.HttpWebRequest]::Create("https://speed.cloudflare.com/__down?bytes=50000000")
-        $req.UserAgent = "ASTR-WinUtil/33"
+        $req.UserAgent = "ASTR-WinUtil/34"
         $req.Timeout = 15000
         $resp = $req.GetResponse()
         $stream = $resp.GetResponseStream()
@@ -4579,7 +4693,7 @@ $BtnToggleLog.Add_Click({
 $BtnAllUninstaller.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     $uWin = New-Object System.Windows.Window
-    $uWin.Title = if ($isTR) { "ASTR WinUtil v33 — Yüklü Uygulamaları Kaldır (Tüm PC)" } else { "ASTR WinUtil v33 — Uninstall Installed Apps (Full PC)" }
+    $uWin.Title = if ($isTR) { "ASTR WinUtil v34 — Yüklü Uygulamaları Kaldır (Tüm PC)" } else { "ASTR WinUtil v34 — Uninstall Installed Apps (Full PC)" }
     $uWin.Width = 780; $uWin.Height = 600
     $uWin.WindowStartupLocation = "CenterOwner"; $uWin.Owner = $window
     $uWin.Background = New-Brush "#111318"; $uWin.Foreground = New-Brush "#F1F5F9"
@@ -4678,20 +4792,26 @@ $BtnAllUninstaller.Add_Click({
             $btnDel.Add_Click({
                 $a = $this.Tag
                 $qMsg = if ($script:Lang -eq "TR") { "'$($a.Name)' uygulamasını kaldırmak istiyor musunuz?" } else { "Uninstall '$($a.Name)'?" }
-                if ([System.Windows.MessageBox]::Show($qMsg, "ASTR WinUtil v33", "YesNo", "Warning") -ne "Yes") { return }
+                if ([System.Windows.MessageBox]::Show($qMsg, "ASTR WinUtil v34", "YesNo", "Warning") -ne "Yes") { return }
                 try {
-                    Write-Log "Kaldırılıyor: $($a.Name)..." "INFO"
+                    Write-Log ($(if ($script:Lang -eq "TR") { "Kaldırılıyor: $($a.Name)..." } else { "Uninstalling: $($a.Name)..." })) "INFO"
                     $cmdLine = $a.Cmd.Trim()
                     if ($cmdLine -match '(?i)msiexec(?:\.exe)?\s+(.*)$') {
-                        $msiArgs = ($matches[1] -replace '(?i)(^|\s)/I(\s|\{)', '$1/X$2')
+                        $msiArgs = $matches[1]
+                        # v34: yalnizca /I{GUID} veya /X{GUID} kalibini donustur; /I "dosya.msi" komutlarina dokunma
+                        if ($msiArgs -match '(?i)^\s*/I\s*(\{[0-9A-Fa-f-]+\})') {
+                            $msiArgs = ($msiArgs -replace '(?i)^\s*/I\s*(\{[0-9A-Fa-f-]+\})', '/X$1') + ' /qn /norestart'
+                        } elseif ($msiArgs -match '(?i)^\s*/X\s*(\{[0-9A-Fa-f-]+\})') {
+                            $msiArgs = $msiArgs + ' /qn /norestart'
+                        }
                         Start-Process -FilePath "msiexec.exe" -ArgumentList $msiArgs -Wait
                     } else {
                         Start-Process -FilePath "cmd.exe" -ArgumentList "/s /c `"$cmdLine`"" -Wait
                     }
-                    Write-Log "Kaldırma işlemi tamamlandı: $($a.Name)" "OK"
+                    Write-Log ($(if ($script:Lang -eq "TR") { "Kaldırma işlemi tamamlandı: $($a.Name)" } else { "Uninstall finished: $($a.Name)" })) "OK"
                     & $loadInstalled
                 } catch {
-                    Write-Log "Kaldırma hatası ($($a.Name)): $($_.Exception.Message)" "ERR"
+                    Write-Log ($(if ($script:Lang -eq "TR") { "Kaldırma hatası ($($a.Name)): $($_.Exception.Message)" } else { "Uninstall error ($($a.Name)): $($_.Exception.Message)" })) "ERR"
                 }
             }.GetNewClosure())
             [System.Windows.Controls.Grid]::SetColumn($btnDel, 1); [void]$g.Children.Add($btnDel)
@@ -4727,7 +4847,7 @@ $BtnUninstallApps.Add_Click({
     } else {
         "Uninstall $($sel.Count) selected app(s) from this PC?`r`n`r`n$namesStr"
     }
-    $res = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v33", "YesNo", "Warning")
+    $res = [System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v34", "YesNo", "Warning")
     if ($res -ne "Yes") { return }
     if (-not (Ensure-WinGetReady)) { return }
 
@@ -4742,6 +4862,7 @@ $BtnUninstallApps.Add_Click({
     $BtnCloseProgress.Visibility = "Collapsed"
     $BtnUninstallApps.IsEnabled = $false
     $total = $sel.Count; $idx = 0; $okCnt = 0
+    $removedIds = New-Object System.Collections.Generic.List[string]
     try {
         foreach ($entry in $sel) {
             if ($script:CancelInstall) { Write-Log ($(if ($isTR) { "Kaldırma kullanıcı tarafından iptal edildi." } else { "Uninstall canceled by user." })) "WARN"; break }
@@ -4797,7 +4918,12 @@ $BtnUninstallApps.Add_Click({
                     Write-Log ($(if($isTR){"$($app.Name): WinGet eşleşmedi, Windows resmi kaldırıcısı başlatılıyor..."}else{"$($app.Name): Not matched in WinGet, launching official Windows uninstaller..."})) "INFO"
                     try {
                         if ($regCmd -match '(?i)msiexec(?:\.exe)?\s+(.*)$') {
-                            $msiArgs = ($matches[1] -replace '(?i)(^|\s)/I(\s|\{)', '$1/X$2')
+                            $msiArgs = $matches[1]
+                            if ($msiArgs -match '(?i)^\s*/I\s*(\{[0-9A-Fa-f-]+\})') {
+                                $msiArgs = ($msiArgs -replace '(?i)^\s*/I\s*(\{[0-9A-Fa-f-]+\})', '/X$1') + ' /qn /norestart'
+                            } elseif ($msiArgs -match '(?i)^\s*/X\s*(\{[0-9A-Fa-f-]+\})') {
+                                $msiArgs = $msiArgs + ' /qn /norestart'
+                            }
                             $rpProc = Start-Process -FilePath "msiexec.exe" -ArgumentList $msiArgs -Wait -PassThru
                         } else {
                             $rpProc = Start-Process -FilePath "cmd.exe" -ArgumentList "/s /c `"$regCmd`"" -Wait -PassThru
@@ -4811,6 +4937,7 @@ $BtnUninstallApps.Add_Click({
                 $entry.Installed = $false
                 $entry.Outdated  = $false
                 $entry.Box.IsChecked = $false
+                [void]$removedIds.Add($app.Id)
                 Write-Log "$($app.Name) -> UNINSTALLED" "OK"
             } else {
                 $errDetail = Get-WinGetCleanErrorLine -RawOutput $uRes.Output
@@ -4836,6 +4963,10 @@ $BtnUninstallApps.Add_Click({
         }
         Update-SelectedCount
         Invoke-ScanInstalled
+        if ($removedIds.Count -gt 0) {
+            $reCmd = (@($removedIds) | ForEach-Object { "winget install -e --id $_" }) -join " ; "
+            Write-Log ($(if ($isTR) { "Geri kurmak isterseniz: $reCmd" } else { "To reinstall later: $reCmd" })) "INFO"
+        }
     } finally {
         $script:BusyOperation = $false
         $BtnUninstallApps.IsEnabled = $true
@@ -4895,7 +5026,7 @@ $BtnExportReport.Add_Click({
     try {
         $lines = @(
             "==========================================================",
-            "  ASTR WinUtil v33 — Sistem & Performans Raporu",
+            "  ASTR WinUtil v34 — Sistem & Performans Raporu",
             "  Tarih / Date: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
             "  Bilgisayar  : $env:COMPUTERNAME",
             "==========================================================",
@@ -5134,7 +5265,7 @@ $BtnSaveFavs.Add_Click({
     }
     $dir = Split-Path $script:FavFile -Parent
     if (-not (Test-Path $dir)) { New-Item -Path $dir -ItemType Directory -Force | Out-Null }
-    $ids | ConvertTo-Json | Set-Content -Path $script:FavFile -Encoding UTF8
+    $null = Save-TextFileNoBom -Path $script:FavFile -Text ($ids | ConvertTo-Json)
     Write-Log ($(if ($isTR) { "$($ids.Count) uygulama favorilere kaydedildi." } else { "Saved $($ids.Count) app(s) to favorites." })) "OK"
 })
 
@@ -5164,13 +5295,13 @@ $BtnMiniTmRefresh.Add_Click({
 $script:RemoteNewVersion = 0
 $BtnVersionNotes.Add_Click({
     $isTR = ($script:Lang -eq "TR")
-    if ($script:RemoteNewVersion -gt 27) {
+    if ($script:RemoteNewVersion -gt $script:AppVersion) {
         $updMsg = if ($isTR) {
             "GitHub'da yeni sürüm hazır: ASTR WinUtil v$($script:RemoteNewVersion)!`r`n`r`nŞimdi mevcut pencere kapatılıp doğrudan yeni sürümle yeniden başlatılsın mı?"
         } else {
             "A newer version is available on GitHub: ASTR WinUtil v$($script:RemoteNewVersion)!`r`n`r`nClose this window and relaunch directly with the latest version now?"
         }
-        if ([System.Windows.MessageBox]::Show($updMsg, "ASTR WinUtil v33", "YesNo", "Question") -eq "Yes") {
+        if ([System.Windows.MessageBox]::Show($updMsg, "ASTR WinUtil v34", "YesNo", "Question") -eq "Yes") {
             $cmd = "irm 'https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1?v=$($script:RemoteNewVersion)' | iex"
             Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"$cmd`"" -Verb RunAs
             $window.Close()
@@ -5178,11 +5309,11 @@ $BtnVersionNotes.Add_Click({
         }
     }
     $notes = if ($isTR) {
-        "ASTR WinUtil v33 — Yenilikler:`r`n• Evrensel WinGet Kurtarma Motoru (PATH + WindowsApps tarama, eksikse tek tıkla resmi WinGet kurulumu, source reset --force & --scope user)`r`n• Ayarlar sekmesinde yalnızca işaretli tercihlerin uygulanması (işaretsizler mevcut ayarları ezmez)`r`n• DISM sürücü yedekleme/geri yükleme & Tüm PC Kaldırıcı boşluklu yol koruması`r`n• OneDrive Masaüstü, Türkçe CP857 Wi-Fi şifreleri & dil bağımsız Canlı CPU yedeği`r`n• Görsel & UX Cilası: Tek satır Ekosistem çubuğu, Gizlilik canlı durum özeti, DNS sekmesi Ağ Özeti/Hosts/Portlar kartı, tıklanabilir Güç Planı & 0 kırık emoji"
+        "ASTR WinUtil v34 — Yenilikler:`r`n• Tek sürüm kaynağı: # VERSION artık 34; güncelleme kontrolü, rozet ve UserAgent aynı değerden beslenir`r`n• Güvenlik & Kararlılık: msiexec kaldırma komutları yalnızca /I{GUID} kalıbında dönüştürülür (+ /qn /norestart), WinGet iptalinde kurucu süreç ağacı da kapatılır (taskkill /T), WinGet JSON içe aktarma tırnak kaçışı düzeltildi ve kurulum öncesi paket listesi önizlemesi eklendi`r`n• Toplu güncelleme (upgrade --all) artık ilerleme çubuğu + iptal destekli çalışır; Windows Update servisleri (wuauserv/bits) temizlikte hata olsa bile geri başlatılır`r`n• Geri alma iyileştirmeleri: fare ivmesi eşikleri (MouseThreshold1/2) ve servislerin gerçek varsayılan başlangıç türleri geri gelir; O&O ShutUp10 indirmesi dijital imza doğrulamalı, dosya araması sınırlandırıldı`r`n• Küçük düzeltmeler: Zoom artık hatırlanır, profil DNS doğrulanır, Temp/WinGet temizliği önizlemeli, JSON dosyaları BOM'suz UTF-8, log mesajları TR/EN, zamanlanmış görev toplu işlemlerinde onay"
     } else {
-        "ASTR WinUtil v33 — What's New:`r`n• Universal WinGet Recovery Engine (PATH + WindowsApps discovery, 1-click official WinGet bootstrap, source reset --force & --scope user)`r`n• Tweaks engine now applies ONLY checked preferences (never overwrites unchecked user settings)`r`n• Space-safe DISM driver backup/restore & Full PC Uninstaller quote protection`r`n• OneDrive Desktop, Turkish CP857 Wi-Fi password & locale-safe Live CPU fallback`r`n• Visual & UX Polish: Single-row Ecosystem bar, live Privacy status strip, Network Summary/Hosts/Ports card, clickable Power Plan & zero broken emojis"
+        "ASTR WinUtil v34 — What's New:`r`n• Single version source: # VERSION is now 34; update check, badge and UserAgent all read the same value`r`n• Security & Stability: msiexec uninstall commands are only rewritten for /I{GUID} (+ /qn /norestart), WinGet cancel now terminates the installer process tree too (taskkill /T), WinGet JSON import quoting fixed and a package-list preview was added before install`r`n• Bulk upgrade (upgrade --all) now runs with a progress bar + cancel; Windows Update services (wuauserv/bits) are restarted even if cleanup fails`r`n• Undo improvements: mouse acceleration thresholds (MouseThreshold1/2) and real default service start types are restored; O&O ShutUp10 download is signature-verified and its file search is bounded`r`n• Small fixes: Zoom is remembered, profile DNS is validated, Temp/WinGet cleanup asks before deleting, JSON files are written as BOM-less UTF-8, log messages TR/EN, confirmation for bulk scheduled-task actions"
     }
-    [void][System.Windows.MessageBox]::Show($notes, "ASTR WinUtil v33", "OK", "Information")
+    [void][System.Windows.MessageBox]::Show($notes, "ASTR WinUtil v34", "OK", "Information")
 })
 
 $BtnOemKey.Add_Click({
@@ -5192,7 +5323,7 @@ $BtnOemKey.Add_Click({
         if (-not $key) { $key = if ($isTR) { "BIOS'ta gömülü OEM anahtar bulunamadı." } else { "No OEM product key embedded in BIOS." } }
         else { [System.Windows.Clipboard]::SetText($key) }
         $msg = if ($isTR) { "OEM Ürün Anahtarı:`r`n$key`r`n`r`n(Anahtar varsa panoya kopyalandı.)" } else { "OEM Product Key:`r`n$key`r`n`r`n(Copied to clipboard if found.)" }
-        [void][System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v33", "OK", "Information")
+        [void][System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v34", "OK", "Information")
     } catch {
         Write-Log "OEM key read error: $($_.Exception.Message)" "WARN"
     }
@@ -5212,7 +5343,7 @@ $BtnGameModeHags.Add_Click({
         } else {
             "Gaming Stack Status:`r`n• HAGS (GPU Scheduling): $hTxt`r`n• Windows Game Mode: $gTxt`r`n`r`nEnable both now? (HAGS requires restart.)"
         }
-        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v33", "YesNo", "Question") -eq "Yes") {
+        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v34", "YesNo", "Question") -eq "Yes") {
             Set-ItemProperty -Path $hagsPath -Name "HwSchMode" -Value 2 -Type DWord -Force
             if (-not (Test-Path $gmPath)) { New-Item -Path $gmPath -Force | Out-Null }
             Set-ItemProperty -Path $gmPath -Name "AutoGameModeEnabled" -Value 1 -Type DWord -Force
@@ -5314,7 +5445,7 @@ $window.Add_Closing({
     if ($script:BusyOperation) {
         $isTR = ($script:Lang -eq "TR")
         $msg = if ($isTR) { "Kurulum/kaldırma işlemi devam ediyor. Yine de kapatmak istiyor musunuz?" } else { "An install/uninstall operation is running. Close anyway?" }
-        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v33", "YesNo", "Warning") -ne "Yes") {
+        if ([System.Windows.MessageBox]::Show($msg, "ASTR WinUtil v34", "YesNo", "Warning") -ne "Yes") {
             $e.Cancel = $true
         }
     }
@@ -5537,7 +5668,7 @@ $BtnWifiPasswords.Add_Click({
             $out += "• $pf  →  $pw"
         }
         $body = if ($out.Count -gt 0) { $out -join "`r`n" } else { if ($isTR) { "Kayıtlı Wi-Fi ağı bulunamadı." } else { "No saved Wi-Fi profiles found." } }
-        [void][System.Windows.MessageBox]::Show($body, "ASTR WinUtil v33 — Wi-Fi", "OK", "Information")
+        [void][System.Windows.MessageBox]::Show($body, "ASTR WinUtil v34 — Wi-Fi", "OK", "Information")
     } catch { Write-Log "Wi-Fi read error: $($_.Exception.Message)" "WARN" }
 })
 
@@ -5553,24 +5684,26 @@ $BtnFixIconsTime.Add_Click({
 function Check-GitHubUpdate {
     # Arka plan Runspace + 4sn zaman asimi + yalnizca ilk 512 bayt okuma (acilis hizini etkilemez)
     try {
+        $uaUpd = "ASTR-WinUtil/$($script:AppVersion)"
+        $scriptUpd = @'
+try {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    $req = [System.Net.HttpWebRequest]::Create("https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1")
+    $req.Timeout = 4000
+    $req.ReadWriteTimeout = 4000
+    $req.UserAgent = "__ASTR_UA__"
+    $resp = $req.GetResponse()
+    $sr = New-Object System.IO.StreamReader($resp.GetResponseStream(), [System.Text.Encoding]::UTF8)
+    $buf = New-Object char[] 512
+    $read = $sr.Read($buf, 0, 512)
+    $sr.Close(); $resp.Close()
+    $head = New-Object string($buf, 0, $read)
+    if ($head -match '#\s*VERSION:\s*(\d+)') { return [int]$matches[1] }
+} catch {}
+return 0
+'@
         $psUpd = [powershell]::Create()
-        [void]$psUpd.AddScript({
-            try {
-                [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-                $req = [System.Net.HttpWebRequest]::Create("https://raw.githubusercontent.com/creapony/astr-winutil/main/win.ps1")
-                $req.Timeout = 4000
-                $req.ReadWriteTimeout = 4000
-                $req.UserAgent = "ASTR-WinUtil/33"
-                $resp = $req.GetResponse()
-                $sr = New-Object System.IO.StreamReader($resp.GetResponseStream(), [System.Text.Encoding]::UTF8)
-                $buf = New-Object char[] 512
-                $read = $sr.Read($buf, 0, 512)
-                $sr.Close(); $resp.Close()
-                $head = New-Object string($buf, 0, $read)
-                if ($head -match '#\s*VERSION:\s*(\d+)') { return [int]$matches[1] }
-            } catch {}
-            return 0
-        })
+        [void]$psUpd.AddScript($scriptUpd.Replace("__ASTR_UA__", $uaUpd))
         $arUpd = $psUpd.BeginInvoke()
         $timer = New-Object System.Windows.Threading.DispatcherTimer
         $timer.Interval = [TimeSpan]::FromMilliseconds(250)
@@ -5579,11 +5712,12 @@ function Check-GitHubUpdate {
                 $timer.Stop()
                 try {
                     $remoteVer = [int]($psUpd.EndInvoke($arUpd)[0])
-                    if ($remoteVer -gt 27) {
+                    if ($remoteVer -gt $script:AppVersion) {
                         $script:RemoteNewVersion = $remoteVer
-                        $BtnVersionNotes.Content = "v33 → v$remoteVer!"
+                        $BtnVersionNotes.Content = "v$($script:AppVersion) → v$remoteVer!"
                         $BtnVersionNotes.Background = New-Brush "#166534"
-                        Write-Log "Yeni sürüm mevcut: v$remoteVer (Güncellemek için yeşil v33 rozetine tıklayın)!" "OK"
+                        $isTRUpd = ($script:Lang -eq "TR")
+                        Write-Log ($(if ($isTRUpd) { "Yeni sürüm mevcut: v$remoteVer (Güncellemek için yeşil v$($script:AppVersion) rozetine tıklayın)!" } else { "New version available: v$remoteVer (Click the green v$($script:AppVersion) badge to update)!" })) "OK"
                     }
                 } catch {}
                 finally { try { $psUpd.Dispose() } catch {} }
@@ -5652,7 +5786,7 @@ $BtnPlanAdvanced.Add_Click({
     } else {
         "🔴 ADVANCED (RISKY) PLAN WARNING:`r`n`r`nThis plan also selects advanced options:`r`n• Disables Hibernation (frees 15–20 GB SSD space)`r`n• Disables Print Spooler (uncheck if you own a printer!)`r`n• Disables Biometrics / Windows Hello (uncheck if used!)`r`n• Disables Search Indexing (WSearch)`r`n`r`nProceed and select this plan?"
     }
-    if ([System.Windows.MessageBox]::Show($warnMsg, "ASTR WinUtil v33", "YesNo", "Warning") -ne "Yes") { return }
+    if ([System.Windows.MessageBox]::Show($warnMsg, "ASTR WinUtil v34", "YesNo", "Warning") -ne "Yes") { return }
     Apply-TweakPlan -PlanName "İleri Seviye (Riskli)" -AccentHex "#EF4444" `
         -CheckNames @("TwRestorePoint","TwTempFiles","TwEndTaskRightClick","TwFolderDiscovery","DbExplorerHome","TwClassicRightClick","TwPowerThrottling","TwUsbPciePower","TwPrioritySep","TwGameDvrOff","TwMenuDelay","TwNagleOff","TwHiberOff","PrefDarkTheme","PrefFileExt","PrefGameMode","PrefLockScreenDisable","PrefNumLock","PrefScrollbarsVisible","PrefTaskbarCentered","PrefWindowSnapping","SvcDiagTrack","SvcWapPush","SvcSysMain","TwSearchIndexing","SvcWerSvc","SvcMapsBroker","SvcRetailDemo","SvcRemoteRegistry","SvcLfsvc","SvcSpooler","SvcWbioSrvc") `
         -HintTR "🔴 İleri Seviye plan seçildi — Uygula'ya basmadan önce yazıcı veya parmak izi kullanıyorsan ilgili 2 kutunun işaretini kaldır!" `
@@ -5711,7 +5845,15 @@ $BtnScanTweakStatus.Add_Click({
     foreach ($sc in $svcChecks) {
         try {
             $sv = Get-Service -Name $sc.S -ErrorAction Stop
-            if ($sv.StartType -eq "Disabled") {
+            $isDisabled = $false
+            if ($sv.PSObject.Properties.Name -contains "StartType") {
+                $isDisabled = ($sv.StartType -eq "Disabled")
+            } else {
+                # v34: Windows 10 uyumu - StartType yoksa kayit defterindeki Start degerini kullan
+                $regStart = (Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\$($sc.S)" -Name "Start" -ErrorAction Stop).Start
+                $isDisabled = ([int]$regStart -eq 4)
+            }
+            if ($isDisabled) {
                 $sc.B.Content = "$($sc.B.Content)$tag"
                 $activeCnt++
             }
@@ -5748,7 +5890,7 @@ $BtnCheckLicense.Add_Click({
         $dli = (& cscript //nologo "$env:SystemRoot\System32\slmgr.vbs" /dli 2>&1 | Out-String).Trim()
         $xpr = (& cscript //nologo "$env:SystemRoot\System32\slmgr.vbs" /xpr 2>&1 | Out-String).Trim()
         $body = "$dli`r`n`r`n$xpr"
-        $title = if ($isTR) { "ASTR WinUtil v33 — Resmi Lisans Durumu" } else { "ASTR WinUtil v33 — Official License Status" }
+        $title = if ($isTR) { "ASTR WinUtil v34 — Resmi Lisans Durumu" } else { "ASTR WinUtil v34 — Official License Status" }
         [void][System.Windows.MessageBox]::Show($body, $title, "OK", "Information")
         Write-Log ($(if ($isTR) { "Resmi Windows lisans durumu sorgulandı (slmgr)." } else { "Checked official Windows license status (slmgr)." })) "OK"
     } catch { Write-Log "License check error: $($_.Exception.Message)" "WARN" }
@@ -5759,7 +5901,7 @@ function Save-UserSettings {
     try {
         $dir = Split-Path $script:SettingsFile -Parent
         if (-not (Test-Path $dir)) { New-Item -Path $dir -ItemType Directory -Force | Out-Null }
-        @{ Lang = $script:Lang; Theme = $script:ThemeMode; Zoom = $script:ZoomLevel } | ConvertTo-Json | Set-Content -Path $script:SettingsFile -Encoding UTF8
+        $null = Save-TextFileNoBom -Path $script:SettingsFile -Text (@{ Lang = $script:Lang; Theme = $script:ThemeMode; Zoom = $script:ZoomLevel } | ConvertTo-Json)
     } catch {}
 }
 $initLang = "TR"; $initTheme = "Turkey"; $initZoom = 1.0
@@ -5768,7 +5910,7 @@ if (Test-Path $script:SettingsFile) {
         $cfg = Get-Content -Path $script:SettingsFile -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($cfg.Lang -in @("TR","EN")) { $initLang = $cfg.Lang }
         if ($cfg.Theme -in @("Turkey","Dark","Light","Auto")) { $initTheme = $cfg.Theme }
-        if ($cfg.Zoom -ge 0.85 -and $cfg.Zoom -le 1.35) { $initZoom = [double]$cfg.Zoom }
+        if ($cfg.Zoom -ge 0.75 -and $cfg.Zoom -le 1.5) { $initZoom = [double]$cfg.Zoom }
     } catch {}
 }
 Set-Language $initLang
@@ -5779,7 +5921,7 @@ if ($initZoom -ne 1.0) { Set-UiZoom $initZoom }
 # V25: CANLI DONANIM ŞERİDİ, OYUN HAZIRLIK, AKILLI DİSK TEMİZLEYİCİ & BÜYÜK KLASÖRLER
 # ==============================================================================
 function Invoke-CreateSafeRestorePoint {
-    param([string]$Description = "ASTR WinUtil v33")
+    param([string]$Description = "ASTR WinUtil v34")
     $isTR = ($script:Lang -eq "TR")
     if (-not (Need-Admin "Restore Point")) { return }
     try {
@@ -5799,7 +5941,7 @@ $BtnCreateRestorePoint.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     Show-BusyOverlay -Title ($(if ($isTR) { "Geri Yükleme Noktası Oluşturuluyor..." } else { "Creating System Restore Point..." })) -Detail "Windows System Restore"
     try {
-        Invoke-CreateSafeRestorePoint "ASTR WinUtil v33 ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))"
+        Invoke-CreateSafeRestorePoint "ASTR WinUtil v34 ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))"
     } finally {
         Hide-BusyOverlay
     }
@@ -5910,7 +6052,7 @@ $BtnGameReadiness.Add_Click({
     $isUlt = ($pwrName -match "Ultimate|Nihai|High performance|Yüksek performans")
 
     $dlg = New-Object System.Windows.Window
-    $dlg.Title = if ($isTR) { "ASTR WinUtil v33 — 🎯 Oyun Hazırlık & Güç Planı" } else { "ASTR WinUtil v33 — 🎯 Game Readiness & Power Plan" }
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v34 — 🎯 Oyun Hazırlık & Güç Planı" } else { "ASTR WinUtil v34 — 🎯 Game Readiness & Power Plan" }
     $dlg.Width = 540; $dlg.SizeToContent = "Height"; $dlg.MinHeight = 360; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
     $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F8FAFC"; $dlg.ResizeMode = "NoResize"
 
@@ -6051,14 +6193,15 @@ $BtnRunDiskClean.Add_Click({
     } else {
         "Safely clean the scanned temporary caches (Temp, Windows Update, Delivery Optimization, GPU Shader, WinGet)?`r`nNo personal files will be touched."
     }
-    if ([System.Windows.MessageBox]::Show($ask, "ASTR WinUtil v33", "YesNo", "Question") -ne "Yes") { return }
+    if ([System.Windows.MessageBox]::Show($ask, "ASTR WinUtil v34", "YesNo", "Question") -ne "Yes") { return }
 
     Show-BusyOverlay -Title ($(if ($isTR) { "Önbellekler Güvenle Temizleniyor..." } else { "Safely Cleaning Caches..." })) -Detail "Temp / Windows Update / GPU Shader"
+    $stoppedWu = $false; $stoppedBits = $false
     try {
         $sysDrv = $env:SystemDrive.TrimEnd(":"); $beforeFree = (Get-PSDrive $sysDrv -ErrorAction SilentlyContinue).Free
-        $stoppedWu = $false
         if ($script:IsAdmin) {
-            try { Stop-Service wuauserv,bits -Force -ErrorAction SilentlyContinue; $stoppedWu = $true } catch {}
+            try { Stop-Service wuauserv -Force -ErrorAction SilentlyContinue; $stoppedWu = $true } catch {}
+            try { Stop-Service bits -Force -ErrorAction SilentlyContinue; $stoppedBits = $true } catch {}
         }
         foreach ($t in $script:DiskCleanTargets) {
             foreach ($p in $t.Paths) {
@@ -6069,16 +6212,18 @@ $BtnRunDiskClean.Add_Click({
                 }
             }
         }
-        if ($stoppedWu) {
-            try { Start-Service wuauserv -ErrorAction SilentlyContinue } catch {}
-        }
         $afterFree = (Get-PSDrive $sysDrv -ErrorAction SilentlyContinue).Free
         $freed = [math]::Max(0, ($afterFree - $beforeFree))
         $freedStr = if ($freed -ge 1GB) { "$([math]::Round($freed / 1GB, 2)) GB" } else { "$([math]::Round($freed / 1MB, 1)) MB" }
         $TxtDiskCleanSummary.Text = if ($isTR) { "✓ Temizlik tamamlandı! Disk C:'de kazanılan gerçek alan: $freedStr" } else { "✓ Cleanup complete! Actual space freed on C:: $freedStr" }
         $BtnRunDiskClean.IsEnabled = $false
         Write-Log "Smart Disk Clean completed. Freed: $freedStr" "OK"
+    } catch {
+        Write-Log "Smart Disk Clean error: $($_.Exception.Message)" "WARN"
     } finally {
+        # v34: Beklenmeyen hata olsa bile servisler her zaman geri baslatilir
+        if ($stoppedWu) { try { Start-Service wuauserv -ErrorAction SilentlyContinue } catch {} }
+        if ($stoppedBits) { try { Start-Service bits -ErrorAction SilentlyContinue } catch {} }
         Hide-BusyOverlay
     }
 })
@@ -6129,7 +6274,7 @@ $BtnScanBigFolders.Add_Click({
     if ($maxB -le 0) { $maxB = 1 }
 
     $dlg = New-Object System.Windows.Window
-    $dlg.Title = if ($isTR) { "ASTR WinUtil v33 — 📊 C: En Büyük 15 Klasör" } else { "ASTR WinUtil v33 — 📊 Top 15 Largest Folders (C:)" }
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v34 — 📊 C: En Büyük 15 Klasör" } else { "ASTR WinUtil v34 — 📊 Top 15 Largest Folders (C:)" }
     $dlg.Width = 680; $dlg.Height = 520; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
     $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F8FAFC"
 
@@ -6262,7 +6407,7 @@ $BtnShowPorts.Add_Click({
         $out = (& netstat.exe -ano 2>$null | Select-String "LISTENING|D.NLEN.YOR" | Select-Object -First 45 | ForEach-Object { $_.Line.Trim() }) -join "`r`n"
         if (-not $out) { $out = if ($isTR) { "Dinlenen aktif port bulunamadı." } else { "No listening ports found." } }
         $w = New-Object System.Windows.Window
-        $w.Title = if ($isTR) { "ASTR WinUtil v33 — 🔌 Dinlenen Açık Portlar (netstat -ano)" } else { "ASTR WinUtil v33 — 🔌 Listening Ports (netstat -ano)" }
+        $w.Title = if ($isTR) { "ASTR WinUtil v34 — 🔌 Dinlenen Açık Portlar (netstat -ano)" } else { "ASTR WinUtil v34 — 🔌 Listening Ports (netstat -ano)" }
         $w.Width = 620; $w.Height = 460; $w.WindowStartupLocation = "CenterOwner"; $w.Owner = $window
         $w.Background = New-Brush "#0F1117"; $w.Foreground = New-Brush "#F8FAFC"
         $tb = New-Object System.Windows.Controls.TextBox
@@ -6284,7 +6429,7 @@ $window.Add_ContentRendered({
     Update-LiveMetrics
     $script:LiveTimer.Start()
 })
-Write-Log "ASTR WinUtil v33 (by Ahmet Seval) hazır."
+Write-Log "ASTR WinUtil v34 (by Ahmet Seval) hazır."
 
 # ==============================================================================
 # V30: MERKEZİ DEĞİŞİKLİK GEÇMİŞİ & TEK TEK GERİ ALMA MOTORU
@@ -6314,7 +6459,7 @@ function Save-AppliedTweakHistory {
         $nowStr = (Get-Date).ToString("dd.MM HH:mm")
         foreach ($k in @($AddKeys)) { if ($k) { $map[$k] = $nowStr } }
         foreach ($k in @($RemoveKeys)) { if ($k -and $map.ContainsKey($k)) { $map.Remove($k) } }
-        $map | ConvertTo-Json -Depth 3 | Set-Content -Path $script:AppliedTweaksPath -Encoding UTF8 -Force
+        $null = Save-TextFileNoBom -Path $script:AppliedTweaksPath -Text ($map | ConvertTo-Json -Depth 3)
     } catch {}
 }
 
@@ -6370,7 +6515,10 @@ function Test-ReversibleTweakActive {
             }
             "Svc" {
                 $sv = Get-Service -Name $Def.Svc -ErrorAction Stop
-                return ($sv.StartType -eq "Disabled")
+                if ($sv.PSObject.Properties.Name -contains "StartType") { return ($sv.StartType -eq "Disabled") }
+                # v34: Windows 10 / eski .NET'te ServiceController.StartType yok -> kayit defterinden oku (Start=4 Disabled)
+                $regStart = (Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\$($Def.Svc)" -Name "Start" -ErrorAction Stop).Start
+                return ([int]$regStart -eq 4)
             }
             "Nagle" {
                 foreach ($iface in @(Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces" -ErrorAction SilentlyContinue)) {
@@ -6425,7 +6573,10 @@ function Invoke-UndoSingleTweak {
         "PrefScrollbarsVisible" { Set-Reg "HKCU:\Control Panel\Accessibility" "DynamicScrollbars" 1; $done = $true }
         default {
             if ($def.Type -eq "Svc" -and (Need-Admin $def.Svc)) {
-                Set-Service $def.Svc -StartupType Manual -ErrorAction SilentlyContinue
+                $svcDefaults = Get-ServiceDefaultStartType
+                $defStart = if ($svcDefaults.ContainsKey($def.Svc)) { $svcDefaults[$def.Svc] } else { "Manual" }
+                Set-Service $def.Svc -StartupType $defStart -ErrorAction SilentlyContinue
+                if ($defStart -eq "Automatic") { try { Start-Service $def.Svc -ErrorAction SilentlyContinue } catch {} }
                 $done = $true
             }
         }
@@ -6440,7 +6591,7 @@ function Invoke-UndoSingleTweak {
 $BtnAppliedChanges.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     $dlg = New-Object System.Windows.Window
-    $dlg.Title = if ($isTR) { "ASTR WinUtil v33 — 📋 Uygulanan Değişiklikler & Tek Tek Geri Al" } else { "ASTR WinUtil v33 — 📋 Applied Changes & Individual Undo" }
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v34 — 📋 Uygulanan Değişiklikler & Tek Tek Geri Al" } else { "ASTR WinUtil v34 — 📋 Applied Changes & Individual Undo" }
     $dlg.Width = 760; $dlg.Height = 590; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
     $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F1F5F9"
     $dlg.FontFamily = New-Object System.Windows.Media.FontFamily("Segoe UI")
@@ -6588,7 +6739,7 @@ $BtnAppliedChanges.Add_Click({
     $btnUndoAllListed.Add_Click({
         if ($visibleKeys.Count -eq 0) { return }
         $qMsg = if ($isTR) { "Listelenen $($visibleKeys.Count) aktif değişikliğin tamamı Windows varsayılanına geri alınsın mı?" } else { "Revert all $($visibleKeys.Count) listed active change(s) to Windows defaults?" }
-        if ([System.Windows.MessageBox]::Show($qMsg, "ASTR WinUtil v33", "YesNo", "Warning") -ne "Yes") { return }
+        if ([System.Windows.MessageBox]::Show($qMsg, "ASTR WinUtil v34", "YesNo", "Warning") -ne "Yes") { return }
         $keysCopy = @($visibleKeys)
         foreach ($k in $keysCopy) {
             $rev = Invoke-UndoSingleTweak -Key $k
@@ -6703,7 +6854,7 @@ $BtnDryRunTweaks.Add_Click({
     }
 
     $dlg = New-Object System.Windows.Window
-    $dlg.Title = if ($isTR) { "ASTR WinUtil v33 — 👁 Dry-Run Önizleme (0 Sistem Değişikliği)" } else { "ASTR WinUtil v33 — 👁 Dry-Run Preview (0 Changes Made)" }
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v34 — 👁 Dry-Run Önizleme (0 Sistem Değişikliği)" } else { "ASTR WinUtil v34 — 👁 Dry-Run Preview (0 Changes Made)" }
     $dlg.Width = 780; $dlg.Height = 560; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
     $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F1F5F9"
     $dlg.FontFamily = New-Object System.Windows.Media.FontFamily("Segoe UI")
@@ -6821,7 +6972,7 @@ function Get-CuratedScheduledTasks {
 $BtnTaskCleaner.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     $dlg = New-Object System.Windows.Window
-    $dlg.Title = if ($isTR) { "ASTR WinUtil v33 — ⏱ Zamanlanmış Görev & Telemetri Temizleyici" } else { "ASTR WinUtil v33 — ⏱ Scheduled Task & Telemetry Cleaner" }
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v34 — ⏱ Zamanlanmış Görev & Telemetri Temizleyici" } else { "ASTR WinUtil v34 — ⏱ Scheduled Task & Telemetry Cleaner" }
     $dlg.Width = 780; $dlg.Height = 570; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
     $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F1F5F9"
     $dlg.FontFamily = New-Object System.Windows.Media.FontFamily("Segoe UI")
@@ -6938,6 +7089,8 @@ $BtnTaskCleaner.Add_Click({
     $btnRef.Add_Click({ & $renderTasks }.GetNewClosure())
     $btnDisAll.Add_Click({
         if (-not (Need-Admin "Scheduled Tasks")) { return }
+        $qAll = if ($isTR) { "Listedeki telemetri / güncelleyici zamanlanmış görevlerinin tamamı kapatılsın mı?`r`n`r`nBu işlem geri alınabilir ('▶ Tümünü Geri Aç'), ancak Windows güncelleme/telemetri görevleri durur." } else { "Disable all listed telemetry / updater scheduled tasks?`r`n`r`nThis is reversible ('▶ Re-enable All'), but it stops Windows update/telemetry tasks." }
+        if ([System.Windows.MessageBox]::Show($qAll, "ASTR WinUtil v34", "YesNo", "Question") -ne "Yes") { return }
         $cnt = 0
         foreach ($it in @($script:CurTasksCache)) {
             if ($it.Task.State -ne "Disabled") {
@@ -6949,6 +7102,8 @@ $BtnTaskCleaner.Add_Click({
     }.GetNewClosure())
     $btnEnAll.Add_Click({
         if (-not (Need-Admin "Scheduled Tasks")) { return }
+        $qEn = if ($isTR) { "Kapalı durumdaki tüm zamanlanmış görevler geri açılsın mı?" } else { "Re-enable all disabled scheduled tasks in the list?" }
+        if ([System.Windows.MessageBox]::Show($qEn, "ASTR WinUtil v34", "YesNo", "Question") -ne "Yes") { return }
         $cnt = 0
         foreach ($it in @($script:CurTasksCache)) {
             if ($it.Task.State -eq "Disabled") {
@@ -6967,7 +7122,7 @@ $BtnTaskCleaner.Add_Click({
 $BtnFormatWizard.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     $dlg = New-Object System.Windows.Window
-    $dlg.Title = if ($isTR) { "ASTR WinUtil v33 — 🚀 Format Sonrası Kurulum Sihirbazı" } else { "ASTR WinUtil v33 — 🚀 Post-Format Setup Wizard" }
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v34 — 🚀 Format Sonrası Kurulum Sihirbazı" } else { "ASTR WinUtil v34 — 🚀 Post-Format Setup Wizard" }
     $dlg.Width = 580; $dlg.SizeToContent = "Height"; $dlg.MinHeight = 460; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
     $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F1F5F9"; $dlg.ResizeMode = "NoResize"
     $dlg.FontFamily = New-Object System.Windows.Media.FontFamily("Segoe UI")
@@ -7039,7 +7194,7 @@ $BtnFormatWizard.Add_Click({
     Write-Log ($(if ($isTR) { "🚀 Format Sonrası Sihirbazı başlatıldı ($profileMode)..." } else { "🚀 Starting Post-Format Wizard ($profileMode)..." })) "INFO"
 
     if ($chkWizRp.IsChecked -and (Need-Admin "Restore Point")) {
-        Invoke-CreateSafeRestorePoint "ASTR WinUtil v33 (Format Sihirbazi)"
+        Invoke-CreateSafeRestorePoint "ASTR WinUtil v34 (Format Sihirbazi)"
     }
     if ($chkWizTw.IsChecked) {
         if ($profileMode -eq "Game") {
@@ -7082,7 +7237,7 @@ $BtnFormatWizard.Add_Click({
 $BtnExportImportApps.Add_Click({
     $isTR = ($script:Lang -eq "TR")
     $dlg = New-Object System.Windows.Window
-    $dlg.Title = if ($isTR) { "ASTR WinUtil v33 — 📤 PC'den PC'ye Uygulama Aktarma" } else { "ASTR WinUtil v33 — 📤 PC-to-PC App Transfer" }
+    $dlg.Title = if ($isTR) { "ASTR WinUtil v34 — 📤 PC'den PC'ye Uygulama Aktarma" } else { "ASTR WinUtil v34 — 📤 PC-to-PC App Transfer" }
     $dlg.Width = 520; $dlg.SizeToContent = "Height"; $dlg.MinHeight = 260; $dlg.WindowStartupLocation = "CenterOwner"; $dlg.Owner = $window
     $dlg.Background = New-Brush "#0F1117"; $dlg.Foreground = New-Brush "#F1F5F9"; $dlg.ResizeMode = "NoResize"
     $dlg.FontFamily = New-Object System.Windows.Media.FontFamily("Segoe UI")
@@ -7112,7 +7267,7 @@ $BtnExportImportApps.Add_Click({
         $res = Invoke-WinGetNonBlocking -ArgList @("export","-o",$outFile,"--accept-source-agreements")
         if ((Test-Path $outFile) -and (Get-Item $outFile).Length -gt 20) {
             Write-Log ($(if ($isTR) { "✓ Uygulama listesi kaydedildi: $outFile" } else { "✓ App list exported: $outFile" })) "DONE"
-            [void][System.Windows.MessageBox]::Show($(if ($isTR) { "Uygulama listeniz başarıyla dışa aktarıldı:`r`n$outFile`r`n`r`nFormat sonrası veya yeni bilgisayarda 'İçe Aktar' ile hepsini tek tıkla kurabilirsiniz." } else { "Your app list was exported successfully:`r`n$outFile`r`n`r`nUse 'Import' on any fresh PC to reinstall them in one click." }), "ASTR WinUtil v33", "OK", "Information")
+            [void][System.Windows.MessageBox]::Show($(if ($isTR) { "Uygulama listeniz başarıyla dışa aktarıldı:`r`n$outFile`r`n`r`nFormat sonrası veya yeni bilgisayarda 'İçe Aktar' ile hepsini tek tıkla kurabilirsiniz." } else { "Your app list was exported successfully:`r`n$outFile`r`n`r`nUse 'Import' on any fresh PC to reinstall them in one click." }), "ASTR WinUtil v34", "OK", "Information")
             $dlg.Close()
         } else {
             Write-Log "WinGet export code: $($res.ExitCode)" "WARN"
@@ -7130,8 +7285,35 @@ $BtnExportImportApps.Add_Click({
         $ofd.Filter = "WinGet JSON (*.json)|*.json"
         if ($ofd.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
         $inFile = $ofd.FileName
+        # v34: Ice aktarma onizlemesi - JSON'daki paket listesi onaylanmadan kurulum baslamaz (winget export formati: Sources[].Packages[].PackageIdentifier)
+        try {
+            $impJson = Get-Content -LiteralPath $inFile -Raw -Encoding UTF8 | ConvertFrom-Json -ErrorAction Stop
+            $impIds = @()
+            if ($impJson.Sources) {
+                foreach ($src in @($impJson.Sources)) {
+                    if ($src.Packages) { $impIds += @($src.Packages | ForEach-Object { if ($_.PackageIdentifier) { $_.PackageIdentifier } elseif ($_.Id) { $_.Id } }) }
+                }
+            } elseif ($impJson.Packages) {
+                $impIds += @($impJson.Packages | ForEach-Object { if ($_.PackageIdentifier) { $_.PackageIdentifier } elseif ($_.Id) { $_.Id } elseif ($_.Name) { $_.Name } })
+            }
+            $impIds = @($impIds | Where-Object { $_ })
+            if ($impIds.Count -eq 0) {
+                Write-Log ($(if ($isTR) { "Seçilen JSON dosyasında kurulacak paket bulunamadı." } else { "No packages found in the selected JSON file." })) "WARN"
+                return
+            }
+            $impPrev = ((@($impIds | Select-Object -First 12) | ForEach-Object { "• $_" }) -join "`r`n")
+            $impMore = if ($impIds.Count -gt 12) { if ($isTR) { "`r`n… ve $($impIds.Count - 12) uygulama daha" } else { "`r`n… and $($impIds.Count - 12) more" } } else { "" }
+            $impAsk = if ($isTR) { "JSON dosyasındaki $($impIds.Count) uygulama kurulacak (kaynakta bulunamayanlar atlanır):`r`n`r`n$impPrev$impMore`r`n`r`nDevam edilsin mi?" } else { "$($impIds.Count) app(s) from the JSON file will be installed (unavailable ones are skipped):`r`n`r`n$impPrev$impMore`r`n`r`nProceed?" }
+            if ([System.Windows.MessageBox]::Show($impAsk, "ASTR WinUtil v34 — WinGet Import", "YesNo", "Question") -ne "Yes") { return }
+        } catch {
+            Write-Log ($(if ($isTR) { "İçe aktarma dosyası okunamadı (geçersiz JSON): $($_.Exception.Message)" } else { "Could not read import file (invalid JSON): $($_.Exception.Message)" })) "WARN"
+            return
+        }
         Write-Log ($(if ($isTR) { "WinGet toplu içe aktarma başlatılıyor: $inFile..." } else { "Starting WinGet batch import: $inFile..." })) "INFO"
-        Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'ASTR WinUtil v33: Uygulamalar JSON yedeginden kuruluyor...' -ForegroundColor Cyan; & '$wgExe' import -i '$inFile' --accept-package-agreements --accept-source-agreements --ignore-unavailable`""
+        # v34: Yol tek tirnak icerirse komutu bozmasin diye PowerShell tek-tirnak kacisi ('' ) uygulanir
+        $safeWg = "$wgExe".Replace("'", "''")
+        $safeIn = "$inFile".Replace("'", "''")
+        Start-Process powershell.exe -ArgumentList "-NoExit -Command `"Write-Host 'ASTR WinUtil v34: Uygulamalar JSON yedeginden kuruluyor...' -ForegroundColor Cyan; & '$safeWg' import -i '$safeIn' --accept-package-agreements --accept-source-agreements --ignore-unavailable`""
         $dlg.Close()
     }.GetNewClosure())
 
